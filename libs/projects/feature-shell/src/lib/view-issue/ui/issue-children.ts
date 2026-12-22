@@ -29,7 +29,7 @@ import { RelatedIssueRow, RelatedIssueTable } from './related-issue-table';
       <vx-card-header>
         <vx-card-title>{{ t('children') }}</vx-card-title>
         <button
-          *vxHasPermission="'issues.create'"
+          *hasPermission="'issues.create'"
           size="sm"
           variant="outline"
           vx-button

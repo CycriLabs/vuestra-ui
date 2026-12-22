@@ -14,12 +14,12 @@ import { PermissionsService } from '@vuestra/access/data-access';
  * Renders the element only if the user holds the permission through a role:
  *
  * ```html
- * <button *vxHasPermission="'projects.create'" vx-button>New project</button>
+ * <button *hasPermission="'projects.create'" vx-button>New project</button>
  * ```
  */
-@Directive({ selector: '[vxHasPermission]' })
+@Directive({ selector: '[hasPermission]' })
 export class HasPermission {
-  readonly vxHasPermission = input.required<RolePermission>();
+  readonly hasPermission = input.required<RolePermission>();
 
   private readonly permissions = inject(PermissionsService);
   private readonly template = inject(TemplateRef);
@@ -27,7 +27,7 @@ export class HasPermission {
 
   constructor() {
     effect(() => {
-      const allowed = this.permissions.has(this.vxHasPermission());
+      const allowed = this.permissions.has(this.hasPermission());
       untracked(() => {
         if (!allowed) {
           this.container.clear();

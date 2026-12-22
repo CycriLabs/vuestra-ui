@@ -46,7 +46,7 @@ import { CreateAccountDialog } from '../create-account-dialog';
           <vx-icon size="s">settings</vx-icon>
         </button>
         <button
-          *vxHasPermission="'accounting.accounts.create'"
+          *hasPermission="'accounting.accounts.create'"
           size="icon-s"
           variant="outline"
           vx-button
@@ -97,7 +97,7 @@ import { CreateAccountDialog } from '../create-account-dialog';
             >
               <div slot="actions">
                 <button
-                  *vxHasPermission="'accounting.accounts.create'"
+                  *hasPermission="'accounting.accounts.create'"
                   vx-button
                   (click)="addAccount()"
                 >

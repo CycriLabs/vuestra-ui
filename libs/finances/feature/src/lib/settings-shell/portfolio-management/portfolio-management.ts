@@ -40,7 +40,7 @@ import {
     <ng-container *transloco="let t; prefix: 'finances'">
       <ng-container *vxShellActions>
         <button
-          *vxHasPermission="'accounting.accounts.create'"
+          *hasPermission="'accounting.accounts.create'"
           vx-button
           (click)="onCreate()"
         >
@@ -69,7 +69,7 @@ import {
               >
                 <div class="flex gap-2" slot="actions">
                   <button
-                    *vxHasPermission="'accounting.accounts.create'"
+                    *hasPermission="'accounting.accounts.create'"
                     vx-button
                     (click)="onCreate()"
                   >

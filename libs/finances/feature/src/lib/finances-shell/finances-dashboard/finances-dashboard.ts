@@ -83,7 +83,7 @@ export class AiNexusCommandService implements AiCommandService {
 
       <div class="flex flex-col gap-6">
         <ai-command-field
-          *vxHasPermission="'ai-nexus.chat.create'"
+          *hasPermission="'ai-nexus.chat.create'"
           [placeholder]="t('ai.placeholder')"
         />
 

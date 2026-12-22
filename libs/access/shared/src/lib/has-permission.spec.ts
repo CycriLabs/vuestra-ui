@@ -6,7 +6,7 @@ import { HasPermission } from './has-permission';
 
 @Component({
   imports: [HasPermission],
-  template: `<button *vxHasPermission="permission()">New</button>`,
+  template: `<button *hasPermission="permission()">New</button>`,
 })
 class Host {
   readonly permission = signal<RolePermission>('projects.create');

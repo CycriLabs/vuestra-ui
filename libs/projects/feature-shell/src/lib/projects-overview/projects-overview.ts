@@ -38,7 +38,7 @@ import { ProjectsOverviewStore } from './projects-overview-store';
 
       <ng-container *vxShellActions>
         <button
-          *vxHasPermission="'projects.create'"
+          *hasPermission="'projects.create'"
           vx-button
           (click)="onCreateProject($event)"
         >
@@ -63,7 +63,7 @@ import { ProjectsOverviewStore } from './projects-overview-store';
           >
             <div class="flex gap-2" slot="actions">
               <button
-                *vxHasPermission="'projects.create'"
+                *hasPermission="'projects.create'"
                 vx-button
                 (click)="onCreateProject($event)"
               >

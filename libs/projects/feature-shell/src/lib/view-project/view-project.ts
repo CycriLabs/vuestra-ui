@@ -117,7 +117,7 @@ const TABS_WITH_PRIMARY = ['backlog', 'sprint', 'milestones'];
         >
           <vx-icon>edit</vx-icon> {{ t('edit') }}
         </button>
-        <ng-container *vxHasPermission="'issues.create'">
+        <ng-container *hasPermission="'issues.create'">
           <button
             *vxSkeleton="loading; type: 'vx-btn'"
             vx-button

@@ -12,7 +12,7 @@ export default [
         'error',
         {
           type: 'attribute',
-          prefix: 'vx',
+          prefix: '',
           style: 'camelCase',
         },
       ],

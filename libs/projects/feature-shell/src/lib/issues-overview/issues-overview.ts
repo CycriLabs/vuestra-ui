@@ -40,7 +40,7 @@ const UNASSIGN = { unassign: true } as const;
 
       <ng-container *vxShellActions>
         <button
-          *vxHasPermission="'issues.create'"
+          *hasPermission="'issues.create'"
           vx-button
           (click)="onCreateIssue($event)"
         >

@@ -72,7 +72,7 @@ import { TransactionsStore } from './transactions.store';
           {{ t('sec-transactions.add-transfer') }}
         </button>
         <button
-          *vxHasPermission="'ai-nexus.receipts.parse'"
+          *hasPermission="'ai-nexus.receipts.parse'"
           variant="outline"
           vx-button
           (click)="addReceipt()"
