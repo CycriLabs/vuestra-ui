@@ -111,6 +111,11 @@ export class Select<T>
   readonly id = input<string>();
   readonly size = input<SelectVariants['size']>('default');
   readonly ariaLabel = input<string>();
+  /**
+   * ID of the element that names the select. Inside a `vx-form-field` it is
+   * the field's label by default.
+   */
+  readonly ariaLabelledBy = input<string | null>();
   readonly labelTemplate = input<TemplateRef<SelectLabelContext>>();
   readonly optionsTemplate = input<TemplateRef<SelectOptionContext>>();
 
@@ -144,6 +149,15 @@ export class Select<T>
 
   protected readonly interactive = computed(
     () => !this.disabled() && !this.readonly()
+  );
+
+  /** An explicit `ariaLabel` wins over the label of the form field. */
+  protected readonly labelledBy = computed(() =>
+    this.ariaLabel() ? null : (this.ariaLabelledBy() ?? this.labelId())
+  );
+  /** The placeholder names the select only if nothing else does. */
+  protected readonly accessibleName = computed(() =>
+    this.labelledBy() ? null : this.ariaLabel() || this.placeholder() || null
   );
 
   protected readonly showInvalid = computed(

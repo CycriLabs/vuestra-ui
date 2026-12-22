@@ -1,4 +1,4 @@
-import { computed, Directive, inject } from '@angular/core';
+import { computed, Directive, inject, signal } from '@angular/core';
 import { FORM_FIELD } from '@angular/forms/signals';
 
 /**
@@ -16,6 +16,13 @@ export class FormFieldControl {
     optional: true,
     self: true,
   });
+
+  /**
+   * ID of the label of the surrounding form field, set by the form field. For
+   * `aria-labelledby` of controls that a native `<label for>` can't label,
+   * e.g. a `div` with the role `combobox`.
+   */
+  public readonly labelId = signal<string | null>(null);
 
   /**
    * Whether the bound field is required, i.e. has an active `required()` rule.

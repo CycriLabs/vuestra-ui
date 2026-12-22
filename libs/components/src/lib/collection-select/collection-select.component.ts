@@ -36,6 +36,7 @@ export type DataLoader<T> = (
   template: `
     <vx-select
       class="w-full"
+      [ariaLabelledBy]="labelId()"
       [bindLabel]="bindLabel()"
       [clearable]="showClear()"
       [disabled]="disabled()"

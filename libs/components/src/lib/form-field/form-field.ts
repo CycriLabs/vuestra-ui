@@ -6,6 +6,7 @@ import {
   computed,
   contentChild,
   contentChildren,
+  effect,
   input,
 } from '@angular/core';
 import { TranslocoPipe } from '@vuestra/core/i18n';
@@ -13,6 +14,7 @@ import { cva } from '../core';
 import { VxError } from './error';
 import { errorTranslation } from './error-message';
 import { FormFieldControl } from './form-field-control';
+import { Label } from './label';
 
 export const formFieldVariants = cva(
   'group/form-field relative block space-y-2',
@@ -56,6 +58,7 @@ export function getMatFormFieldMissingControlError(): Error {
 })
 export class UIFormField implements AfterContentInit, AfterContentChecked {
   public readonly control = contentChild(FormFieldControl);
+  private readonly label = contentChild(Label);
   public readonly errorChildren = contentChildren(VxError);
 
   /** Hides the required marker (`*`) of the label. */
@@ -92,6 +95,10 @@ export class UIFormField implements AfterContentInit, AfterContentChecked {
   });
 
   protected readonly computedClass = computed(() => formFieldVariants());
+
+  constructor() {
+    effect(() => this.control()?.labelId.set(this.label()?.id() ?? null));
+  }
 
   ngAfterContentInit() {
     this.assertFormFieldControl();

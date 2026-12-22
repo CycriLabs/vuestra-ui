@@ -2,7 +2,8 @@
   #combobox="ngCombobox"
   ngCombobox
   [attr.aria-invalid]="showInvalid() || null"
-  [attr.aria-label]="ariaLabel() || placeholder() || null"
+  [attr.aria-label]="accessibleName()"
+  [attr.aria-labelledby]="labelledBy()"
   [attr.aria-required]="required() || null"
   [attr.id]="id() || null"
   [class]="triggerClass()"
@@ -87,7 +88,8 @@
     <div
       ngComboboxWidget
       role="dialog"
-      [attr.aria-label]="ariaLabel() || placeholder() || null"
+      [attr.aria-label]="accessibleName()"
+      [attr.aria-labelledby]="labelledBy()"
       [class]="popupClass"
     >
       <div class="flex items-center gap-2 border-b px-3">
@@ -160,7 +162,8 @@
         selectionMode="explicit"
         tabindex="-1"
         [activeDescendant]="listbox.activeDescendant()"
-        [attr.aria-label]="ariaLabel() || placeholder() || null"
+        [attr.aria-label]="accessibleName()"
+        [attr.aria-labelledby]="labelledBy()"
         [class]="listboxClass"
         [multi]="multiple()"
         [value]="listboxValue()"

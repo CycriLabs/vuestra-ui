@@ -210,6 +210,14 @@ describe('UIFormField with signal forms', () => {
     expect(query('#tag').hasAttribute('required')).toBe(true);
   });
 
+  it('names a select by the label of its field', () => {
+    const labelId = query('[ngCombobox]').getAttribute('aria-labelledby');
+
+    expect(labelId).toBeTruthy();
+    expect(query('#type-field label').id).toBe(labelId);
+    expect(query('[ngCombobox]').hasAttribute('aria-label')).toBe(false);
+  });
+
   it('announces a required select', () => {
     expect(query('[ngCombobox]').getAttribute('aria-required')).toBe('true');
   });

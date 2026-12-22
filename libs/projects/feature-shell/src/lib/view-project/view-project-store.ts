@@ -168,7 +168,8 @@ export class ViewProjectStore {
       );
   }
 
-  openEditProjectDialog(project: ProjectDto) {
+  /** Opens the edit dialog, with the focus on the given field if set. */
+  openEditProjectDialog(project: ProjectDto, focus?: 'manager') {
     if (this.dialogService.openDialogs.length > 0) {
       return;
     }
@@ -176,6 +177,7 @@ export class ViewProjectStore {
     this.dialogService.open<boolean, EditProjectDialogData>(EditProjectDialog, {
       injector: this.injector,
       data: { project },
+      ...(focus ? { autoFocus: `#${focus}` } : {}),
     });
   }
 
