@@ -23,7 +23,7 @@ import { NotificationBox } from '@vuestra/components/notification';
 import { SkeletonDirective } from '@vuestra/components/skeleton';
 import { TabNavImports } from '@vuestra/components/tabs';
 import { Tag } from '@vuestra/components/tag';
-import { translate, TranslocoDirective } from '@vuestra/core/i18n';
+import { TranslocoDirective, TranslocoPipe } from '@vuestra/core/i18n';
 import { injectLocale } from '@vuestra/core/l10n';
 import { ProjectTypeMapping } from '@vuestra/projects/api';
 import { ProjectStatusTag, ProjectTypeTag } from '@vuestra/projects/ui';
@@ -44,6 +44,7 @@ const TABS_WITH_PRIMARY = ['backlog', 'sprint', 'milestones'];
     RouterLink,
     RouterOutlet,
     TranslocoDirective,
+    TranslocoPipe,
     Button,
     FeatureShellActions,
     FeatureShellDescription,
@@ -81,7 +82,15 @@ const TABS_WITH_PRIMARY = ['backlog', 'sprint', 'milestones'];
         <!-- keeps its line while loading, so the tabs don't move -->
         <ng-container *vxShellDescription>
           <span *vxSkeleton="!description(); width: '320px'; height: '20px'">
-            {{ description() }}
+            @if (description(); as text) {
+              {{
+                t(text.key, {
+                  type: text.type | transloco,
+                  creator: text.creator,
+                  date: text.date,
+                })
+              }}
+            }
           </span>
         </ng-container>
       }
@@ -240,28 +249,26 @@ export class ViewProject {
   );
 
   /**
-   * "{Type} project in sprints. Created by {creator} on {date}."; empty until
-   * project and creator are loaded.
+   * Values of the description, "{Type} project in sprints. Created by
+   * {creator} on {date}."; `null` until project and creator are loaded. The
+   * template translates it, as the texts of a new language load after the
+   * locale has changed.
    */
   protected readonly description = computed(() => {
     const project = this.projectQuery.data();
     const creator = this.store.creatorName();
     if (!project || !creator) {
-      return '';
+      return null;
     }
     const date = new Intl.DateTimeFormat(this.locale(), {
       dateStyle: 'medium',
     }).format(parseISO(project.created));
-    return translate(
-      project.scrumEnabled
-        ? 'projects.secViewProject.descriptionScrum'
-        : 'projects.secViewProject.description',
-      {
-        type: translate(ProjectTypeMapping[project.type]),
-        creator,
-        date,
-      }
-    );
+    return {
+      key: project.scrumEnabled ? 'descriptionScrum' : 'description',
+      type: ProjectTypeMapping[project.type],
+      creator,
+      date,
+    };
   });
 
   onEditProject() {

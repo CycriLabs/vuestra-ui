@@ -9,7 +9,7 @@ import { SkeletonDirective } from '@vuestra/components/skeleton';
 import { Stat, Stats } from '@vuestra/components/stat';
 import { Tag } from '@vuestra/components/tag';
 import { Tooltip } from '@vuestra/components/tooltip';
-import { translate, TranslocoDirective } from '@vuestra/core/i18n';
+import { TranslocoDirective } from '@vuestra/core/i18n';
 import { ProjectComments } from '@vuestra/projects/shared';
 import { ProjectAttachmentsAdapters } from '../attachments/project-attachments-adapters';
 import { ProjectAboutCard } from './project-about-card';
@@ -56,6 +56,24 @@ import { ViewProjectStore } from './view-project-store';
         *transloco="let t; prefix: 'projects.secViewProject'"
         class="flex flex-col gap-3"
       >
+        @let overdue = firstOverdue();
+        @let overdueText =
+          !openIssuesQuery.isSuccess()
+            ? ''
+            : overdue
+              ? t('overdueFirst', {
+                  key: overdue.businessId,
+                  title: overdue.title,
+                })
+              : t('nothingOverdue');
+        @let versions = milestoneVersions();
+        @let finishedText =
+          versions.finished
+            ? t('milestoneFinished', { version: versions.finished })
+            : '';
+        @let openText =
+          versions.open ? t('milestoneOpen', { version: versions.open }) : '';
+
         <vx-stats>
           <vx-stat
             *vxSkeleton="openIssuesQuery.isLoading(); height: statHeight"
@@ -75,13 +93,17 @@ import { ViewProjectStore } from './view-project-store';
           <vx-stat
             *vxSkeleton="openIssuesQuery.isLoading(); height: statHeight"
             [class]="overdueClass()"
-            [description]="overdueDescription()"
+            [description]="overdueText"
             [title]="t('overdue')"
             [value]="overdueCount() ?? '—'"
           />
           <vx-stat
             *vxSkeleton="milestonesQuery.isLoading(); height: statHeight"
-            [description]="milestoneDescription()"
+            [description]="
+              finishedText && openText
+                ? finishedText + ' · ' + openText
+                : finishedText || openText
+            "
             [title]="t('milestones')"
             [value]="milestoneCount() ?? '—'"
           />
@@ -257,18 +279,7 @@ export class ProjectDetails {
   protected readonly overdueClass = computed(() =>
     this.overdue().length > 0 ? '[&_.stat-value]:text-destructive' : ''
   );
-  protected readonly overdueDescription = computed(() => {
-    if (!this.openIssuesQuery.isSuccess()) {
-      return '';
-    }
-    const first = this.overdue()[0];
-    return first
-      ? translate('projects.secViewProject.overdueFirst', {
-          key: first.businessId,
-          title: first.title,
-        })
-      : translate('projects.secViewProject.nothingOverdue');
-  });
+  protected readonly firstOverdue = computed(() => this.overdue()[0]);
 
   protected readonly milestones = computed(
     () => this.milestonesQuery.data()?.data ?? []
@@ -279,19 +290,9 @@ export class ProjectDetails {
   protected readonly recentMilestones = computed(() =>
     this.milestones().slice(0, 5)
   );
-  protected readonly milestoneDescription = computed(() => {
-    const { finished, open } = milestoneSummary(this.milestones());
-    return [
-      finished &&
-        translate('projects.secViewProject.milestoneFinished', {
-          version: finished,
-        }),
-      open &&
-        translate('projects.secViewProject.milestoneOpen', { version: open }),
-    ]
-      .filter(Boolean)
-      .join(' · ');
-  });
+  protected readonly milestoneVersions = computed(() =>
+    milestoneSummary(this.milestones())
+  );
 
   protected readonly attachmentsAdapter = computed(() => {
     const slug = this.projectQuery.data()?.slug;

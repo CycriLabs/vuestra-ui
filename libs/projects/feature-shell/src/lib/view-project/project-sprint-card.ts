@@ -4,7 +4,7 @@ import { CardImports } from '@vuestra/components/card';
 import { DateTimeDisplayComponent } from '@vuestra/components/date-time-display';
 import { Progress } from '@vuestra/components/progress';
 import { Tag } from '@vuestra/components/tag';
-import { translate, TranslocoDirective } from '@vuestra/core/i18n';
+import { TranslocoDirective } from '@vuestra/core/i18n';
 import { DateFormatOptions } from '@vuestra/core/l10n';
 import { formatEstimation, SprintEndTag } from '@vuestra/projects/ui';
 import { ProjectScrumStore } from './project-scrum-store';
@@ -71,7 +71,7 @@ import { remainingDays, sprintProgress } from './scrum-layout';
               type="success"
               [label]="t('sprintProgress')"
               [percentage]="sprintPercentage()"
-              [valueLabel]="sprintProgressLabel()"
+              [valueLabel]="t('sprintDone', sprintEstimations())"
             />
           </vx-card-content>
         </vx-card>
@@ -103,11 +103,11 @@ export class ProjectSprintCard {
     const { done, committed } = this.sprintProgress();
     return committed > 0 ? Math.round((done / committed) * 100) : 0;
   });
-  protected readonly sprintProgressLabel = computed(() => {
+  protected readonly sprintEstimations = computed(() => {
     const { done, committed } = this.sprintProgress();
-    return translate('projects.secViewProject.sprintDone', {
+    return {
       done: formatEstimation(done),
       committed: formatEstimation(committed),
-    });
+    };
   });
 }
