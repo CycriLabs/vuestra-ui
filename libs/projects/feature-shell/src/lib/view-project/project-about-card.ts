@@ -18,7 +18,7 @@ import { ViewProjectStore } from './view-project-store';
 
 /**
  * Description, people, dates and planning of a project. Without a manager,
- * "Set manager" opens the edit dialog.
+ * "Set manager" opens the edit dialog on that field.
  */
 @Component({
   selector: 'project-about-card',
@@ -49,15 +49,20 @@ import { ViewProjectStore } from './view-project-store';
           />
 
           <dl
-            class="[&_dt]:text-muted-foreground grid grid-cols-[--spacing(24)_minmax(0,1fr)] items-center gap-x-3 gap-y-2.5 text-sm [&_dd]:min-w-0"
+            class="[&_dt]:text-muted-foreground grid grid-cols-[--spacing(20)_minmax(0,1fr)] items-center gap-x-3 gap-y-2.5 text-sm [&_dd]:min-w-0"
           >
             <dt>{{ t('manager') }}</dt>
             <dd>
               @if (p.manager) {
                 <person-avatar-lazy showName [personId]="p.manager" />
               } @else {
-                <button vx-filter-chip (click)="onEditProject(p)">
-                  {{ t('setManager') }}
+                <button
+                  class="max-w-full"
+                  vx-filter-chip
+                  [title]="t('setManager')"
+                  (click)="onSetManager(p)"
+                >
+                  <span class="truncate">{{ t('setManager') }}</span>
                 </button>
               }
             </dd>
@@ -77,7 +82,7 @@ import { ViewProjectStore } from './view-project-store';
             <dd>
               <vx-switch
                 showLabels
-                [ariaLabel]="t('scrum')"
+                [ariaLabel]="t('planning')"
                 [checked]="p.scrumEnabled"
                 [disabled]="updateProjectMutation.isPending()"
                 [offLabel]="t('scrumOff')"
@@ -107,8 +112,8 @@ export class ProjectAboutCard {
     this.repository.updateProject()
   );
 
-  onEditProject(project: ProjectDto) {
-    this.store.openEditProjectDialog(project);
+  onSetManager(project: ProjectDto) {
+    this.store.openEditProjectDialog(project, 'manager');
   }
 
   /** Plans the project in sprints (Scrum), which shows the Scrum views. */

@@ -31,13 +31,14 @@ export function issueBusinessId(comment: CommentDto): string {
         <div class="flex gap-3 p-2">
           <person-avatar-lazy
             cardTrigger="hover"
+            class="shrink-0"
             [personId]="item.comment.creator"
           />
 
           <div class="flex min-w-0 flex-col gap-1">
             <div class="flex items-center gap-2">
               <a
-                class="text-base font-bold"
+                class="text-sm font-medium"
                 [routerLink]="[
                   '/projects',
                   projectSlug(),
@@ -53,7 +54,7 @@ export function issueBusinessId(comment: CommentDto): string {
               />
             </div>
 
-            <p class="line-clamp-2 break-words whitespace-pre-line">
+            <p class="line-clamp-2 text-sm break-words whitespace-pre-line">
               {{ item.comment.content }}
             </p>
           </div>

@@ -76,7 +76,7 @@ export interface AttachmentListItem {
         <div
           *vxSkeleton="true; repeat: 3; className: 'mb-2'; height: '48px'"
         ></div>
-      } @else if (entries().length === 0) {
+      } @else if (entries().length === 0 && uploading().length === 0) {
         @if (addable()) {
           <vx-empty-state
             size="small"
@@ -161,6 +161,26 @@ export interface AttachmentListItem {
               </vx-menu>
             </li>
           }
+          @for (name of uploading(); track $index) {
+            <li class="flex items-center gap-3 py-1.5" role="status">
+              <span
+                aria-hidden="true"
+                class="bg-muted text-muted-foreground grid size-8 shrink-0 place-items-center rounded-md"
+              >
+                <vx-icon class="animate-spin" size="s">
+                  progress_activity
+                </vx-icon>
+              </span>
+              <div class="flex min-w-0 grow flex-col">
+                <span class="truncate text-sm font-medium" [title]="name">
+                  {{ name }}
+                </span>
+                <span class="text-muted-foreground truncate text-xs">
+                  {{ t('uploading') }}
+                </span>
+              </div>
+            </li>
+          }
         </ul>
       }
     </ng-container>
@@ -174,6 +194,8 @@ export interface AttachmentListItem {
 })
 export class AttachmentList {
   readonly attachments = input<readonly AttachmentListItem[]>([]);
+  /** Names of the files being uploaded, shown below the attachments. */
+  readonly uploading = input<readonly string[]>([]);
   readonly loading = input(false, { transform: booleanAttribute });
   readonly error = input<ApiError | null>(null);
   readonly removable = input(true, { transform: booleanAttribute });

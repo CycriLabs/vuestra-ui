@@ -1,5 +1,6 @@
 {
   "add": "Anhang hinzufügen",
+  "uploading": "Wird hochgeladen…",
   "open": "\"{{ name }}\" öffnen",
   "download": "\"{{ name }}\" herunterladen",
   "remove": "\"{{ name }}\" entfernen",

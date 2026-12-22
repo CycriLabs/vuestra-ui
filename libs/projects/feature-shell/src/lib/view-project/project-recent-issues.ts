@@ -2,6 +2,7 @@ import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CardImports } from '@vuestra/components/card';
 import { ApiErrorBox } from '@vuestra/components/notification';
+import { SkeletonDirective } from '@vuestra/components/skeleton';
 import {
   CellDef,
   DataTable,
@@ -46,6 +47,7 @@ const RECENT_COLUMNS: TableColumn<IssueDto>[] = [
     TimeAgoPipe,
     TranslocoDatePipe,
     PersonAvatarLazy,
+    SkeletonDirective,
     IssueKey,
     UnassignedAvatar,
     WorkflowStateLabel,
@@ -65,6 +67,12 @@ const RECENT_COLUMNS: TableColumn<IssueDto>[] = [
         @if (issuesQuery.isError()) {
           <vx-card-content>
             <vx-api-error-box [query]="issuesQuery" />
+          </vx-card-content>
+        } @else if (issuesQuery.isLoading()) {
+          <vx-card-content>
+            <div
+              *vxSkeleton="true; repeat: 5; className: 'mb-2'; height: '32px'"
+            ></div>
           </vx-card-content>
         } @else if (recentIssues().length === 0) {
           <vx-card-content class="text-muted-foreground text-sm">

@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router, RouterOutlet } from '@angular/router';
-import { TranslocoTestingModule } from '@vuestra/core/i18n';
+import { TranslocoService, TranslocoTestingModule } from '@vuestra/core/i18n';
 import { injectBreadcrumbLabel } from './breadcrumb-labels';
 import { BreadcrumbComponent } from './breadcrumb.component';
 
@@ -83,6 +83,23 @@ describe('BreadcrumbComponent', () => {
     const read = await labels();
 
     expect(read()).toEqual(['Home', 'Projects', 'View']);
+  });
+
+  it('leaves out a title whose translations are not loaded yet', async () => {
+    name.set(undefined);
+    TestBed.inject(Router).config[0].children![0].title = 'feature.view';
+    const read = await labels();
+
+    expect(read()).toEqual(['Home', 'Projects']);
+
+    TestBed.inject(TranslocoService).setTranslation(
+      { feature: { view: 'View project' } },
+      'en'
+    );
+    TestBed.inject(TranslocoService).setActiveLang('en');
+    TestBed.tick();
+
+    expect(read()).toEqual(['Home', 'Projects', 'View project']);
   });
 
   it('labels the parent route, e.g. the project above an issue', async () => {

@@ -88,6 +88,7 @@ export interface AttachmentsAdapter {
         [attachments]="attachments()"
         [error]="error()"
         [loading]="query.isPending()"
+        [uploading]="uploadingNames()"
         (add)="add()"
         (download)="download($event)"
         (open)="open($event)"
@@ -121,6 +122,12 @@ export class EntityAttachments {
   });
   /** Whether files are being uploaded, e.g. to disable an add button. */
   readonly uploading = computed(() => this.uploadMutation.isPending());
+  protected readonly uploadingNames = computed(() => {
+    const upload = this.uploadMutation.variables();
+    return upload && this.uploading()
+      ? upload.files.map(file => upload.displayName || file.name)
+      : [];
+  });
   protected readonly attachments = computed(() => this.query.data() ?? []);
   protected readonly error = computed(() => toApiError(this.query.error()));
 

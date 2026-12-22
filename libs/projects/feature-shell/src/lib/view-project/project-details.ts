@@ -8,7 +8,8 @@ import { ApiErrorBox } from '@vuestra/components/notification';
 import { SkeletonDirective } from '@vuestra/components/skeleton';
 import { Stat, Stats } from '@vuestra/components/stat';
 import { Tag } from '@vuestra/components/tag';
-import { translate, TranslocoDirective } from '@vuestra/core/i18n';
+import { Tooltip } from '@vuestra/components/tooltip';
+import { TranslocoDirective } from '@vuestra/core/i18n';
 import { ProjectComments } from '@vuestra/projects/shared';
 import { ProjectAttachmentsAdapters } from '../attachments/project-attachments-adapters';
 import { ProjectAboutCard } from './project-about-card';
@@ -38,6 +39,7 @@ import { ViewProjectStore } from './view-project-store';
     Stat,
     Stats,
     Tag,
+    Tooltip,
     ProjectAboutCard,
     ProjectComments,
     ProjectRecentIssues,
@@ -54,124 +56,177 @@ import { ViewProjectStore } from './view-project-store';
         *transloco="let t; prefix: 'projects.secViewProject'"
         class="flex flex-col gap-3"
       >
+        @let overdue = firstOverdue();
+        @let overdueText =
+          !openIssuesQuery.isSuccess()
+            ? ''
+            : overdue
+              ? t('overdueFirst', {
+                  key: overdue.businessId,
+                  title: overdue.title,
+                })
+              : t('nothingOverdue');
+        @let versions = milestoneVersions();
+        @let finishedText =
+          versions.finished
+            ? t('milestoneFinished', { version: versions.finished })
+            : '';
+        @let openText =
+          versions.open ? t('milestoneOpen', { version: versions.open }) : '';
+
         <vx-stats>
           <vx-stat
+            *vxSkeleton="openIssuesQuery.isLoading(); height: statHeight"
             [description]="openDescription()"
             [title]="t('openIssues')"
-            [value]="openCount()"
+            [value]="openCount() ?? '—'"
           />
           <vx-stat
+            *vxSkeleton="
+              openIssuesQuery.isLoading() || doneIssuesQuery.isLoading();
+              height: statHeight
+            "
             [description]="t('ofIssues', { total: totalCount() ?? '—' })"
             [title]="t('done')"
-            [value]="doneCount()"
+            [value]="doneCount() ?? '—'"
           />
           <vx-stat
+            *vxSkeleton="openIssuesQuery.isLoading(); height: statHeight"
             [class]="overdueClass()"
-            [description]="overdueDescription()"
+            [description]="overdueText"
             [title]="t('overdue')"
-            [value]="overdueCount()"
+            [value]="overdueCount() ?? '—'"
           />
           <vx-stat
-            [description]="milestoneDescription()"
+            *vxSkeleton="milestonesQuery.isLoading(); height: statHeight"
+            [description]="
+              finishedText && openText
+                ? finishedText + ' · ' + openText
+                : finishedText || openText
+            "
             [title]="t('milestones')"
-            [value]="milestoneCount()"
+            [value]="milestoneCount() ?? '—'"
           />
         </vx-stats>
 
-        <!-- the side column is as wide as one stat, so both rows align -->
-        <div class="grid items-start gap-3 lg:grid-cols-4">
-          <div class="flex min-w-0 flex-col gap-3 lg:col-span-3">
-            <project-sprint-card />
+        <!-- the side column is as wide as one stat, so both rows align; it
+             depends on the width of the content, not of the screen, since the
+             sidebar can be open or collapsed -->
+        <div class="@container">
+          <div class="grid items-start gap-3 @5xl:grid-cols-4">
+            <div class="flex min-w-0 flex-col gap-3 @5xl:col-span-3">
+              <project-sprint-card />
 
-            <project-recent-issues />
+              <project-recent-issues />
 
-            <vx-card>
-              <vx-card-header>
-                <vx-card-title>{{ t('recentComments') }}</vx-card-title>
-              </vx-card-header>
-              <vx-card-content>
-                @if (commentsQuery.isError()) {
-                  <vx-api-error-box [query]="commentsQuery" />
-                } @else if (commentsQuery.isLoading()) {
-                  <div
-                    *vxSkeleton="
-                      true;
-                      repeat: 3;
-                      className: 'mb-2';
-                      height: '48px'
-                    "
-                  ></div>
-                } @else if (commentsQuery.isSuccess()) {
-                  <project-comments
-                    [comments]="commentsQuery.data()"
-                    [projectSlug]="project.slug"
-                  />
-                }
-              </vx-card-content>
-            </vx-card>
-          </div>
-
-          <div class="flex min-w-0 flex-col gap-3">
-            <project-about-card [project]="project" />
-
-            @if (attachmentsAdapter(); as adapter) {
               <vx-card>
                 <vx-card-header>
-                  <vx-card-title>{{ t('attachments') }}</vx-card-title>
-                  <button
-                    size="sm"
-                    variant="outline"
-                    vx-button
-                    [disabled]="attachments.uploading()"
-                    (click)="attachments.add()"
-                  >
-                    <vx-icon size="s">add</vx-icon>
-                    {{ t('addAttachment') }}
-                  </button>
+                  <vx-card-title>{{ t('recentComments') }}</vx-card-title>
                 </vx-card-header>
                 <vx-card-content>
-                  <entity-attachments
-                    #attachments="entityAttachments"
-                    [adapter]="adapter"
-                    [addButton]="false"
-                  />
+                  @if (commentsQuery.isError()) {
+                    <vx-api-error-box [query]="commentsQuery" />
+                  } @else if (commentsQuery.isLoading()) {
+                    <div
+                      *vxSkeleton="
+                        true;
+                        repeat: 3;
+                        className: 'mb-2';
+                        height: '48px'
+                      "
+                    ></div>
+                  } @else if (commentsQuery.isSuccess()) {
+                    <project-comments
+                      [comments]="commentsQuery.data()"
+                      [projectSlug]="project.slug"
+                    />
+                  }
                 </vx-card-content>
               </vx-card>
-            }
+            </div>
 
-            <vx-card>
-              <vx-card-header>
-                <vx-card-title>{{ t('milestones') }}</vx-card-title>
-                <a
-                  class="text-primary text-sm hover:underline"
-                  routerLink="../milestones"
-                >
-                  {{ t('all') }}
-                </a>
-              </vx-card-header>
-              <vx-card-content>
-                <ul class="flex flex-col gap-2 text-sm">
-                  @for (milestone of recentMilestones(); track milestone.id) {
-                    <li class="flex items-center justify-between gap-2">
-                      <span class="truncate font-medium">
-                        {{ milestone.version }}
-                      </span>
-                      @if (milestone.closed) {
-                        <vx-tag prependIcon="check" variant="success">
-                          {{ t('finished') }}
-                        </vx-tag>
-                      } @else {
-                        <vx-tag outline>{{ t('open') }}</vx-tag>
+            <div class="flex min-w-0 flex-col gap-3">
+              <project-about-card [project]="project" />
+
+              @if (attachmentsAdapter(); as adapter) {
+                <vx-card>
+                  <vx-card-header>
+                    <vx-card-title class="truncate">
+                      {{ t('attachments') }}
+                    </vx-card-title>
+                    <button
+                      class="shrink-0"
+                      size="icon-s"
+                      variant="outline"
+                      vx-button
+                      [attr.aria-label]="t('addAttachment')"
+                      [disabled]="attachments.uploading()"
+                      [vxTooltip]="t('addAttachment')"
+                      (click)="attachments.add()"
+                    >
+                      <vx-icon size="s">add</vx-icon>
+                    </button>
+                  </vx-card-header>
+                  <vx-card-content>
+                    <entity-attachments
+                      #attachments="entityAttachments"
+                      [adapter]="adapter"
+                      [addButton]="false"
+                    />
+                  </vx-card-content>
+                </vx-card>
+              }
+
+              <vx-card>
+                <vx-card-header>
+                  <vx-card-title>{{ t('milestones') }}</vx-card-title>
+                  <a
+                    class="text-primary text-sm hover:underline"
+                    routerLink="../milestones"
+                  >
+                    {{ t('all') }}
+                  </a>
+                </vx-card-header>
+                <vx-card-content>
+                  @if (milestonesQuery.isError()) {
+                    <vx-api-error-box [query]="milestonesQuery" />
+                  } @else if (milestonesQuery.isLoading()) {
+                    <div
+                      *vxSkeleton="
+                        true;
+                        repeat: 3;
+                        className: 'mb-2';
+                        height: '24px'
+                      "
+                    ></div>
+                  } @else {
+                    <ul class="flex flex-col gap-2 text-sm">
+                      @for (
+                        milestone of recentMilestones();
+                        track milestone.id
+                      ) {
+                        <li class="flex items-center justify-between gap-2">
+                          <span class="truncate font-medium">
+                            {{ milestone.version }}
+                          </span>
+                          @if (milestone.closed) {
+                            <vx-tag prependIcon="check" variant="success">
+                              {{ t('finished') }}
+                            </vx-tag>
+                          } @else {
+                            <vx-tag outline>{{ t('open') }}</vx-tag>
+                          }
+                        </li>
+                      } @empty {
+                        <li class="text-muted-foreground">
+                          {{ t('noMilestones') }}
+                        </li>
                       }
-                    </li>
-                  } @empty {
-                    <li class="text-muted-foreground">
-                      {{ t('noMilestones') }}
-                    </li>
+                    </ul>
                   }
-                </ul>
-              </vx-card-content>
-            </vx-card>
+                </vx-card-content>
+              </vx-card>
+            </div>
           </div>
         </div>
       </div>
@@ -185,17 +240,23 @@ export class ProjectDetails {
 
   protected readonly projectQuery = this.store.projectQuery;
   protected readonly commentsQuery = this.store.commentsQuery;
+  protected readonly openIssuesQuery = this.store.openIssuesQuery;
+  protected readonly doneIssuesQuery = this.store.doneIssuesQuery;
+  protected readonly milestonesQuery = this.store.milestonesQuery;
+
+  /** Height of a stat with a one-line description, for its placeholder. */
+  protected readonly statHeight = '98px';
 
   private readonly today = new Date();
 
   private readonly openIssues = computed(
-    () => this.store.openIssuesQuery.data()?.data ?? []
+    () => this.openIssuesQuery.data()?.data ?? []
   );
   protected readonly openCount = computed(
-    () => this.store.openIssuesQuery.data()?.meta.totalCount ?? null
+    () => this.openIssuesQuery.data()?.meta.totalCount ?? null
   );
   protected readonly doneCount = computed(
-    () => this.store.doneIssuesQuery.data()?.meta.totalCount ?? null
+    () => this.doneIssuesQuery.data()?.meta.totalCount ?? null
   );
   protected readonly totalCount = computed(() => {
     const open = this.openCount();
@@ -213,43 +274,25 @@ export class ProjectDetails {
     overdueIssues(this.openIssues(), this.today)
   );
   protected readonly overdueCount = computed(() =>
-    this.store.openIssuesQuery.isSuccess() ? this.overdue().length : null
+    this.openIssuesQuery.isSuccess() ? this.overdue().length : null
   );
   protected readonly overdueClass = computed(() =>
     this.overdue().length > 0 ? '[&_.stat-value]:text-destructive' : ''
   );
-  protected readonly overdueDescription = computed(() => {
-    const first = this.overdue()[0];
-    return first
-      ? translate('projects.secViewProject.overdueFirst', {
-          key: first.businessId,
-          title: first.title,
-        })
-      : translate('projects.secViewProject.nothingOverdue');
-  });
+  protected readonly firstOverdue = computed(() => this.overdue()[0]);
 
   protected readonly milestones = computed(
-    () => this.store.milestonesQuery.data()?.data ?? []
+    () => this.milestonesQuery.data()?.data ?? []
   );
   protected readonly milestoneCount = computed(
-    () => this.store.milestonesQuery.data()?.meta.totalCount ?? null
+    () => this.milestonesQuery.data()?.meta.totalCount ?? null
   );
   protected readonly recentMilestones = computed(() =>
     this.milestones().slice(0, 5)
   );
-  protected readonly milestoneDescription = computed(() => {
-    const { finished, open } = milestoneSummary(this.milestones());
-    return [
-      finished &&
-        translate('projects.secViewProject.milestoneFinished', {
-          version: finished,
-        }),
-      open &&
-        translate('projects.secViewProject.milestoneOpen', { version: open }),
-    ]
-      .filter(Boolean)
-      .join(' · ');
-  });
+  protected readonly milestoneVersions = computed(() =>
+    milestoneSummary(this.milestones())
+  );
 
   protected readonly attachmentsAdapter = computed(() => {
     const slug = this.projectQuery.data()?.slug;

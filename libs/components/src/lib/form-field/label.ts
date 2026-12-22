@@ -1,11 +1,13 @@
-import { Directive, ElementRef, inject } from '@angular/core';
+import { _IdGenerator } from '@angular/cdk/a11y';
+import { Directive, ElementRef, inject, input } from '@angular/core';
 
 /**
  * The label for a `vx-form-field`.
  *
  * Native `<label for>` only activates labelable elements (inputs, buttons, …).
  * For custom controls like `vx-select`, whose `id` sits on a non-labelable
- * element, a click on the label is forwarded as focus and click to the control.
+ * element, a click on the label is forwarded as focus and click to the control,
+ * and the form field hands the label's `id` to the control to be named by it.
  *
  * Inside a form field with a required control, an asterisk is appended. It is
  * hidden from screen readers; the control itself is announced as required.
@@ -22,10 +24,13 @@ import { Directive, ElementRef, inject } from '@angular/core';
   host: {
     class:
       'group-data-invalid/form-field:text-destructive group-data-required/form-field:after:text-destructive text-sm leading-none font-medium select-none group-data-required/form-field:relative group-data-required/form-field:inline-block group-data-required/form-field:align-text-top group-data-required/form-field:after:absolute group-data-required/form-field:after:ms-0.5 group-data-required/form-field:after:content-["*"_/_""]',
+    '[id]': 'id()',
     '(click)': 'onClick($event)',
   },
 })
 export class Label {
+  readonly id = input<string>(inject(_IdGenerator).getId('vx-label-'));
+
   private readonly element = inject<ElementRef<HTMLElement>>(ElementRef);
 
   protected onClick(event: MouseEvent) {
