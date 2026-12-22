@@ -27,7 +27,9 @@ export class HttpNotFoundInterceptor implements HttpInterceptor {
           errResponse.status === 404 &&
           request.context.get(REDIRECT_ON_404)
         ) {
-          this.router.navigate(['/not-found']);
+          // the broken URL must not stay in the history: going back to it would
+          // only redirect here again
+          this.router.navigate(['/not-found'], { replaceUrl: true });
         }
         return throwError(() => errResponse);
       })

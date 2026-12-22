@@ -113,7 +113,9 @@ describe('HttpNotFoundInterceptor', () => {
     await expect(
       lastValueFrom(interceptor.intercept(request, mockHandler))
     ).rejects.toBe(error);
-    expect(mockRouter.navigate).toHaveBeenCalledWith(['/not-found']);
+    expect(mockRouter.navigate).toHaveBeenCalledWith(['/not-found'], {
+      replaceUrl: true,
+    });
     expect(mockRouter.navigate).toHaveBeenCalledTimes(1);
   });
 
