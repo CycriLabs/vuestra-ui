@@ -59,6 +59,11 @@ export class AccountDetailsStore extends composeMixins(Pagination, DateRange) {
       : null;
   });
 
+  /** The current page may not exist in the new range. */
+  override onDateRangeChange() {
+    this.pageIndex.set(this.getFirstPage());
+  }
+
   selectEntity(entity: TransactionDto) {
     this.queryParamTransactionId.update(current =>
       current !== entity.id ? entity.id : null

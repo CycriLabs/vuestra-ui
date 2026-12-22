@@ -190,7 +190,7 @@
     "filter": "Transaktionen filtern",
     "list-label": "Transaktionen",
     "no-transactions": "Keine Transaktionen gefunden",
-    "no-transactions-description": "Sie haben noch keine Transaktionen für dieses Konto erstellt.",
+    "no-transactions-description": "Für die aktuelle Auswahl gibt es keine Transaktionen.",
     "add-transfer": "Umbuchung",
     "tags": "Tags",
     "no-tags": "Keine Tags",
