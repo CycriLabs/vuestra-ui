@@ -49,15 +49,20 @@ import { ViewProjectStore } from './view-project-store';
           />
 
           <dl
-            class="[&_dt]:text-muted-foreground grid grid-cols-[--spacing(24)_minmax(0,1fr)] items-center gap-x-3 gap-y-2.5 text-sm [&_dd]:min-w-0"
+            class="[&_dt]:text-muted-foreground grid grid-cols-[--spacing(20)_minmax(0,1fr)] items-center gap-x-3 gap-y-2.5 text-sm [&_dd]:min-w-0"
           >
             <dt>{{ t('manager') }}</dt>
             <dd>
               @if (p.manager) {
                 <person-avatar-lazy showName [personId]="p.manager" />
               } @else {
-                <button vx-filter-chip (click)="onSetManager(p)">
-                  {{ t('setManager') }}
+                <button
+                  class="max-w-full"
+                  vx-filter-chip
+                  [title]="t('setManager')"
+                  (click)="onSetManager(p)"
+                >
+                  <span class="truncate">{{ t('setManager') }}</span>
                 </button>
               }
             </dd>
@@ -77,7 +82,7 @@ import { ViewProjectStore } from './view-project-store';
             <dd>
               <vx-switch
                 showLabels
-                [ariaLabel]="t('scrum')"
+                [ariaLabel]="t('planning')"
                 [checked]="p.scrumEnabled"
                 [disabled]="updateProjectMutation.isPending()"
                 [offLabel]="t('scrumOff')"

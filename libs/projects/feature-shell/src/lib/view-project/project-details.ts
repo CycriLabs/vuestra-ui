@@ -87,117 +87,124 @@ import { ViewProjectStore } from './view-project-store';
           />
         </vx-stats>
 
-        <!-- the side column is as wide as one stat, so both rows align -->
-        <div class="grid items-start gap-3 lg:grid-cols-4">
-          <div class="flex min-w-0 flex-col gap-3 lg:col-span-3">
-            <project-sprint-card />
+        <!-- the side column is as wide as one stat, so both rows align; it
+             depends on the width of the content, not of the screen, since the
+             sidebar can be open or collapsed -->
+        <div class="@container">
+          <div class="grid items-start gap-3 @5xl:grid-cols-4">
+            <div class="flex min-w-0 flex-col gap-3 @5xl:col-span-3">
+              <project-sprint-card />
 
-            <project-recent-issues />
+              <project-recent-issues />
 
-            <vx-card>
-              <vx-card-header>
-                <vx-card-title>{{ t('recentComments') }}</vx-card-title>
-              </vx-card-header>
-              <vx-card-content>
-                @if (commentsQuery.isError()) {
-                  <vx-api-error-box [query]="commentsQuery" />
-                } @else if (commentsQuery.isLoading()) {
-                  <div
-                    *vxSkeleton="
-                      true;
-                      repeat: 3;
-                      className: 'mb-2';
-                      height: '48px'
-                    "
-                  ></div>
-                } @else if (commentsQuery.isSuccess()) {
-                  <project-comments
-                    [comments]="commentsQuery.data()"
-                    [projectSlug]="project.slug"
-                  />
-                }
-              </vx-card-content>
-            </vx-card>
-          </div>
-
-          <div class="flex min-w-0 flex-col gap-3">
-            <project-about-card [project]="project" />
-
-            @if (attachmentsAdapter(); as adapter) {
               <vx-card>
                 <vx-card-header>
-                  <vx-card-title class="truncate">
-                    {{ t('attachments') }}
-                  </vx-card-title>
-                  <button
-                    class="shrink-0"
-                    size="icon-s"
-                    variant="outline"
-                    vx-button
-                    [attr.aria-label]="t('addAttachment')"
-                    [disabled]="attachments.uploading()"
-                    [vxTooltip]="t('addAttachment')"
-                    (click)="attachments.add()"
-                  >
-                    <vx-icon size="s">add</vx-icon>
-                  </button>
+                  <vx-card-title>{{ t('recentComments') }}</vx-card-title>
                 </vx-card-header>
                 <vx-card-content>
-                  <entity-attachments
-                    #attachments="entityAttachments"
-                    [adapter]="adapter"
-                    [addButton]="false"
-                  />
+                  @if (commentsQuery.isError()) {
+                    <vx-api-error-box [query]="commentsQuery" />
+                  } @else if (commentsQuery.isLoading()) {
+                    <div
+                      *vxSkeleton="
+                        true;
+                        repeat: 3;
+                        className: 'mb-2';
+                        height: '48px'
+                      "
+                    ></div>
+                  } @else if (commentsQuery.isSuccess()) {
+                    <project-comments
+                      [comments]="commentsQuery.data()"
+                      [projectSlug]="project.slug"
+                    />
+                  }
                 </vx-card-content>
               </vx-card>
-            }
+            </div>
 
-            <vx-card>
-              <vx-card-header>
-                <vx-card-title>{{ t('milestones') }}</vx-card-title>
-                <a
-                  class="text-primary text-sm hover:underline"
-                  routerLink="../milestones"
-                >
-                  {{ t('all') }}
-                </a>
-              </vx-card-header>
-              <vx-card-content>
-                @if (milestonesQuery.isError()) {
-                  <vx-api-error-box [query]="milestonesQuery" />
-                } @else if (milestonesQuery.isLoading()) {
-                  <div
-                    *vxSkeleton="
-                      true;
-                      repeat: 3;
-                      className: 'mb-2';
-                      height: '24px'
-                    "
-                  ></div>
-                } @else {
-                  <ul class="flex flex-col gap-2 text-sm">
-                    @for (milestone of recentMilestones(); track milestone.id) {
-                      <li class="flex items-center justify-between gap-2">
-                        <span class="truncate font-medium">
-                          {{ milestone.version }}
-                        </span>
-                        @if (milestone.closed) {
-                          <vx-tag prependIcon="check" variant="success">
-                            {{ t('finished') }}
-                          </vx-tag>
-                        } @else {
-                          <vx-tag outline>{{ t('open') }}</vx-tag>
-                        }
-                      </li>
-                    } @empty {
-                      <li class="text-muted-foreground">
-                        {{ t('noMilestones') }}
-                      </li>
-                    }
-                  </ul>
-                }
-              </vx-card-content>
-            </vx-card>
+            <div class="flex min-w-0 flex-col gap-3">
+              <project-about-card [project]="project" />
+
+              @if (attachmentsAdapter(); as adapter) {
+                <vx-card>
+                  <vx-card-header>
+                    <vx-card-title class="truncate">
+                      {{ t('attachments') }}
+                    </vx-card-title>
+                    <button
+                      class="shrink-0"
+                      size="icon-s"
+                      variant="outline"
+                      vx-button
+                      [attr.aria-label]="t('addAttachment')"
+                      [disabled]="attachments.uploading()"
+                      [vxTooltip]="t('addAttachment')"
+                      (click)="attachments.add()"
+                    >
+                      <vx-icon size="s">add</vx-icon>
+                    </button>
+                  </vx-card-header>
+                  <vx-card-content>
+                    <entity-attachments
+                      #attachments="entityAttachments"
+                      [adapter]="adapter"
+                      [addButton]="false"
+                    />
+                  </vx-card-content>
+                </vx-card>
+              }
+
+              <vx-card>
+                <vx-card-header>
+                  <vx-card-title>{{ t('milestones') }}</vx-card-title>
+                  <a
+                    class="text-primary text-sm hover:underline"
+                    routerLink="../milestones"
+                  >
+                    {{ t('all') }}
+                  </a>
+                </vx-card-header>
+                <vx-card-content>
+                  @if (milestonesQuery.isError()) {
+                    <vx-api-error-box [query]="milestonesQuery" />
+                  } @else if (milestonesQuery.isLoading()) {
+                    <div
+                      *vxSkeleton="
+                        true;
+                        repeat: 3;
+                        className: 'mb-2';
+                        height: '24px'
+                      "
+                    ></div>
+                  } @else {
+                    <ul class="flex flex-col gap-2 text-sm">
+                      @for (
+                        milestone of recentMilestones();
+                        track milestone.id
+                      ) {
+                        <li class="flex items-center justify-between gap-2">
+                          <span class="truncate font-medium">
+                            {{ milestone.version }}
+                          </span>
+                          @if (milestone.closed) {
+                            <vx-tag prependIcon="check" variant="success">
+                              {{ t('finished') }}
+                            </vx-tag>
+                          } @else {
+                            <vx-tag outline>{{ t('open') }}</vx-tag>
+                          }
+                        </li>
+                      } @empty {
+                        <li class="text-muted-foreground">
+                          {{ t('noMilestones') }}
+                        </li>
+                      }
+                    </ul>
+                  }
+                </vx-card-content>
+              </vx-card>
+            </div>
           </div>
         </div>
       </div>
