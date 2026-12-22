@@ -51,7 +51,9 @@ Each flow is exercised through the states the change can reach:
 
 ## Data
 
-You are working on the developer's own dev database. Create the records a flow needs yourself, named with the prefix `ui-review`, and delete only records with that prefix. Records that were already there stay untouched. When a flow needs data you cannot create through the UI, mark it `blocked` and name the data it needs.
+The review runs against a throwaway database, so exercise the app fully: save edit dialogs, submit invalid input to see the server's answer, change states, start sprints, delete records. Check after each write that the result shows where the user expects it (the list, the detail, the stats) and survives a reload. Name records you create with the prefix `ui-review`, so they are easy to tell apart in screenshots. When a flow needs data you cannot create through the UI, mark it `blocked` and name the data it needs.
+
+When the brief says the database is not throwaway, keep existing records as they are: open dialogs and cancel them, toggle settings back, and delete only the `ui-review` records you created.
 
 ## Report
 

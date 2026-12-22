@@ -39,7 +39,7 @@ Find routes by following `apps/vuestra/src/app/app.routes.ts` into the library's
 
 **Route mode.** Resolve the route to its component and read it with the child components its template uses. List every area of the page (cards, tables, stats, header, tabs) and every action it offers (buttons, links, dialogs, switches, uploads). Add flows for the edge cases the page can reach: a record without data (empty states) and an ID that does not exist. Done when every area and action is covered by a flow.
 
-Both modes: a flow that needs data which only exists in certain states (an active sprint, a closed milestone) names the record to use, or says to create one with the `ui-review` prefix. Show the plan to the user in one compact table before dispatching.
+Both modes: flows go through with writes (save, delete, state changes), since the review runs against a throwaway database. A flow that needs data which only exists in certain states (an active sprint, a closed milestone) names the record to use, or says to create one with the `ui-review` prefix. Show the plan to the user in one compact table before dispatching. When the user says the database must stay as it is, tell the reviewer in the brief.
 
 ## 4. Dispatch the reviewer
 
