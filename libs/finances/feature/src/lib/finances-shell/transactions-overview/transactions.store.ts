@@ -1,6 +1,6 @@
 import { computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { addDays, DateRange } from '@vuestra/components/date-picker';
+import { DateRange } from '@vuestra/components/date-picker';
 import {
   dateRangeFilter,
   filterState,
@@ -39,11 +39,6 @@ export function currentQuarter(): DateRange {
     start: startOfQuarter(now),
     end: new Date(end.getFullYear(), end.getMonth(), end.getDate()),
   };
-}
-
-/** The start of a local day, as the server takes it, e.g. `2026-11-12T00:00:00`. */
-function startOfDayParam(day: Date): string {
-  return `${formatDay(day)}T00:00:00`;
 }
 
 /**
@@ -94,11 +89,8 @@ export class TransactionsStore extends composeMixins(Pagination) {
     return {
       description: description || undefined,
       category: category.length > 0 ? [...category] : undefined,
-      startDate: issued?.start ? startOfDayParam(issued.start) : undefined,
-      // the server takes the transactions before the end
-      endDate: issued?.end
-        ? startOfDayParam(addDays(issued.end, 1))
-        : undefined,
+      startDate: issued?.start ? formatDay(issued.start) : undefined,
+      endDate: issued?.end ? formatDay(issued.end) : undefined,
     };
   });
 

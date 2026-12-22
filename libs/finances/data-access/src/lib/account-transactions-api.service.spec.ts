@@ -1,4 +1,3 @@
-import { HttpParams } from '@angular/common/http';
 import { HttpTestingController } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { provideHttpTesting } from '@vuestra/core/http/testing';
@@ -41,16 +40,20 @@ describe('AccountTransactionsApiService', () => {
   it('should fetch transactions', async () => {
     const response = {};
 
-    const result$ = service.read('123', new HttpParams(), {
-      $skip: 0,
-      $top: 10,
-    });
+    const result$ = service.read(
+      '123',
+      { startDate: '2026-10-01', endDate: '2026-12-31' },
+      {
+        $skip: 0,
+        $top: 10,
+      }
+    );
     const result = firstValueFrom(result$);
 
     httpController
       .expectOne({
         method: 'GET',
-        url: `https://api.cycrilabs.com/api/business/query/accounting/accounts/123/transactions?$skip=0&$top=10`,
+        url: `https://api.cycrilabs.com/api/business/query/accounting/accounts/123/transactions?$skip=0&$top=10&endDate=2026-12-31&startDate=2026-10-01`,
       })
       .flush(response);
 
@@ -142,7 +145,7 @@ describe('AccountTransactionsApiService', () => {
   it('should fetch transaction data', async () => {
     const response = {};
 
-    const result$ = service.readData('123', new HttpParams());
+    const result$ = service.readData('123', {});
     const result = firstValueFrom(result$);
 
     httpController

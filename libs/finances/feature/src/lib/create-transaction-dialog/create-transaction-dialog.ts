@@ -26,6 +26,7 @@ import {
 import { SelectButtonImports } from '@vuestra/components/select-button';
 import { ApiError } from '@vuestra/core/http';
 import { TranslocoDirective } from '@vuestra/core/i18n';
+import { format } from '@vuestra/core/time';
 import {
   AccountDto,
   CategoryDto,
@@ -54,7 +55,7 @@ const initialModel = {
   category: null as CategoryDto | null,
   description: '',
   amount: 0,
-  issueDate: new Date(),
+  date: new Date(),
   items: [] as TransactionItemDto[],
 };
 
@@ -195,7 +196,7 @@ export interface CreateTransactionDialogData {
             <label for="issueDate" vxLabel>
               {{ t('sec-transaction-dialog.issue-date') }}
             </label>
-            <vx-date-picker id="issueDate" [formField]="form.issueDate" />
+            <vx-date-picker id="issueDate" [formField]="form.date" />
           </vx-form-field>
         </div>
       </div>
@@ -253,7 +254,7 @@ export class CreateTransactionDialog {
     required(schemaPath.description);
     required(schemaPath.amount);
     min(schemaPath.amount, 0.01);
-    required(schemaPath.issueDate);
+    required(schemaPath.date);
   });
 
   protected readonly checked = signal(false);
@@ -293,7 +294,7 @@ export class CreateTransactionDialog {
           createPayload({
             ...payload,
             amount: direction === 'EXPENSE' ? -amount : amount,
-            issueDate: payload.issueDate.toISOString(),
+            date: format(payload.date, 'yyyy-MM-dd'),
             categoryId: payload.category?.id ?? null,
             items: [],
           })

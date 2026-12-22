@@ -9,13 +9,13 @@ import {
   signal,
 } from '@angular/core';
 import { Avatar } from '@vuestra/components/avatar';
-import { DateTimeDisplayComponent } from '@vuestra/components/date-time-display';
 import { Tag } from '@vuestra/components/tag';
 import { CategoryDto, TransactionDto } from '@vuestra/finances/api';
 import { TransactionAmountComponent } from '../transaction-amount/transaction-amount.component';
 import { TransactionCategory } from '../transaction-category/transaction-category';
 import { TransactionCategoryPicker } from '../transaction-category/transaction-category-picker';
 import { TransactionStatusPipe } from '../transaction-status/transaction-status.pipe';
+import { TransactionDate } from './transaction-date';
 
 /** A category picked for a transaction, `null` to remove its category. */
 export interface TransactionCategoryChange {
@@ -31,7 +31,7 @@ export interface TransactionCategoryChange {
   selector: 'transaction-list-item',
   imports: [
     Avatar,
-    DateTimeDisplayComponent,
+    TransactionDate,
     Tag,
     TransactionAmountComponent,
     TransactionCategory,
@@ -61,9 +61,9 @@ export interface TransactionCategoryChange {
             >
           }
         </span>
-        <vx-date-time
+        <transaction-date
           class="text-muted-foreground text-xs"
-          [date]="transaction().issueDate"
+          [transaction]="transaction()"
         />
       </span>
     </span>

@@ -23,7 +23,10 @@ export interface TransactionDto {
   description?: string;
   /** Negative amounts are outflows, positive amounts inflows. */
   amount: number;
-  issueDate: string;
+  /** Day of the transaction (`yyyy-MM-dd`). */
+  date: string;
+  /** Local time without a time zone (`HH:mm:ss`), if it is known. */
+  time?: string | null;
   currency: string;
   notes?: string;
   /** Excluded transactions count in balances, but not in reports and budgets. */

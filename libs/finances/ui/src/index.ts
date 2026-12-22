@@ -62,3 +62,4 @@ export {
   DividendSummary,
 } from './lib/dividend';
 export { EarningsEventList } from './lib/earnings';
+export { TransactionDate } from './lib/transaction-list/transaction-date';

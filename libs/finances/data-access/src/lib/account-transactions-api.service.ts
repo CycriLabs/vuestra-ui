@@ -1,4 +1,3 @@
-import { HttpParams } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import {
   CollectionDto,
@@ -11,6 +10,7 @@ import {
   AccountsApi,
   ApplyDraftTransactionDto,
   CreateTransactionDto,
+  DataFilterParams,
   DataPointDto,
   DiscardDraftTransactionDto,
   TransactionDto,
@@ -54,7 +54,7 @@ export class AccountTransactionsApiService {
 
   read(
     accountId: string,
-    params: HttpParams,
+    params: DataFilterParams,
     collectionParams: CollectionRequestDto
   ): Observable<CollectionDto<TransactionDto>> {
     return this.rb.get<CollectionDto<TransactionDto>>(
@@ -126,13 +126,13 @@ export class AccountTransactionsApiService {
 
   readData(
     accountId: string,
-    params: HttpParams
+    params: DataFilterParams
   ): Observable<CollectionDto<DataPointDto>> {
     return this.rb.get<CollectionDto<DataPointDto>>(
       AccountsApi.QUERY_ACCOUNT_TRANSACTION_DATA,
       {
         path: { id: accountId },
-        query: params,
+        query: { ...params },
       }
     );
   }

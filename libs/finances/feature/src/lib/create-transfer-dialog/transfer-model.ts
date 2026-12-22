@@ -18,7 +18,7 @@ export interface TransferModel {
   amount: number;
   /** Amount on the destination account, only used if the currencies differ. */
   toAmount: number;
-  issueDate: Date;
+  date: Date;
   description: string;
   notes: string;
 }
@@ -29,7 +29,7 @@ export function toTransferModel(from: AccountDto | null): TransferModel {
     to: null,
     amount: 0,
     toAmount: 0,
-    issueDate: new Date(),
+    date: new Date(),
     description: '',
     notes: '',
   };
@@ -49,7 +49,7 @@ export function transferSchema(sameAccountMessage: () => string) {
   return schema<TransferModel>(schemaPath => {
     required(schemaPath.from);
     required(schemaPath.to);
-    required(schemaPath.issueDate);
+    required(schemaPath.date);
     min(schemaPath.amount, 0.01);
     validate(schemaPath.to, ({ value, valueOf }) =>
       value() && value()?.id === valueOf(schemaPath.from)?.id
@@ -102,6 +102,6 @@ export function toTransferPayload(
     amount: model.amount,
     toAmount: differentCurrencies(from, to) ? model.toAmount : null,
     notes: model.notes.trim() || null,
-    issueDate: format(model.issueDate, "yyyy-MM-dd'T'HH:mm:ss"),
+    date: format(model.date, 'yyyy-MM-dd'),
   };
 }

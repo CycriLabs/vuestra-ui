@@ -73,7 +73,7 @@ export class DashboardStore {
       lastValueFrom(
         this.transactionsService.read({
           $top: RECENT_TRANSACTIONS,
-          $sort: ['issueDate,desc'],
+          $sort: ['date,desc'],
         })
       ),
   }));
