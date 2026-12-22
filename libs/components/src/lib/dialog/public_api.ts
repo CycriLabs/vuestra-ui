@@ -27,9 +27,24 @@ export {
 } from './dialog-content-directives';
 export { DialogFormDirective } from './dialog-form.directive';
 
+/**
+ * Without `providers`, whose type depends on the dialog and would keep the
+ * defaults from being spread into the config of a specific one.
+ */
+const CDK_DEFAULTS: Omit<DialogConfig, 'providers'> = new DialogConfig();
+
+/**
+ * The defaults of all dialogs. The CDK uses a provided config instead of its
+ * own defaults, so they are spread here: without them, a dialog has no role
+ * and does not return the focus to the element that opened it.
+ *
+ * `ariaModal` stays off as in the CDK: it hides overlays that a dialog opens,
+ * and everything outside of the dialog is `aria-hidden` anyway.
+ */
 export const DEFAULT_DIALOG_CONFIG_PROVIDER = {
   provide: DEFAULT_DIALOG_CONFIG,
   useValue: {
+    ...CDK_DEFAULTS,
     container: DialogContainer,
     width: '800px',
     maxWidth: '800px',
