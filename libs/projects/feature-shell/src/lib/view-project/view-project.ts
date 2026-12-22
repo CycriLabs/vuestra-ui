@@ -7,6 +7,8 @@ import {
   RouterLink,
   RouterOutlet,
 } from '@angular/router';
+import { PermissionsService } from '@vuestra/access/data-access';
+import { HasPermission } from '@vuestra/access/shared';
 import { injectBreadcrumbLabel } from '@vuestra/components/breadcrumb';
 import { Button } from '@vuestra/components/button';
 import {
@@ -41,6 +43,7 @@ const TABS_WITH_PRIMARY = ['backlog', 'sprint', 'milestones'];
 @Component({
   selector: 'view-project',
   imports: [
+    HasPermission,
     RouterLink,
     RouterOutlet,
     TranslocoDirective,
@@ -114,15 +117,17 @@ const TABS_WITH_PRIMARY = ['backlog', 'sprint', 'milestones'];
         >
           <vx-icon>edit</vx-icon> {{ t('edit') }}
         </button>
-        <button
-          *vxSkeleton="loading; type: 'vx-btn'"
-          vx-button
-          [disabled]="unavailable"
-          [variant]="newIssueVariant()"
-          (click)="onCreateIssue($event)"
-        >
-          <vx-icon>add</vx-icon> {{ t('newIssue') }}
-        </button>
+        <ng-container *vxHasPermission="'issues.create'">
+          <button
+            *vxSkeleton="loading; type: 'vx-btn'"
+            vx-button
+            [disabled]="unavailable"
+            [variant]="newIssueVariant()"
+            (click)="onCreateIssue($event)"
+          >
+            <vx-icon>add</vx-icon> {{ t('newIssue') }}
+          </button>
+        </ng-container>
       </ng-container>
 
       <nav
@@ -188,6 +193,7 @@ const TABS_WITH_PRIMARY = ['backlog', 'sprint', 'milestones'];
 })
 export class ViewProject {
   private readonly store = inject(ViewProjectStore);
+  private readonly permissions = inject(PermissionsService);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
   private readonly locale = injectLocale();
@@ -274,7 +280,7 @@ export class ViewProject {
   }
 
   onCreateIssue($event: Event) {
-    if (isTypingInForm($event)) {
+    if (isTypingInForm($event) || !this.permissions.has('issues.create')) {
       return true;
     }
 

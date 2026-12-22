@@ -1,3 +1,5 @@
+import { inject } from '@angular/core';
+import { PermissionsService } from '@vuestra/access/data-access';
 import {
   COMMAND_MODE,
   CommandItem,
@@ -27,6 +29,7 @@ export function registerProjectCommands(
   project: () => ProjectDto | undefined,
   createIssue: (project: ProjectDto) => void
 ): void {
+  const permissions = inject(PermissionsService);
   registerCommands({
     items: () => {
       const current = project();
@@ -37,7 +40,7 @@ export function registerProjectCommands(
     mode: COMMAND_MODE.commands,
     items: () => {
       const current = project();
-      return current
+      return current && permissions.has('issues.create')
         ? [
             {
               id: `project:${current.id}:create-issue`,

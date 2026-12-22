@@ -1,4 +1,5 @@
 import { Component, computed, inject, Signal } from '@angular/core';
+import { PermissionsService } from '@vuestra/access/data-access';
 import {
   VpBoard,
   VpBoardCardDef,
@@ -138,7 +139,7 @@ interface KanbanCard {
           <vp-board
             class="min-h-0 flex-1"
             [addLabel]="newIssue()"
-            [canAdd]="isInitialColumn"
+            [canAdd]="canAdd"
             [canDrop]="canDrop"
             [columnOf]="stateOf"
             [columns]="columns()"
@@ -168,6 +169,7 @@ interface KanbanCard {
 })
 export class ProjectBoards {
   protected readonly store = inject(ProjectBoardsStore);
+  private readonly permissions = inject(PermissionsService);
   private readonly projectStore = inject(ViewProjectStore);
 
   protected readonly projectQuery = this.store.projectQuery;
@@ -271,8 +273,9 @@ export class ProjectBoards {
   protected readonly stateOf = (card: KanbanCard) =>
     kanbanColumnOf(this.workflowQuery.data() ?? { states: [] }, card.stateId);
   /** Only the first column offers creating an issue, new issues start there. */
-  protected readonly isInitialColumn = (column: BoardColumn) =>
-    column.id === this.columns()[0]?.id;
+  protected readonly canAdd = (column: BoardColumn) =>
+    column.id === this.columns()[0]?.id &&
+    this.permissions.has('issues.create');
   protected readonly swimlaneOf = (card: KanbanCard) => card.swimlaneId;
   protected readonly idOf = (card: KanbanCard) => card.id;
 

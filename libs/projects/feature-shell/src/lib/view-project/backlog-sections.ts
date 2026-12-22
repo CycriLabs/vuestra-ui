@@ -101,7 +101,7 @@ const sectionKey = (section: BacklogSection) => section.id ?? 'backlog';
                   </p>
                 }
               </div>
-              @if (!section.sprint && actions()) {
+              @if (!section.sprint && actions() && canAddIssue()) {
                 <button
                   class="text-muted-foreground hover:bg-muted/50 hover:text-foreground flex w-full cursor-pointer items-center gap-2 border-t px-3 py-2 text-start text-sm"
                   type="button"
@@ -144,6 +144,8 @@ export class BacklogSections {
   readonly disabled = input(false, { transform: booleanAttribute });
   /** Shows the actions of the sprints: start, complete, edit and delete. */
   readonly actions = input(false, { transform: booleanAttribute });
+  /** Whether the actions include adding issues to the backlog. */
+  readonly canAddIssue = input(true, { transform: booleanAttribute });
   /** Whether a planned sprint can be started, i.e. no sprint is active. */
   readonly canStart = input(true, { transform: booleanAttribute });
   /** Workflow states by ID, to show the state of each issue. */

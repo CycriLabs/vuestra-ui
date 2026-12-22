@@ -1,4 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
+import { PermissionsService } from '@vuestra/access/data-access';
+import { HasPermission } from '@vuestra/access/shared';
 import { Button } from '@vuestra/components/button';
 import { Card } from '@vuestra/components/card';
 import { FeatureShellSlotImports } from '@vuestra/components/feature-shell-container';
@@ -20,6 +22,7 @@ const UNASSIGN = { unassign: true } as const;
 @Component({
   selector: 'issues-overview',
   imports: [
+    HasPermission,
     TranslocoDirective,
     Button,
     Card,
@@ -36,7 +39,11 @@ const UNASSIGN = { unassign: true } as const;
       <ng-container *vxShellDescription>{{ t('description') }}</ng-container>
 
       <ng-container *vxShellActions>
-        <button vx-button (click)="onCreateIssue($event)">
+        <button
+          *vxHasPermission="'issues.create'"
+          vx-button
+          (click)="onCreateIssue($event)"
+        >
           <vx-icon>add</vx-icon> {{ t('newIssue') }}
         </button>
       </ng-container>
@@ -143,6 +150,7 @@ const UNASSIGN = { unassign: true } as const;
 export class IssuesOverview {
   private readonly store = inject(IssuesOverviewStore);
   private readonly queryClient = inject(QueryClient);
+  private readonly permissions = inject(PermissionsService);
 
   protected readonly filters = this.store.filters;
   protected readonly table = this.store.table;
@@ -176,7 +184,7 @@ export class IssuesOverview {
   }
 
   onCreateIssue($event: Event) {
-    if (isTypingInForm($event)) {
+    if (isTypingInForm($event) || !this.permissions.has('issues.create')) {
       return true;
     }
 

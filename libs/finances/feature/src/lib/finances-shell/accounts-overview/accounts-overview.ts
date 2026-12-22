@@ -1,4 +1,5 @@
 import { Component, computed, inject } from '@angular/core';
+import { HasPermission } from '@vuestra/access/shared';
 import { Button } from '@vuestra/components/button';
 import { Dialog } from '@vuestra/components/dialog';
 import { EmptyState } from '@vuestra/components/empty-state';
@@ -20,6 +21,7 @@ import { CreateAccountDialog } from '../../create-account-dialog';
 @Component({
   selector: 'accounts-overview',
   imports: [
+    HasPermission,
     TranslocoCurrencyPipe,
     TranslocoDirective,
     ApiErrorBox,
@@ -34,7 +36,11 @@ import { CreateAccountDialog } from '../../create-account-dialog';
   template: `
     <ng-container *transloco="let t; prefix: 'finances'">
       <ng-container *vxShellActions>
-        <button vx-button (click)="addAccount()">
+        <button
+          *vxHasPermission="'accounting.accounts.create'"
+          vx-button
+          (click)="addAccount()"
+        >
           <vx-icon>add</vx-icon> {{ t('sec-accounts.add-account') }}
         </button>
 
@@ -91,7 +97,11 @@ import { CreateAccountDialog } from '../../create-account-dialog';
               [title]="t('sec-settings.no-accounts')"
             >
               <div class="flex gap-2" slot="actions">
-                <button vx-button (click)="addAccount()">
+                <button
+                  *vxHasPermission="'accounting.accounts.create'"
+                  vx-button
+                  (click)="addAccount()"
+                >
                   <vx-icon>add</vx-icon>
                   {{ t('sec-settings.add-account') }}
                 </button>

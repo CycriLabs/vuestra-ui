@@ -1,5 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { PermissionsService } from '@vuestra/access/data-access';
 import { COMMAND_MODE, CommandRegistry } from '@vuestra/components/command-bar';
 import { TranslocoTestingModule } from '@vuestra/core/i18n';
 import { ProjectDto } from '@vuestra/projects/api';
@@ -8,6 +9,7 @@ import { registerProjectCommands } from './project-commands';
 
 const project = signal<ProjectDto | undefined>(undefined);
 const createIssue = vi.fn();
+const canCreateIssues = signal(true);
 
 @Component({ template: '' })
 class ProjectView {
@@ -25,6 +27,12 @@ describe('registerProjectCommands', () => {
           translocoConfig: { availableLangs: ['en'], defaultLang: 'en' },
           preloadLangs: true,
         }),
+      ],
+      providers: [
+        {
+          provide: PermissionsService,
+          useValue: { has: () => canCreateIssues() },
+        },
       ],
     });
     const fixture = TestBed.createComponent(ProjectView);
@@ -68,6 +76,15 @@ describe('registerProjectCommands', () => {
 
     expect(command.title).toBe('Create issue in Website');
     expect(createIssue).toHaveBeenCalledWith(website);
+  });
+
+  it('does not offer creating an issue without the permission', () => {
+    const { registry } = setup();
+    project.set(website);
+    canCreateIssues.set(false);
+
+    expect(registry.items(COMMAND_MODE.commands)).toEqual([]);
+    canCreateIssues.set(true);
   });
 
   it('removes the entries when the project is left', () => {

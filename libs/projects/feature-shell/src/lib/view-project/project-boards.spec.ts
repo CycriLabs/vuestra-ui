@@ -5,6 +5,7 @@ import {
 import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { PermissionsService } from '@vuestra/access/data-access';
 import { BoardCell, BoardMove } from '@vuestra/pro/board';
 import { Dialog } from '@vuestra/components/dialog';
 import { ToastService } from '@vuestra/components/toast';
@@ -265,6 +266,7 @@ describe('ProjectBoards', () => {
       ],
       providers: [
         provideHttpTesting(),
+        { provide: PermissionsService, useValue: { has: () => true } },
         provideRouter([]),
         // The project routes provide the `projects` scope.
         { provide: I18N_SCOPE, useValue: 'projects', multi: true },

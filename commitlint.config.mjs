@@ -14,6 +14,7 @@ const Configuration = {
         '*',
         'vuestra',
         'horizons',
+        'access',
         'attachments',
         'batches',
         'blog',

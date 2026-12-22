@@ -1,4 +1,5 @@
 import { Component, inject } from '@angular/core';
+import { HasPermission } from '@vuestra/access/shared';
 import { Button } from '@vuestra/components/button';
 import { CardImports } from '@vuestra/components/card';
 import { Dialog } from '@vuestra/components/dialog';
@@ -34,6 +35,7 @@ import { TransactionsStore } from './transactions.store';
 @Component({
   selector: 'transactions-overview',
   imports: [
+    HasPermission,
     TranslocoDirective,
     Button,
     CardImports,
@@ -69,7 +71,12 @@ import { TransactionsStore } from './transactions.store';
           <vx-icon>swap_horiz</vx-icon>
           {{ t('sec-transactions.add-transfer') }}
         </button>
-        <button variant="outline" vx-button (click)="addReceipt()">
+        <button
+          *vxHasPermission="'ai-nexus.receipts.parse'"
+          variant="outline"
+          vx-button
+          (click)="addReceipt()"
+        >
           <vx-icon>add</vx-icon> {{ t('sec-transactions.add-receipt') }}
         </button>
         <button
