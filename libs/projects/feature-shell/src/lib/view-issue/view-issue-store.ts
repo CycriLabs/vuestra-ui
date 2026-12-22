@@ -91,6 +91,10 @@ export class ViewIssueStore {
   readonly canEdit = computed(() =>
     includesPermission(this.projectQuery.data()?.myPermission, 'WRITE')
   );
+  /** Whether the issue, or what the user may do with it, isn't known yet. */
+  readonly loading = computed(
+    () => this.issueQuery.isLoading() || this.projectQuery.isLoading()
+  );
   readonly canCreateIssues = computed(
     () => this.canEdit() && this.permissions.has('issues.create')
   );

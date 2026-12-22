@@ -98,7 +98,7 @@ const sectionKey = (section: BacklogSection) => section.id ?? 'backlog';
                   <p
                     class="text-muted-foreground m-3 flex min-h-12 items-center justify-center rounded-lg border border-dashed text-sm"
                   >
-                    {{ t('noIssues') }}
+                    {{ t(readonly() ? 'noIssuesReadonly' : 'noIssues') }}
                   </p>
                 }
               </div>

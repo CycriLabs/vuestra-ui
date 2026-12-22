@@ -84,6 +84,10 @@
       "title": "Delete sprint",
       "message": "Are you sure you want to delete the sprint '{{sprint.name}}'? Its issues are moved into the backlog.",
       "errorTitle": "Sprint not deleted"
+    },
+    "projectShared": {
+      "title": "Project shared",
+      "message": "Owner, visibility and permissions have been saved."
     }
   },
   "attachmentErrors": {
@@ -211,7 +215,7 @@
   },
   "secOverview": {
     "projects": "Projects",
-    "description": "All projects of your organization, their type, status and manager.",
+    "description": "All projects you have access to, their type, status and manager.",
     "newProject": "New project",
     "search": "Search projects",
     "filters": "Filter projects",
@@ -337,7 +341,9 @@
     "otherSprintActive": "Complete the active sprint first.",
     "sprintActions": "Actions of {{ sprint }}",
     "edit": "Edit",
-    "delete": "Delete"
+    "delete": "Delete",
+    "noIssuesReadonly": "No issues",
+    "scrumDisabledReadonly": "Scrum is not enabled for the project."
   },
   "secViewSprint": {
     "active": "Active",
@@ -348,7 +354,10 @@
     "complete": "Complete sprint",
     "noActiveSprint": "There is no active sprint. Start a sprint in the backlog.",
     "scrumDisabled": "Scrum is not enabled for the project. Enable it in the project details to plan work in sprints.",
-    "noWorkflow": "The sprint board needs a workflow assigned to the project."
+    "noWorkflow": "The sprint board needs a workflow assigned to the project.",
+    "openBacklog": "Open backlog",
+    "scrumDisabledReadonly": "Scrum is not enabled for the project.",
+    "noActiveSprintReadonly": "There is no active sprint."
   },
   "secViewMilestones": {
     "newMilestone": "New milestone",
@@ -420,7 +429,8 @@
         "partial": "Deleted {{count}} of {{total}} issues. Not deleted: {{issues}}"
       },
       "error": "The issues could not be changed. {{message}}",
-      "readonly": "You can only view this project"
+      "readonly": "You can only view this project",
+      "someReadonly": "Some of the issues belong to projects you can only view"
     }
   },
   "secViewIssue": {
@@ -482,7 +492,8 @@
     "moreRowActions": "More actions for {{ key }}",
     "estimated": "Estimated",
     "logged": "Logged",
-    "remaining": "Remaining"
+    "remaining": "Remaining",
+    "selectDate": "Select date"
   },
   "board": {
     "filterCards": "Filter cards",

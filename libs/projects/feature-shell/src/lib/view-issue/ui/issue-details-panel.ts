@@ -7,6 +7,7 @@ import {
 } from '@angular/core';
 import { Button } from '@vuestra/components/button';
 import { CardImports } from '@vuestra/components/card';
+import { DateTimeDisplayComponent } from '@vuestra/components/date-time-display';
 import { Icon } from '@vuestra/components/icon';
 import { InteractiveDatepicker } from '@vuestra/components/interactive-datepicker';
 import { InteractiveInput } from '@vuestra/components/interactive-input';
@@ -43,6 +44,7 @@ import { format, isValid, parseISO, startOfDay } from 'date-fns';
     TranslocoDirective,
     TranslocoPipe,
     Button,
+    DateTimeDisplayComponent,
     InteractiveDatepicker,
     InteractiveInput,
     PersonAvatarLazy,
@@ -138,22 +140,32 @@ import { format, isValid, parseISO, startOfDay } from 'date-fns';
 
           <dt>{{ t('startDate') }}</dt>
           <dd>
-            <vx-interactive-datepicker
-              [placeholder]="datePlaceholder()"
-              [readonly]="readonly()"
-              [value]="startDate()"
-              (valueChange)="onStartDate($event)"
-            />
+            @if (!readonly()) {
+              <vx-interactive-datepicker
+                [placeholder]="t('selectDate')"
+                [value]="startDate()"
+                (valueChange)="onStartDate($event)"
+              />
+            } @else if (startDate(); as date) {
+              <vx-date-time [date]="date" [options]="dateOptions" />
+            } @else {
+              <span class="text-muted-foreground">—</span>
+            }
           </dd>
 
           <dt>{{ t('dueDate') }}</dt>
           <dd>
-            <vx-interactive-datepicker
-              [placeholder]="datePlaceholder()"
-              [readonly]="readonly()"
-              [value]="dueDate()"
-              (valueChange)="onDueDate($event)"
-            />
+            @if (!readonly()) {
+              <vx-interactive-datepicker
+                [placeholder]="t('selectDate')"
+                [value]="dueDate()"
+                (valueChange)="onDueDate($event)"
+              />
+            } @else if (dueDate(); as date) {
+              <vx-date-time [date]="date" [options]="dateOptions" />
+            } @else {
+              <span class="text-muted-foreground">—</span>
+            }
           </dd>
 
           <dt>{{ t('estimate') }}</dt>
@@ -199,9 +211,7 @@ export class IssueDetailsPanel {
   /** Shows the values without the possibility to change them. */
   readonly readonly = input(false, { transform: booleanAttribute });
 
-  protected readonly datePlaceholder = computed(() =>
-    this.readonly() ? '—' : 'Select date'
-  );
+  protected readonly dateOptions = { dateStyle: 'medium' } as const;
 
   /** Changes of the state, priority, type, milestone, dates or estimate. */
   readonly update = output<UpdateIssueDto>();

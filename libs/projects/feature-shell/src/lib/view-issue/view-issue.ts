@@ -122,7 +122,7 @@ import { ViewIssueStore } from './view-issue-store';
       </span>
 
       <ng-container *vxShellActions>
-        @if (issueQuery.isSuccess()) {
+        @if (issueQuery.isSuccess() && !store.loading()) {
           @if (canEdit()) {
             <button
               size="icon"
@@ -160,7 +160,7 @@ import { ViewIssueStore } from './view-issue-store';
 
       @if (issueQuery.isError()) {
         <vx-api-error-box [query]="issueQuery" />
-      } @else if (issueQuery.isLoading()) {
+      } @else if (store.loading()) {
         <view-issue-skeleton />
       } @else if (issueQuery.isSuccess()) {
         @let issue = issueQuery.data();

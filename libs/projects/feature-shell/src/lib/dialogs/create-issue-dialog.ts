@@ -1,4 +1,4 @@
-import { Component, inject, Signal, signal } from '@angular/core';
+import { Component, ElementRef, inject, Signal, signal } from '@angular/core';
 import {
   disabled,
   form,
@@ -179,6 +179,7 @@ export interface CreateIssueDialogData {
 })
 export class CreateIssueDialog {
   private readonly store = inject(ProjectsRepository);
+  private readonly element = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly dialogRef = inject(DialogRef);
   private readonly data = inject<CreateIssueDialogData>(DIALOG_DATA);
 
@@ -230,7 +231,20 @@ export class CreateIssueDialog {
             }
           );
         },
-        onInvalid: focusFirstInvalidField,
+        onInvalid: field => {
+          const readonly = this.form
+            .project()
+            .errors()
+            .some(error => error.kind === 'readonly');
+          // focusing the select would open it, on top of the error
+          const project =
+            this.element.nativeElement.querySelector<HTMLElement>('#project');
+          if (readonly && project) {
+            project.focus();
+          } else {
+            focusFirstInvalidField(field);
+          }
+        },
       },
     }
   );

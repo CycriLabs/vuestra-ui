@@ -35,6 +35,7 @@ import {
   failedIssueList,
   failedIssues,
   moveTargets,
+  projectSlugs,
   withFreshData,
 } from './bulk-actions';
 
@@ -155,15 +156,29 @@ export class IssuesOverviewStore {
   readonly selectionProject = computed(() => commonProject(this.selection()));
 
   /** The project of an issue only has the permission if loaded itself. */
-  private readonly selectionProjectQuery = injectQuery(() => {
-    const slug = this.selectionProject()?.slug ?? '';
-    return { ...this.projectsRepository.project(slug), enabled: !!slug };
+  private readonly selectionProjectsQuery = injectQuery(() => {
+    const slugs = projectSlugs(this.selection());
+    return {
+      queryKey: [...PROJECTS_KEYS.all(), 'selection', slugs],
+      queryFn: () =>
+        Promise.all(
+          slugs.map(slug =>
+            this.queryClient.fetchQuery(this.projectsRepository.project(slug))
+          )
+        ),
+      enabled: slugs.length > 0,
+    };
   });
-  /** Whether the user can only view the project of the selected issues. */
+  /** Whether the user can only view the project of some selected issues. */
   readonly selectionReadonly = computed(
     () =>
-      !!this.selectionProject() &&
-      this.selectionProjectQuery.data()?.myPermission === 'READ'
+      this.selectionProjectsQuery
+        .data()
+        ?.some(project => project.myPermission === 'READ') ?? false
+  );
+  /** Whether the selected issues can't be changed, or it isn't known yet. */
+  readonly selectionLocked = computed(
+    () => this.selectionProjectsQuery.isLoading() || this.selectionReadonly()
   );
 
   private readonly selectionWorkflowQuery = injectQuery(() =>
@@ -171,7 +186,7 @@ export class IssuesOverviewStore {
   );
   /** States all selected issues can be moved to. */
   readonly moveTargets = computed(() =>
-    this.selectionReadonly()
+    this.selectionLocked()
       ? []
       : moveTargets(this.selectionWorkflowQuery.data(), this.selection())
   );
@@ -200,7 +215,7 @@ export class IssuesOverviewStore {
 
   openDeleteIssuesDialog(): boolean {
     const selection = this.selection();
-    if (selection.length === 0 || this.selectionReadonly()) {
+    if (selection.length === 0 || this.selectionLocked()) {
       return true;
     }
 

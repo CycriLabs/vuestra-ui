@@ -124,7 +124,7 @@ import {
           class="text-primary ms-auto flex items-center gap-1 text-sm hover:underline"
           [routerLink]="backlogLink()"
         >
-          {{ t('planInBacklog') }}
+          {{ t(readonly() ? 'openBacklog' : 'planInBacklog') }}
           <vx-icon size="s">arrow_forward</vx-icon>
         </a>
       </vx-filter-bar>

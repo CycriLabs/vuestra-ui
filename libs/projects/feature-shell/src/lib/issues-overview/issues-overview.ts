@@ -8,6 +8,7 @@ import { FilterBar } from '@vuestra/components/filter-bar';
 import { isTypingInForm } from '@vuestra/components/hotkeys';
 import { Icon } from '@vuestra/components/icon';
 import { MenuImports } from '@vuestra/components/menu';
+import { Tooltip } from '@vuestra/components/tooltip';
 import { QueryClient } from '@vuestra/core/http';
 import { TranslocoDirective } from '@vuestra/core/i18n';
 import { ISSUES_KEYS } from '@vuestra/projects/data-access';
@@ -30,6 +31,7 @@ const UNASSIGN = { unassign: true } as const;
     FilterBar,
     Icon,
     MenuImports,
+    Tooltip,
     IssueTable,
     WorkflowStateLabel,
   ],
@@ -60,16 +62,17 @@ const UNASSIGN = { unassign: true } as const;
             {{ t('bulk.selected', { count: selection().length }) }}
           </span>
 
-          <button
-            size="sm"
-            variant="none"
-            vx-button
-            [attr.title]="bulkHint(t)"
-            [vxMenuTrigger]="stateMenu"
-            [vxMenuTriggerDisabled]="moveTargets().length === 0"
-          >
-            <vx-icon size="s">swap_horiz</vx-icon> {{ t('bulk.move.action') }}
-          </button>
+          <span class="inline-flex" [vxTooltip]="bulkHint(t)">
+            <button
+              size="sm"
+              variant="none"
+              vx-button
+              [vxMenuTrigger]="stateMenu"
+              [vxMenuTriggerDisabled]="moveTargets().length === 0"
+            >
+              <vx-icon size="s">swap_horiz</vx-icon> {{ t('bulk.move.action') }}
+            </button>
+          </span>
           <vx-menu
             #stateMenu="ngMenu"
             class="min-w-48"
@@ -82,17 +85,18 @@ const UNASSIGN = { unassign: true } as const;
             }
           </vx-menu>
 
-          <button
-            size="sm"
-            variant="none"
-            vx-button
-            [attr.title]="bulkHint(t)"
-            [vxMenuTrigger]="assignMenu"
-            [vxMenuTriggerDisabled]="!selectionProject() || selectionReadonly()"
-          >
-            <vx-icon size="s">person_add</vx-icon>
-            {{ t('bulk.assign.action') }}
-          </button>
+          <span class="inline-flex" [vxTooltip]="bulkHint(t)">
+            <button
+              size="sm"
+              variant="none"
+              vx-button
+              [vxMenuTrigger]="assignMenu"
+              [vxMenuTriggerDisabled]="!selectionProject() || selectionLocked()"
+            >
+              <vx-icon size="s">person_add</vx-icon>
+              {{ t('bulk.assign.action') }}
+            </button>
+          </span>
           <vx-menu
             #assignMenu="ngMenu"
             class="max-h-80 min-w-48 overflow-y-auto"
@@ -107,17 +111,18 @@ const UNASSIGN = { unassign: true } as const;
             </div>
           </vx-menu>
 
-          <button
-            class="text-destructive"
-            size="sm"
-            variant="none"
-            vx-button
-            [attr.title]="selectionReadonly() ? t('bulk.readonly') : null"
-            [disabled]="selectionReadonly()"
-            (click)="onDeleteIssues($event)"
-          >
-            <vx-icon size="s">delete</vx-icon> {{ t('bulk.delete.action') }}
-          </button>
+          <span class="inline-flex" [vxTooltip]="readonlyHint(t)">
+            <button
+              class="text-destructive"
+              size="sm"
+              variant="none"
+              vx-button
+              [disabled]="selectionLocked()"
+              (click)="onDeleteIssues($event)"
+            >
+              <vx-icon size="s">delete</vx-icon> {{ t('bulk.delete.action') }}
+            </button>
+          </span>
 
           <button
             class="ms-auto"
@@ -159,7 +164,7 @@ export class IssuesOverview {
   protected readonly requestParams = this.store.requestParams;
   protected readonly selection = this.store.selection;
   protected readonly selectionProject = this.store.selectionProject;
-  protected readonly selectionReadonly = this.store.selectionReadonly;
+  protected readonly selectionLocked = this.store.selectionLocked;
   protected readonly moveTargets = this.store.moveTargets;
   protected readonly unassign = UNASSIGN;
 
@@ -172,10 +177,20 @@ export class IssuesOverview {
 
   /** Why the selected issues can't be moved or assigned, if so. */
   protected bulkHint(translate: (key: string) => string): string | null {
-    if (!this.selectionProject()) {
-      return translate('bulk.oneProject');
+    return (
+      this.readonlyHint(translate) ??
+      (this.selectionProject() ? null : translate('bulk.oneProject'))
+    );
+  }
+
+  /** Why the selected issues can't be changed at all, if so. */
+  protected readonlyHint(translate: (key: string) => string): string | null {
+    if (!this.store.selectionReadonly()) {
+      return null;
     }
-    return this.selectionReadonly() ? translate('bulk.readonly') : null;
+    return translate(
+      this.selectionProject() ? 'bulk.readonly' : 'bulk.someReadonly'
+    );
   }
 
   protected onMoveToState(stateId: unknown) {

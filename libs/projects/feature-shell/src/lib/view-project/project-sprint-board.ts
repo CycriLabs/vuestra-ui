@@ -31,7 +31,7 @@ import { SprintBoard } from './sprint-board';
         <div *vxSkeleton="true; height: '300px'"></div>
       } @else if (!store.scrumEnabled()) {
         <vx-notification-box type="info">
-          {{ t('scrumDisabled') }}
+          {{ t(canEdit() ? 'scrumDisabled' : 'scrumDisabledReadonly') }}
         </vx-notification-box>
       } @else if (!store.workflowId()) {
         <vx-notification-box type="info">
@@ -58,7 +58,7 @@ import { SprintBoard } from './sprint-board';
         />
       } @else {
         <vx-notification-box type="info">
-          {{ t('noActiveSprint') }}
+          {{ t(canEdit() ? 'noActiveSprint' : 'noActiveSprintReadonly') }}
         </vx-notification-box>
       }
     </ng-container>

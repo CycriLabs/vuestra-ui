@@ -50,6 +50,21 @@ export function ownerChanged(access: AccessDto, draft: ShareDraft): boolean {
 }
 
 /**
+ * The entries to save: a person who becomes the owner needs no entry any more.
+ * An organization keeps its one, which is what gives its members access.
+ */
+export function remainingEntries(
+  access: AccessDto,
+  draft: ShareDraft
+): readonly AclEntryDto[] {
+  return draft.owner?.type === 'PERSON' && ownerChanged(access, draft)
+    ? draft.entries.filter(
+        entry => !isSamePrincipal(entry.principal, draft.owner)
+      )
+    : draft.entries;
+}
+
+/**
  * The visibility and entries to save, or `null` if they are the ones of the
  * access already.
  */

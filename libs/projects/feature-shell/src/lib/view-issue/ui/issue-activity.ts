@@ -57,7 +57,9 @@ import { ViewIssueStore } from '../view-issue-store';
               @if (commentsQuery.isSuccess()) {
                 <comment-item-list [comments]="commentsQuery.data().data" />
                 @if (!canEdit() && commentsQuery.data().data.length === 0) {
-                  <p class="text-muted-foreground">{{ t('noComments') }}</p>
+                  <p class="text-muted-foreground text-sm">
+                    {{ t('noComments') }}
+                  </p>
                 }
               }
             }

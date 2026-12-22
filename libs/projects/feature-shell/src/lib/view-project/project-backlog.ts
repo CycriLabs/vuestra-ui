@@ -30,7 +30,11 @@ import { ViewProjectStore } from './view-project-store';
         <div *vxSkeleton="true; height: '300px'"></div>
       } @else if (!store.scrumEnabled()) {
         <vx-notification-box type="info">
-          {{ t('scrumDisabled') }}
+          {{
+            t(
+              projectStore.canEdit() ? 'scrumDisabled' : 'scrumDisabledReadonly'
+            )
+          }}
         </vx-notification-box>
       } @else if (store.failedQuery(); as query) {
         <vx-api-error-box [query]="query" />

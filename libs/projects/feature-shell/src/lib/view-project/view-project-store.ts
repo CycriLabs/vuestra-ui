@@ -5,7 +5,9 @@ import { PermissionsService } from '@vuestra/access/data-access';
 import { ShareDialog, ShareDialogData } from '@vuestra/access/shared';
 import { ConfirmationService } from '@vuestra/components/confirmation-dialog';
 import { Dialog } from '@vuestra/components/dialog';
+import { ToastService } from '@vuestra/components/toast';
 import { injectMutation, injectQuery, QueryClient } from '@vuestra/core/http';
+import { translate } from '@vuestra/core/i18n';
 import {
   CreateWorkflowDto,
   MilestoneDto,
@@ -38,6 +40,7 @@ export class ViewProjectStore {
   private readonly injector = inject(Injector);
   private readonly permissions = inject(PermissionsService);
   private readonly queryClient = inject(QueryClient);
+  private readonly toastService = inject(ToastService);
   private readonly projectsApiService = inject(ProjectsApiService);
   private readonly router = inject(Router);
   private readonly dialogService = inject(Dialog);
@@ -285,6 +288,10 @@ export class ViewProjectStore {
   }
 
   private async onShared(access: AccessDto) {
+    this.toastService.success({
+      title: translate('projects.notifications.projectShared.title'),
+      message: translate('projects.notifications.projectShared.message'),
+    });
     // without access any more, reloading the project would answer 404
     if (!access.myPermission) {
       await this.router.navigate(['/projects']);

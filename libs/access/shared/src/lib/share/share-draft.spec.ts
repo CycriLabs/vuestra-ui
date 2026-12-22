@@ -1,5 +1,11 @@
 import { AccessDto, PrincipalDto } from '@vuestra/access/api';
-import { ownerChanged, toDraft, toUpdate, withEntry } from './share-draft';
+import {
+  ownerChanged,
+  remainingEntries,
+  toDraft,
+  toUpdate,
+  withEntry,
+} from './share-draft';
 
 const person = (id: string): PrincipalDto => ({
   type: 'PERSON',
@@ -40,6 +46,25 @@ describe('share draft', () => {
       toUpdate(ACCESS, { ...toDraft(ACCESS), visibility: 'AUTHENTICATED' })
         ?.visibility
     ).toBe('AUTHENTICATED');
+  });
+
+  it('should drop the entry of a person who becomes the owner', () => {
+    const draft = { ...toDraft(ACCESS), owner: person('bob') };
+
+    expect(remainingEntries(ACCESS, draft)).toEqual([]);
+    expect(remainingEntries(ACCESS, toDraft(ACCESS))).toEqual(ACCESS.entries);
+  });
+
+  it('should keep the entry of an organization that becomes the owner', () => {
+    const organization = { ...person('acme'), type: 'ORGANIZATION' } as const;
+    const access: AccessDto = {
+      ...ACCESS,
+      entries: [{ principal: organization, permission: 'READ' }],
+    };
+
+    expect(
+      remainingEntries(access, { ...toDraft(access), owner: organization })
+    ).toEqual(access.entries);
   });
 
   it('should tell persons and organizations with the same ID apart', () => {

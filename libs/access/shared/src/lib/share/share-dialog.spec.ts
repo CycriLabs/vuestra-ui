@@ -170,6 +170,45 @@ describe('ShareDialog', () => {
     expect(close).toHaveBeenCalledWith(transferred);
   });
 
+  it('should not keep an entry for the new owner', async () => {
+    adapter.transferOwnership.mockReturnValue(
+      of({
+        ...ACCESS,
+        owner: person('Bob'),
+        entries: [
+          ...ACCESS.entries,
+          { principal: person('Alice'), permission: 'MANAGE' },
+        ],
+      })
+    );
+
+    await click('Change');
+    await pick('share-owner', person('Bob'));
+    expect(element.querySelectorAll('[data-remove]')).toHaveLength(1);
+    await click('Save');
+
+    expect(adapter.update).toHaveBeenCalledWith({
+      visibility: 'PRIVATE',
+      entries: [
+        {
+          principalType: 'ORGANIZATION',
+          principalId: 'gone',
+          permission: 'WRITE',
+        },
+        { principalType: 'PERSON', principalId: 'Alice', permission: 'MANAGE' },
+      ],
+    });
+  });
+
+  it('should keep the focus in the dialog when entries are removed', async () => {
+    document.body.appendChild(element);
+
+    await click('Remove Bob');
+    expect(document.activeElement?.getAttribute('aria-label')).toBe(
+      'Remove Unknown organization'
+    );
+  });
+
   it('should not transfer twice if saving the entries failed', async () => {
     adapter.transferOwnership.mockReturnValue(
       of({

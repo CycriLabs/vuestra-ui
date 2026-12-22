@@ -144,7 +144,7 @@ const TABS_WITH_PRIMARY = ['backlog', 'sprint', 'milestones'];
             <vx-icon>edit</vx-icon> {{ t('edit') }}
           </button>
         }
-        @if (canCreateIssues()) {
+        @if (loading || canCreateIssues()) {
           <button
             *vxSkeleton="loading; type: 'vx-btn'"
             vx-button

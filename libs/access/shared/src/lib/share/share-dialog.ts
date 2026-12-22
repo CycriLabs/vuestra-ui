@@ -1,7 +1,11 @@
 import {
+  afterNextRender,
+  afterRenderEffect,
   Component,
   computed,
+  ElementRef,
   inject,
+  Injector,
   linkedSignal,
   signal,
 } from '@angular/core';
@@ -46,6 +50,7 @@ import { PrincipalPicker } from './principal-picker';
 import {
   isSamePrincipal,
   ownerChanged,
+  remainingEntries,
   ShareDraft,
   toDraft,
   toUpdate,
@@ -103,7 +108,12 @@ export interface ShareDialogData {
           {{ t('title', { name: data.name }) }}
         </div>
 
-        <div class="flex flex-col gap-5" vx-dialog-content>
+        <div
+          class="flex flex-col gap-5"
+          vx-dialog-content
+          [attr.inert]="mutation.isPending() ? '' : null"
+          [class.opacity-60]="mutation.isPending()"
+        >
           @if (mutation.error()) {
             <vx-api-error-box [apiError]="mutation.error()" />
           }
@@ -123,23 +133,23 @@ export interface ShareDialogData {
                 }
                 @if (transferring()) {
                   <button
+                    id="share-owner-action"
                     size="sm"
                     type="button"
                     variant="outline"
                     vx-button
-                    [disabled]="mutation.isPending()"
                     (click)="onKeepOwner()"
                   >
                     {{ t('keepOwner') }}
                   </button>
                 } @else {
                   <button
+                    id="share-owner-action"
                     size="sm"
                     type="button"
                     variant="outline"
                     vx-button
-                    [disabled]="mutation.isPending()"
-                    (click)="choosingOwner.set(true)"
+                    (click)="onChangeOwner()"
                   >
                     {{ t('changeOwner') }}
                   </button>
@@ -178,7 +188,7 @@ export interface ShareDialogData {
               <vx-hint>{{ t('addHint') }}</vx-hint>
 
               <ul class="flex flex-col gap-2">
-                @for (entry of draft.entries; track entry.principal.id) {
+                @for (entry of entries(); track entry.principal.id) {
                   @let name = nameOf(entry.principal, a);
                   <li class="flex items-center gap-2">
                     <principal-label
@@ -202,6 +212,7 @@ export interface ShareDialogData {
                       </ng-template>
                     </vx-select>
                     <button
+                      data-remove
                       size="icon-s"
                       type="button"
                       variant="none"
@@ -235,6 +246,7 @@ export interface ShareDialogData {
             {{ t('cancel') }}
           </button>
           <button
+            id="share-save"
             type="button"
             vx-button
             [disabled]="mutation.isPending() || !changed()"
@@ -252,6 +264,8 @@ export interface ShareDialogData {
 })
 export class ShareDialog {
   private readonly dialogRef = inject<DialogRef<AccessDto>>(DialogRef);
+  private readonly injector = inject(Injector);
+  private readonly element = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly queryClient = inject(QueryClient);
   private readonly usersRepository = inject(UsersRepository);
   protected readonly data = inject<ShareDialogData>(DIALOG_DATA);
@@ -308,11 +322,17 @@ export class ShareDialog {
       !!access && !!draft && (!!this.newOwner() || !!toUpdate(access, draft))
     );
   });
+  /** The entries as they will be saved. */
+  protected readonly entries = computed(() => {
+    const access = this.query.data();
+    const draft = this.draft();
+    return access && draft ? remainingEntries(access, draft) : [];
+  });
   protected readonly withAccess = computed(() => {
     const draft = this.draft();
     return [
       ...(draft?.owner ? [draft.owner] : []),
-      ...(draft?.entries.map(entry => entry.principal) ?? []),
+      ...this.entries().map(entry => entry.principal),
     ];
   });
 
@@ -321,6 +341,15 @@ export class ShareDialog {
       this.save(access, draft),
     onSuccess: (access: AccessDto) => this.dialogRef.close(access),
   }));
+
+  constructor() {
+    // the button lost the focus while it was disabled for saving
+    afterRenderEffect(() => {
+      if (this.mutation.isError()) {
+        this.find('#share-save')?.focus();
+      }
+    });
+  }
 
   protected nameOf(
     principal: PrincipalDto,
@@ -336,14 +365,21 @@ export class ShareDialog {
     );
   }
 
+  protected onChangeOwner() {
+    this.choosingOwner.set(true);
+    this.focusNext(() => this.find('#share-owner'));
+  }
+
   protected onOwner(owner: PrincipalDto) {
     this.change({ owner });
     this.choosingOwner.set(false);
+    this.focusNext(() => this.find('#share-owner-action'));
   }
 
   protected onKeepOwner() {
     this.change({ owner: this.query.data()?.owner ?? null });
     this.choosingOwner.set(false);
+    this.focusNext(() => this.find('#share-owner-action'));
   }
 
   protected onVisibility(visibility: Visibility) {
@@ -359,10 +395,20 @@ export class ShareDialog {
   }
 
   protected onRemove(entry: AclEntryDto) {
+    const index = this.entries().indexOf(entry);
     this.change({
       entries: this.draft()?.entries.filter(
         other => !isSamePrincipal(other.principal, entry.principal)
       ),
+    });
+    this.focusNext(() => {
+      const buttons =
+        this.element.nativeElement.querySelectorAll<HTMLElement>(
+          '[data-remove]'
+        );
+      return (
+        buttons[Math.min(index, buttons.length - 1)] ?? this.find('#share-add')
+      );
     });
   }
 
@@ -376,6 +422,15 @@ export class ShareDialog {
 
   protected onCancel() {
     this.dialogRef.close();
+  }
+
+  /** Focuses another element once the focused one is gone. */
+  private focusNext(target: () => HTMLElement | null) {
+    afterNextRender(() => target()?.focus(), { injector: this.injector });
+  }
+
+  private find(selector: string): HTMLElement | null {
+    return this.element.nativeElement.querySelector<HTMLElement>(selector);
   }
 
   private onPermissionOf(principal: PrincipalDto, permission: Permission) {
@@ -395,7 +450,7 @@ export class ShareDialog {
   private async save(access: AccessDto, draft: ShareDraft): Promise<AccessDto> {
     const { adapter } = this.data;
     let saved = access;
-    let entries = draft.entries;
+    let entries = remainingEntries(access, draft);
     if (draft.owner && ownerChanged(access, draft)) {
       saved = await lastValueFrom(
         adapter.transferOwnership({

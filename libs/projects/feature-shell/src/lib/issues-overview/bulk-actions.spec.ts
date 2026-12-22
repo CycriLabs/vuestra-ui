@@ -8,6 +8,7 @@ import {
   failedIssueList,
   failedIssues,
   moveTargets,
+  projectSlugs,
   withFreshData,
 } from './bulk-actions';
 
@@ -159,5 +160,17 @@ describe('withFreshData', () => {
     ];
 
     expect(withFreshData(stale, fresh)).toEqual([stale[0], fresh[0]]);
+  });
+});
+
+describe('projectSlugs', () => {
+  it('lists every project once, whatever the order of the issues', () => {
+    const issue = (slug: string) => ({ project: { slug } }) as IssueDto;
+
+    expect(projectSlugs([issue('b'), issue('a'), issue('b')])).toEqual([
+      'a',
+      'b',
+    ]);
+    expect(projectSlugs([])).toEqual([]);
   });
 });

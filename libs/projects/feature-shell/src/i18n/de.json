@@ -84,6 +84,10 @@
       "title": "Sprint löschen",
       "message": "Möchten Sie den Sprint '{{sprint.name}}' wirklich löschen? Seine Aufgaben werden ins Backlog verschoben.",
       "errorTitle": "Sprint nicht gelöscht"
+    },
+    "projectShared": {
+      "title": "Projekt geteilt",
+      "message": "Eigentümer, Sichtbarkeit und Berechtigungen wurden gespeichert."
     }
   },
   "attachmentErrors": {
@@ -211,7 +215,7 @@
   },
   "secOverview": {
     "projects": "Projekte",
-    "description": "Alle Projekte Ihrer Organisation mit Typ, Status und Leitung.",
+    "description": "Alle Projekte, auf die Sie Zugriff haben, mit Typ, Status und Leitung.",
     "newProject": "Neues Projekt",
     "search": "Projekte suchen",
     "filters": "Projekte filtern",
@@ -337,7 +341,9 @@
     "otherSprintActive": "Schließen Sie zuerst den aktiven Sprint ab.",
     "sprintActions": "Aktionen für {{ sprint }}",
     "edit": "Bearbeiten",
-    "delete": "Löschen"
+    "delete": "Löschen",
+    "noIssuesReadonly": "Keine Aufgaben",
+    "scrumDisabledReadonly": "Scrum ist für das Projekt nicht aktiviert."
   },
   "secViewSprint": {
     "active": "Aktiv",
@@ -348,7 +354,10 @@
     "complete": "Sprint abschließen",
     "noActiveSprint": "Es gibt keinen aktiven Sprint. Starten Sie einen Sprint im Backlog.",
     "scrumDisabled": "Scrum ist für das Projekt nicht aktiviert. Aktivieren Sie es in den Projektdetails, um Arbeit in Sprints zu planen.",
-    "noWorkflow": "Für das Sprint-Board braucht das Projekt einen zugewiesenen Workflow."
+    "noWorkflow": "Für das Sprint-Board braucht das Projekt einen zugewiesenen Workflow.",
+    "openBacklog": "Backlog öffnen",
+    "scrumDisabledReadonly": "Scrum ist für das Projekt nicht aktiviert.",
+    "noActiveSprintReadonly": "Es gibt keinen aktiven Sprint."
   },
   "secViewMilestones": {
     "newMilestone": "Neuer Meilenstein",
@@ -420,7 +429,8 @@
         "partial": "{{count}} von {{total}} Aufgaben gelöscht. Nicht gelöscht: {{issues}}"
       },
       "error": "Die Aufgaben konnten nicht geändert werden. {{message}}",
-      "readonly": "Sie können dieses Projekt nur ansehen"
+      "readonly": "Sie können dieses Projekt nur ansehen",
+      "someReadonly": "Einige der Aufgaben gehören zu Projekten, die Sie nur ansehen können"
     }
   },
   "secViewIssue": {
@@ -482,7 +492,8 @@
     "moreRowActions": "Weitere Aktionen für {{ key }}",
     "estimated": "Geschätzt",
     "logged": "Protokolliert",
-    "remaining": "Verbleibend"
+    "remaining": "Verbleibend",
+    "selectDate": "Datum auswählen"
   },
   "board": {
     "filterCards": "Karten filtern",
