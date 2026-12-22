@@ -25,6 +25,7 @@ import {
   TransactionList,
 } from '@vuestra/finances/ui';
 import { truthy } from '@vuestra/utilities/rxjs';
+import { format, parseISO } from 'date-fns';
 import { AccountsStore } from '../../accounts.store';
 import {
   CreateReceiptTransactionDialog,
@@ -247,8 +248,8 @@ export class AccountDetails {
         : undefined,
     stream: ({ params }) =>
       this.service.read(params.id!, {
-        startDate: params.range.start.toISOString().slice(0, -1),
-        endDate: params.range.end.toISOString().slice(0, -1),
+        startDate: format(params.range.start, 'yyyy-MM-dd'),
+        endDate: format(params.range.end, 'yyyy-MM-dd'),
       }),
   });
 
@@ -267,7 +268,7 @@ export class AccountDetails {
       color: 'var(--primary-text)',
       area: 0.08,
       data: (this.data.value()?.data || []).map(d => ({
-        x: new Date(d.date).getTime(),
+        x: parseISO(d.date).getTime(),
         y: d.value,
       })),
     },

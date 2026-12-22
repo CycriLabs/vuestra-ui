@@ -1,4 +1,3 @@
-import { HttpParams } from '@angular/common/http';
 import { computed, inject } from '@angular/core';
 import {
   composeMixins,
@@ -6,6 +5,7 @@ import {
   Pagination,
 } from '@vuestra/core/data-access';
 import { injectQuery, QueryClient } from '@vuestra/core/http';
+import { format } from '@vuestra/core/time';
 import { TransactionDto } from '@vuestra/finances/api';
 import {
   ACCOUNT_TRANSACTIONS_KEYS,
@@ -36,12 +36,10 @@ export class AccountDetailsStore extends composeMixins(Pagination, DateRange) {
       lastValueFrom(
         this.service.read(
           this.accountsStore.selectedEntityId()!,
-          new HttpParams({
-            fromObject: {
-              startDate: this.startDate().toISOString().slice(0, -1),
-              endDate: this.endDate().toISOString().slice(0, -1),
-            },
-          }),
+          {
+            startDate: format(this.startDate(), 'yyyy-MM-dd'),
+            endDate: format(this.endDate(), 'yyyy-MM-dd'),
+          },
           { $skip: this.offset(), $top: this.pageSize() }
         )
       ),

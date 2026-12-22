@@ -169,7 +169,7 @@ export interface CreateTransferDialogData {
 
             <vx-form-field>
               <label for="transfer-date" vxLabel>{{ t('date') }}</label>
-              <vx-date-picker id="transfer-date" [formField]="form.issueDate" />
+              <vx-date-picker id="transfer-date" [formField]="form.date" />
             </vx-form-field>
           </div>
 

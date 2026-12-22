@@ -30,7 +30,10 @@ export interface CreateTransferDto {
   /** Amount on the destination account, if it differs in currency. */
   toAmount?: number | null;
   notes?: string | null;
-  issueDate: string;
+  /** Day of the transaction (`yyyy-MM-dd`). */
+  date: string;
+  /** Local time without a time zone (`HH:mm:ss`), if it is known. */
+  time?: string | null;
 }
 
 export interface LinkTransferDto {

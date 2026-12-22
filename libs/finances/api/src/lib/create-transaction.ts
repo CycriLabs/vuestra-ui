@@ -14,7 +14,10 @@ export interface CreateTransactionDto {
   categoryId?: string | null;
   description: string;
   amount: number;
-  issueDate: string;
+  /** Day of the transaction (`yyyy-MM-dd`). */
+  date: string;
+  /** Local time without a time zone (`HH:mm:ss`), if it is known. */
+  time?: string | null;
   notes?: string | null;
   excluded?: boolean;
   /** Item amounts must sum up to the transaction amount. */

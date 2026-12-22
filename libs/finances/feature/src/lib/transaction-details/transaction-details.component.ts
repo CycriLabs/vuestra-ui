@@ -10,7 +10,6 @@ import { createPayload } from '@vuestra/backend/api';
 import { Tag } from '@vuestra/components/tag';
 import { Button } from '@vuestra/components/button';
 import { DatePicker } from '@vuestra/components/date-picker';
-import { DateTimeDisplayComponent } from '@vuestra/components/date-time-display';
 import { FormFieldImports } from '@vuestra/components/form-field';
 import { Icon } from '@vuestra/components/icon';
 import { Input } from '@vuestra/components/input';
@@ -30,9 +29,11 @@ import {
   TransactionAmountComponent,
   TransactionCategory,
   TransactionStatusPipe,
+  TransactionDate,
 } from '@vuestra/finances/ui';
 import { EntityNotes } from '@vuestra/notes/shared';
 import { TranslocoCurrencyPipe } from '@vuestra/core/l10n';
+import { parseISO } from 'date-fns';
 import { CategoriesStore } from '../categories.store';
 import { injectTranslatedOptions } from '../utils';
 import { TransactionAttachments } from './transaction-attachments';
@@ -46,7 +47,7 @@ import { TransactionTags } from './transaction-tags';
     DatePicker,
     Tag,
     Button,
-    DateTimeDisplayComponent,
+    TransactionDate,
     FormFieldImports,
     Input,
     Icon,
@@ -84,9 +85,9 @@ import { TransactionTags } from './transaction-tags';
         <div class="flex items-center gap-3">
           <div>
             <transaction-amount [transaction]="transaction()" />
-            <vx-date-time
+            <transaction-date
               class="text-muted-foreground text-sm"
-              [date]="transaction().issueDate"
+              [transaction]="transaction()"
             />
           </div>
 
@@ -219,11 +220,7 @@ import { TransactionTags } from './transaction-tags';
                 <label for="issue-date" vxLabel>
                   {{ t('sec-transactions.issue-date') }}
                 </label>
-                <vx-date-picker
-                  disabled
-                  id="issue-date"
-                  [value]="issueDate()"
-                />
+                <vx-date-picker disabled id="issue-date" [value]="date()" />
               </vx-form-field>
 
               <div class="flex flex-col gap-1.5">
@@ -335,9 +332,7 @@ export class TransactionDetailsComponent {
   private readonly service = inject(AccountTransactionsApiService);
 
   protected readonly categories = this.categoriesStore.entities;
-  protected readonly issueDate = computed(
-    () => new Date(this.transaction().issueDate)
-  );
+  protected readonly date = computed(() => parseISO(this.transaction().date));
   protected readonly selectedAccount = computed(() =>
     this.accounts().find(account => account.id === this.transaction().accountId)
   );

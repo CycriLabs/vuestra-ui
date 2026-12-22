@@ -87,9 +87,9 @@ describe('TransactionsStore', () => {
 
     const query = await params('transactions');
 
-    expect(query.get('startDate')).toBe('2026-10-01T00:00:00');
+    expect(query.get('startDate')).toBe('2026-10-01');
     // the server takes the transactions before the end
-    expect(query.get('endDate')).toBe('2027-01-01T00:00:00');
+    expect(query.get('endDate')).toBe('2026-12-31');
     expect(query.has('description')).toBe(false);
     expect(query.has('category')).toBe(false);
     expect(store.filters.active()).toBe(false);
@@ -104,8 +104,8 @@ describe('TransactionsStore', () => {
 
     expect(query.get('description')).toBe('rent');
     expect(query.getAll('category')).toEqual(['uncategorized', 'food']);
-    expect(query.get('startDate')).toBe('2026-11-01T00:00:00');
-    expect(query.get('endDate')).toBe('2026-11-13T00:00:00');
+    expect(query.get('startDate')).toBe('2026-11-01');
+    expect(query.get('endDate')).toBe('2026-11-12');
   });
 
   it('offers the translated categories under their parents', async () => {
