@@ -1,4 +1,10 @@
-import { Component, computed, inject, input } from '@angular/core';
+import {
+  booleanAttribute,
+  Component,
+  computed,
+  inject,
+  input,
+} from '@angular/core';
 import { createPayload } from '@vuestra/backend/api';
 import { Button } from '@vuestra/components/button';
 import { Icon } from '@vuestra/components/icon';
@@ -29,19 +35,22 @@ import { lastValueFrom } from 'rxjs';
     >
       @for (tag of tags(); track tag.id) {
         <span
-          class="inline-flex items-center gap-1 rounded-full py-0.5 pr-1 pl-2.5 text-xs font-medium text-white"
+          class="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium text-white"
+          [class.pr-1]="!readonly()"
           [style.background-color]="tag.color"
         >
           {{ tag.name }}
-          <button
-            class="inline-flex rounded-full hover:bg-black/20 disabled:opacity-50"
-            type="button"
-            [attr.aria-label]="t('remove-tag', { name: tag.name })"
-            [disabled]="busy()"
-            (click)="removeMutation.mutate(tag)"
-          >
-            <vx-icon class="text-sm!">close</vx-icon>
-          </button>
+          @if (!readonly()) {
+            <button
+              class="inline-flex rounded-full hover:bg-black/20 disabled:opacity-50"
+              type="button"
+              [attr.aria-label]="t('remove-tag', { name: tag.name })"
+              [disabled]="busy()"
+              (click)="removeMutation.mutate(tag)"
+            >
+              <vx-icon class="text-sm!">close</vx-icon>
+            </button>
+          }
         </span>
       } @empty {
         @if (!entryTags.isLoading()) {
@@ -49,7 +58,7 @@ import { lastValueFrom } from 'rxjs';
         }
       }
 
-      @if (available().length) {
+      @if (!readonly() && available().length) {
         <button
           size="icon-xs"
           variant="outline"
@@ -89,6 +98,8 @@ export class TransactionTags {
 
   /** ID of the ledger entry, e.g. a transaction. */
   readonly entryId = input.required<string>();
+  /** Without the actions to add and remove tags. */
+  readonly readonly = input(false, { transform: booleanAttribute });
 
   protected readonly entryTags = injectQuery(() => ({
     queryKey: TAGS_KEYS.entry(this.entryId()),

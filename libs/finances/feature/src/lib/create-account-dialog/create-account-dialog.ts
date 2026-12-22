@@ -7,6 +7,8 @@ import {
   FormRoot,
   required,
 } from '@angular/forms/signals';
+import { Visibility } from '@vuestra/access/api';
+import { NewEntityAccess } from '@vuestra/access/shared';
 import { createPayload } from '@vuestra/backend/api';
 import { Button } from '@vuestra/components/button';
 import {
@@ -66,6 +68,7 @@ export interface CreateAccountDialogData {
     Icon,
     Input,
     LoadingButtonDirective,
+    NewEntityAccess,
     ApiErrorBox,
     TranslocoDirective,
     AccountTypePicker,
@@ -178,6 +181,14 @@ export interface CreateAccountDialogData {
           </div>
 
           <account-details-fields [form]="form" />
+
+          @if (mode() === 'CREATE') {
+            <new-entity-access
+              organizationPermission="READ"
+              [(organizationId)]="organizationId"
+              [(visibility)]="visibility"
+            />
+          }
         </div>
       </div>
 
@@ -225,6 +236,9 @@ export class CreateAccountDialog {
     this.institutionsService.read(params);
 
   protected readonly model = signal(toAccountModel(this.data?.entity ?? null));
+
+  protected readonly organizationId = signal<string | null>(null);
+  protected readonly visibility = signal<Visibility>('PRIVATE');
 
   protected readonly form = form(
     this.model,
@@ -275,6 +289,8 @@ export class CreateAccountDialog {
             currency,
             status: 'ACTIVE',
             initialBalance: model.initialBalance,
+            organizationId: this.organizationId() ?? undefined,
+            visibility: this.visibility(),
           })
         );
   }

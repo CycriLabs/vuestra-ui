@@ -92,6 +92,7 @@ import {
 
                   <vx-switch
                     [checked]="entity.status === 'ACTIVE'"
+                    [disabled]="!writableIds().has(entity.id)"
                     (checkedChange)="onStatusChange(entity)"
                   />
 
@@ -99,6 +100,7 @@ import {
                     variant="outline"
                     vx-button
                     [attr.aria-label]="t('actions.details')"
+                    [disabled]="!writableIds().has(entity.id)"
                     (click)="onSelect(entity)"
                   >
                     <vx-icon>more_horiz</vx-icon>
@@ -137,11 +139,13 @@ export class PortfolioManagement {
 
   protected readonly query = this.store.accountsQuery;
   protected readonly entities = this.store.entities;
+  protected readonly writableIds = this.store.writableIds;
 
   constructor() {
     effect(() => {
       const selectedEntity = this.store.selectedEntity();
-      if (selectedEntity) {
+      // a link may point to an account the user can only view
+      if (selectedEntity && this.store.canEdit()) {
         this.onModify(selectedEntity);
       }
     });

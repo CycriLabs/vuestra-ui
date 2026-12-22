@@ -1055,6 +1055,11 @@
     "valuations": "Valuations"
   },
   "sec-account-details": {
+    "not-found": "Account not found",
+    "not-found-description": "It does not exist or is not shared with you.",
+    "share": "Share",
+    "shared": "Account shared",
+    "shared-message": "Owner, visibility and permissions have been saved.",
     "description": "{{type}} at {{institution}} in {{currency}}",
     "description-no-institution": "{{type}} in {{currency}}",
     "balance": "Balance"

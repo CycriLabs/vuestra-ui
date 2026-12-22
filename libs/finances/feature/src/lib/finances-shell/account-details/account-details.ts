@@ -1,10 +1,17 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
-import { HasPermission } from '@vuestra/access/shared';
+import { Router } from '@angular/router';
+import { AccessDto } from '@vuestra/access/api';
+import {
+  HasPermission,
+  ShareDialog,
+  ShareDialogData,
+} from '@vuestra/access/shared';
 import { ChartComponent, ChartConfig, ChartData } from '@vuestra/charts';
 import { Button } from '@vuestra/components/button';
 import { CardImports } from '@vuestra/components/card';
 import { Dialog } from '@vuestra/components/dialog';
+import { EmptyState } from '@vuestra/components/empty-state';
 import {
   FeatureShellActions,
   FeatureShellBadge,
@@ -15,10 +22,15 @@ import { Icon } from '@vuestra/components/icon';
 import { PageEvent } from '@vuestra/components/paginator';
 import { ResizeObserverDirective } from '@vuestra/components/resize-observer';
 import { SidePanel, SidePanelHeadless } from '@vuestra/components/side-panel';
+import { ToastService } from '@vuestra/components/toast';
 import { TranslocoDirective, TranslocoService } from '@vuestra/core/i18n';
 import { TranslocoDatePipe } from '@vuestra/core/l10n';
 import { TransactionDto } from '@vuestra/finances/api';
-import { AccountBalancesApiService } from '@vuestra/finances/data-access';
+import {
+  AccountBalancesApiService,
+  ACCOUNTS_KEYS,
+  AccountsApiService,
+} from '@vuestra/finances/data-access';
 import {
   DateRange,
   DateRangeFilterComponent,
@@ -55,6 +67,7 @@ import { AccountDetailsStore } from './account-details.store';
     CardImports,
     ChartComponent,
     Button,
+    EmptyState,
     FeatureShellActions,
     FeatureShellBadge,
     FeatureShellDescription,
@@ -74,21 +87,29 @@ import { AccountDetailsStore } from './account-details.store';
   template: `
     <ng-container *transloco="let t; prefix: 'finances'">
       <ng-container *vxShellActions>
-        <button vx-button (click)="addTransaction()">
-          <vx-icon>add</vx-icon> {{ t('sec-transactions.add-transaction') }}
-        </button>
-        <button variant="outline" vx-button (click)="addTransfer()">
-          <vx-icon>swap_horiz</vx-icon>
-          {{ t('sec-transactions.add-transfer') }}
-        </button>
-        <button
-          *hasPermission="'ai-nexus.receipts.parse'"
-          variant="outline"
-          vx-button
-          (click)="addReceipt()"
-        >
-          <vx-icon>add</vx-icon> {{ t('sec-transactions.add-receipt') }}
-        </button>
+        @if (canManage()) {
+          <button variant="outline" vx-button (click)="share()">
+            <vx-icon>group_add</vx-icon>
+            {{ t('sec-account-details.share') }}
+          </button>
+        }
+        @if (canEdit()) {
+          <button vx-button (click)="addTransaction()">
+            <vx-icon>add</vx-icon> {{ t('sec-transactions.add-transaction') }}
+          </button>
+          <button variant="outline" vx-button (click)="addTransfer()">
+            <vx-icon>swap_horiz</vx-icon>
+            {{ t('sec-transactions.add-transfer') }}
+          </button>
+          <button
+            *hasPermission="'ai-nexus.receipts.parse'"
+            variant="outline"
+            vx-button
+            (click)="addReceipt()"
+          >
+            <vx-icon>add</vx-icon> {{ t('sec-transactions.add-receipt') }}
+          </button>
+        }
         <button
           variant="outline"
           vx-button
@@ -99,91 +120,103 @@ import { AccountDetailsStore } from './account-details.store';
         </button>
       </ng-container>
 
-      @if (entity(); as account) {
-        <span *vxShellTitle>{{ account.name }}</span>
-        <span *vxShellBadge>{{ t('account-types.' + account.type) }}</span>
-        <span *vxShellDescription>{{ description() }}</span>
-
-        <account-summary
-          class="mb-4"
-          [account]="account"
-          [valuations]="valuations()"
+      @if (notFound()) {
+        <vx-empty-state
+          icon="wallet"
+          [text]="t('sec-account-details.not-found-description')"
+          [title]="t('sec-account-details.not-found')"
         />
-      }
+      } @else {
+        @if (entity(); as account) {
+          <span *vxShellTitle>{{ account.name }}</span>
+          <span *vxShellBadge>{{ t('account-types.' + account.type) }}</span>
+          <span *vxShellDescription>{{ description() }}</span>
 
-      <vx-card class="mb-4">
-        <vx-card-header class="flex-wrap">
-          <vx-card-title>{{ t('sec-account-details.balance') }}</vx-card-title>
-          <vx-card-subtitle>
-            {{ range().start | translocoDate: { dateStyle: 'medium' } }} –
-            {{ range().end | translocoDate: { dateStyle: 'medium' } }}
-          </vx-card-subtitle>
-          <date-range-filter
-            [end]="range().end"
-            [start]="range().start"
-            (dateRangeChanged)="setDateRange($event)"
+          <account-summary
+            class="mb-4"
+            [account]="account"
+            [valuations]="valuations()"
           />
-        </vx-card-header>
-        <vx-card-content class="flex flex-col">
-          @if (data.hasValue()) {
-            <vc-chart
-              vxResizeObserver
-              [config]="chartConfig()"
-              [data]="chartData()"
-              [height]="chartHeight()"
-              [width]="chartWidth()"
-              (widthChanged)="chartWidth.set($event)"
+        }
+
+        <vx-card class="mb-4">
+          <vx-card-header class="flex-wrap">
+            <vx-card-title>{{
+              t('sec-account-details.balance')
+            }}</vx-card-title>
+            <vx-card-subtitle>
+              {{ range().start | translocoDate: { dateStyle: 'medium' } }} –
+              {{ range().end | translocoDate: { dateStyle: 'medium' } }}
+            </vx-card-subtitle>
+            <date-range-filter
+              [end]="range().end"
+              [start]="range().start"
+              (dateRangeChanged)="setDateRange($event)"
+            />
+          </vx-card-header>
+          <vx-card-content class="flex flex-col">
+            @if (data.hasValue()) {
+              <vc-chart
+                vxResizeObserver
+                [config]="chartConfig()"
+                [data]="chartData()"
+                [height]="chartHeight()"
+                [width]="chartWidth()"
+                (widthChanged)="chartWidth.set($event)"
+              />
+            }
+          </vx-card-content>
+        </vx-card>
+
+        @if (entity(); as account) {
+          @if (account.balanceType === 'INVESTMENT') {
+            <account-investments
+              class="mb-4 block"
+              [account]="account"
+              (changed)="onValuationsChanged()"
             />
           }
-        </vx-card-content>
-      </vx-card>
-
-      @if (entity(); as account) {
-        @if (account.balanceType === 'INVESTMENT') {
-          <account-investments
+          <account-valuations
             class="mb-4 block"
             [account]="account"
             (changed)="onValuationsChanged()"
           />
         }
-        <account-valuations
-          class="mb-4 block"
-          [account]="account"
-          (changed)="onValuationsChanged()"
-        />
-      }
 
-      <vx-card>
-        <vx-card-content class="flex flex-col">
-          <transaction-list
-            [categories]="categoryUpdate.categories()"
-            [loading]="transactionsLoading()"
-            [pageIndex]="pageIndex()"
-            [pageSize]="pageSize()"
-            [selectedId]="selectedTransaction()?.id"
-            [total]="totalCount()"
-            [transactions]="transactions()"
-            [updatingId]="categoryUpdate.updatingId()"
-            (addTransaction)="addTransaction()"
-            (changeCategory)="categoryUpdate.update($event)"
-            (page)="onPage($event)"
-            (selectTransaction)="selectTransaction($event)"
-          />
-        </vx-card-content>
-      </vx-card>
-
-      @defer (on immediate) {
-        <vx-side-panel position="right" [opened]="selectedTransaction()">
-          <ng-template vxHeadless>
-            <transaction-details
-              class="block"
-              [accounts]="accounts()"
-              [transaction]="selectedTransaction()!"
-              [transactionUpdate]="transactionUpdater"
-              (closePanel)="deselectTransaction()"
+        <vx-card>
+          <vx-card-content class="flex flex-col">
+            <transaction-list
+              [canAdd]="canEdit()"
+              [categories]="categoryUpdate.categories()"
+              [loading]="transactionsLoading()"
+              [pageIndex]="pageIndex()"
+              [pageSize]="pageSize()"
+              [selectedId]="selectedTransaction()?.id"
+              [total]="totalCount()"
+              [transactions]="transactions()"
+              [updatingId]="categoryUpdate.updatingId()"
+              [writableAccountIds]="writableIds()"
+              (addTransaction)="addTransaction()"
+              (changeCategory)="categoryUpdate.update($event)"
+              (page)="onPage($event)"
+              (selectTransaction)="selectTransaction($event)"
             />
-          </ng-template>
-        </vx-side-panel>
+          </vx-card-content>
+        </vx-card>
+
+        @defer (on immediate) {
+          <vx-side-panel position="right" [opened]="selectedTransaction()">
+            <ng-template vxHeadless>
+              <transaction-details
+                class="block"
+                [accounts]="accounts()"
+                [transaction]="selectedTransaction()!"
+                [transactionUpdate]="transactionUpdater"
+                (closePanel)="deselectTransaction()"
+              />
+            </ng-template>
+          </vx-side-panel>
+        }
       }
     </ng-container>
   `,
@@ -194,10 +227,20 @@ export class AccountDetails {
   private readonly accountsStore = inject(AccountsStore);
   private readonly store = inject(AccountDetailsStore);
   private readonly service = inject(AccountBalancesApiService);
+  private readonly accountsService = inject(AccountsApiService);
+  private readonly router = inject(Router);
+  private readonly toastService = inject(ToastService);
   private readonly transloco = inject(TranslocoService);
 
   protected readonly accounts = this.accountsStore.entities;
   protected readonly entity = this.accountsStore.selectedEntity;
+  /** Whether the account does not exist or is not shared with the user. */
+  protected readonly notFound = computed(
+    () => this.accountsStore.accountsQuery.isSuccess() && !this.entity()
+  );
+  protected readonly canEdit = this.accountsStore.canEdit;
+  protected readonly canManage = this.accountsStore.canManage;
+  protected readonly writableIds = this.accountsStore.writableIds;
   protected readonly selectedAccountId = this.accountsStore.selectedEntityId;
 
   protected readonly totalCount = this.store.totalCount;
@@ -273,6 +316,45 @@ export class AccountDetails {
       })),
     },
   ]);
+
+  /** Opens the dialog to change owner, visibility and entries. */
+  share() {
+    const account = this.entity();
+    if (!account) {
+      return;
+    }
+
+    const { id, name } = account;
+    this.dialogService
+      .open<AccessDto, ShareDialogData>(ShareDialog, {
+        data: {
+          name,
+          adapter: {
+            queryKey: ACCOUNTS_KEYS.access(id),
+            read: () => this.accountsService.readAccess(id),
+            update: access => this.accountsService.updateAccess(id, access),
+            transferOwnership: owner =>
+              this.accountsService.transferOwnership(id, owner),
+          },
+        },
+      })
+      .closed.pipe(truthy())
+      .subscribe(access => this.onShared(access));
+  }
+
+  private async onShared(access: AccessDto) {
+    this.toastService.success({
+      title: this.transloco.translate('finances.sec-account-details.shared'),
+      message: this.transloco.translate(
+        'finances.sec-account-details.shared-message'
+      ),
+    });
+    // without access any more, the data of the account would answer 404
+    if (!access.myPermission) {
+      await this.router.navigate(['/finances/accounts']);
+    }
+    this.accountsStore.reload();
+  }
 
   addTransaction() {
     this.dialogService

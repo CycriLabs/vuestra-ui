@@ -2,6 +2,8 @@ export class AccountsApi {
   static readonly QUERY_ACCOUNTS = '{api}/business/query/accounting/accounts';
   static readonly QUERY_ACCOUNT =
     '{api}/business/query/accounting/accounts/{id}';
+  static readonly QUERY_ACCOUNT_ACCESS =
+    '{api}/business/query/accounting/accounts/{id}/access';
   static readonly QUERY_ACCOUNT_TRANSACTIONS =
     '{api}/business/query/accounting/accounts/{id}/transactions';
   static readonly QUERY_ACCOUNT_TRANSACTION_DATA =
@@ -11,6 +13,10 @@ export class AccountsApi {
     '{api}/business/command/accounting/accounts';
   static readonly COMMAND_ACCOUNT =
     '{api}/business/command/accounting/accounts/{id}';
+  static readonly COMMAND_ACCOUNT_ACCESS =
+    '{api}/business/command/accounting/accounts/{id}/access';
+  static readonly COMMAND_ACCOUNT_ACCESS_OWNER =
+    '{api}/business/command/accounting/accounts/{id}/access/owner';
   static readonly COMMAND_ACCOUNT_TRANSACTIONS =
     '{api}/business/command/accounting/accounts/{id}/transactions';
   static readonly COMMAND_ACCOUNT_TRANSACTION =

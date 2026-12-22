@@ -84,4 +84,37 @@ describe('AccountsApiService', () => {
 
     expect(await result).toEqual(response);
   });
+
+  it('should read and change the access of an account', async () => {
+    const url = 'https://api.cycrilabs.com/api/business';
+    const access = { visibility: 'PRIVATE' as const, entries: [] };
+
+    const read = firstValueFrom(service.readAccess('123'));
+    httpController
+      .expectOne({
+        method: 'GET',
+        url: `${url}/query/accounting/accounts/123/access`,
+      })
+      .flush(access);
+    expect(await read).toEqual(access);
+
+    const update = firstValueFrom(service.updateAccess('123', access));
+    const updateRequest = httpController.expectOne({
+      method: 'PUT',
+      url: `${url}/command/accounting/accounts/123/access`,
+    });
+    expect(updateRequest.request.body).toEqual(access);
+    updateRequest.flush(access);
+    await update;
+
+    const owner = { ownerType: 'PERSON', ownerId: 'bob' } as const;
+    const transfer = firstValueFrom(service.transferOwnership('123', owner));
+    const transferRequest = httpController.expectOne({
+      method: 'PUT',
+      url: `${url}/command/accounting/accounts/123/access/owner`,
+    });
+    expect(transferRequest.request.body).toEqual(owner);
+    transferRequest.flush(access);
+    await transfer;
+  });
 });

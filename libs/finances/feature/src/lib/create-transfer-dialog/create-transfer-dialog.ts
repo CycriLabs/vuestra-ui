@@ -3,10 +3,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { form, FormField, FormRoot } from '@angular/forms/signals';
 import { createPayload } from '@vuestra/backend/api';
 import { Button } from '@vuestra/components/button';
-import {
-  CollectionSelectComponent,
-  DataLoader,
-} from '@vuestra/components/collection-select';
+import { CollectionSelectComponent } from '@vuestra/components/collection-select';
 import {
   DIALOG_DATA,
   DialogImports,
@@ -25,12 +22,10 @@ import { Textarea } from '@vuestra/components/textarea';
 import { ApiError } from '@vuestra/core/http';
 import { TranslocoDirective, TranslocoService } from '@vuestra/core/i18n';
 import { AccountDto } from '@vuestra/finances/api';
-import {
-  AccountsApiService,
-  TransfersApiService,
-} from '@vuestra/finances/data-access';
+import { TransfersApiService } from '@vuestra/finances/data-access';
 import { AccountOption } from '@vuestra/finances/ui';
 import { lastValueFrom } from 'rxjs';
+import { injectWritableAccountLoader } from '../writable-account-loader';
 import {
   defaultTransferDescription,
   toTransferModel,
@@ -223,7 +218,6 @@ export interface CreateTransferDialogData {
   `,
 })
 export class CreateTransferDialog {
-  private readonly accountsService = inject(AccountsApiService);
   private readonly service = inject(TransfersApiService);
   private readonly transloco = inject(TranslocoService);
   protected readonly dialogRef = inject<DialogRef<boolean>>(DialogRef);
@@ -233,8 +227,7 @@ export class CreateTransferDialog {
 
   readonly error = signal<ApiError | null>(null);
 
-  protected readonly accountLoader: DataLoader<AccountDto> = params =>
-    this.accountsService.read(params);
+  protected readonly accountLoader = injectWritableAccountLoader();
 
   protected readonly model = signal<TransferModel>(
     toTransferModel(this.data?.from ?? null)

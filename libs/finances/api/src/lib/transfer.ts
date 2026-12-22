@@ -14,8 +14,10 @@ export interface TransferDto {
   id: string;
   status: TransferStatus;
   notes?: string;
-  outflowTransaction: TransactionDto;
-  inflowTransaction: TransactionDto;
+  /** Missing if its account is not shared with the current user. */
+  outflowTransaction?: TransactionDto | null;
+  /** Missing if its account is not shared with the current user. */
+  inflowTransaction?: TransactionDto | null;
   creator: string;
   created: string;
   updated: string;

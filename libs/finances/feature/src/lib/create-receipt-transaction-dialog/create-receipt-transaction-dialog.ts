@@ -2,10 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { form, FormField, required, submit } from '@angular/forms/signals';
 import { createPayload } from '@vuestra/backend/api';
 import { Button } from '@vuestra/components/button';
-import {
-  CollectionSelectComponent,
-  DataLoader,
-} from '@vuestra/components/collection-select';
+import { CollectionSelectComponent } from '@vuestra/components/collection-select';
 import {
   DIALOG_DATA,
   DialogImports,
@@ -19,12 +16,10 @@ import { SelectLabelDef, SelectOptionDef } from '@vuestra/components/select';
 import { ApiError } from '@vuestra/core/http';
 import { TranslocoDirective } from '@vuestra/core/i18n';
 import { AccountDto } from '@vuestra/finances/api';
-import {
-  AccountsApiService,
-  AccountTransactionsApiService,
-} from '@vuestra/finances/data-access';
+import { AccountTransactionsApiService } from '@vuestra/finances/data-access';
 import { AccountOption } from '@vuestra/finances/ui';
 import { lastValueFrom } from 'rxjs';
+import { injectWritableAccountLoader } from '../writable-account-loader';
 
 export interface CreateReceiptTransactionDialogData {
   entity: AccountDto | null;
@@ -97,7 +92,6 @@ export interface CreateReceiptTransactionDialogData {
   `,
 })
 export class CreateReceiptTransactionDialog {
-  private readonly accountsService = inject(AccountsApiService);
   private readonly service = inject(AccountTransactionsApiService);
   private readonly dialogRef = inject<DialogRef<boolean>>(DialogRef);
   private readonly data =
@@ -112,8 +106,7 @@ export class CreateReceiptTransactionDialog {
     required(schemaPath.account);
   });
 
-  protected readonly accountLoader: DataLoader<AccountDto> = params =>
-    this.accountsService.read(params);
+  protected readonly accountLoader = injectWritableAccountLoader();
 
   private readonly file = signal<File | null>(null);
   protected readonly error = signal<ApiError | null>(null);

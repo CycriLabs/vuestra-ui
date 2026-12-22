@@ -6,6 +6,7 @@ import {
   output,
   signal,
 } from '@angular/core';
+import { includesPermission } from '@vuestra/access/api';
 import { createPayload } from '@vuestra/backend/api';
 import { Tag } from '@vuestra/components/tag';
 import { Button } from '@vuestra/components/button';
@@ -93,7 +94,7 @@ import { TransactionTags } from './transaction-tags';
 
           <div class="grow"></div>
 
-          @if (transaction().status === 'DRAFT') {
+          @if (canEdit() && transaction().status === 'DRAFT') {
             <button
               variant="none"
               vxButton
@@ -225,7 +226,10 @@ import { TransactionTags } from './transaction-tags';
 
               <div class="flex flex-col gap-1.5">
                 <span vxLabel>{{ t('sec-transactions.tags') }}</span>
-                <transaction-tags [entryId]="transaction().id" />
+                <transaction-tags
+                  [entryId]="transaction().id"
+                  [readonly]="!canEdit()"
+                />
               </div>
 
               <div class="flex items-center gap-3">
@@ -298,6 +302,7 @@ import { TransactionTags } from './transaction-tags';
 
               <transaction-attachments
                 [account]="selectedAccount()"
+                [readonly]="!canEdit()"
                 [transaction]="transaction()"
               />
             </div>
@@ -335,6 +340,10 @@ export class TransactionDetailsComponent {
   protected readonly date = computed(() => parseISO(this.transaction().date));
   protected readonly selectedAccount = computed(() =>
     this.accounts().find(account => account.id === this.transaction().accountId)
+  );
+  /** Whether the user may change the transactions of the account. */
+  protected readonly canEdit = computed(() =>
+    includesPermission(this.selectedAccount()?.myPermission, 'WRITE')
   );
   protected readonly transactionItems = computed(
     () => this.transaction().items || []
