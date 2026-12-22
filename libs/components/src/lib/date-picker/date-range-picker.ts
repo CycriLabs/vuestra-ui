@@ -74,12 +74,13 @@ let nextId = 0;
         [placeholder]="placeholder()"
         [readOnly]="readonly()"
         [value]="startText()"
-        (blur)="onBlur('start')"
+        (blur)="onBlur('start', $event)"
         (input)="onInput('start', $event)"
         (keydown.alt.arrowdown)="open()"
       />
       <span aria-hidden="true" class="text-muted-foreground">–</span>
       <input
+        #end
         autocomplete="off"
         data-test="end"
         [attr.aria-invalid]="endInvalid() || errorState() || null"
@@ -90,7 +91,7 @@ let nextId = 0;
         [placeholder]="placeholder()"
         [readOnly]="readonly()"
         [value]="endText()"
-        (blur)="onBlur('end')"
+        (blur)="onBlur('end', $event)"
         (input)="onInput('end', $event)"
         (keydown.alt.arrowdown)="open()"
       />
@@ -164,6 +165,8 @@ export class DateRangePicker
 {
   private readonly startElement =
     viewChild.required<ElementRef<HTMLInputElement>>('start');
+  private readonly endElement =
+    viewChild.required<ElementRef<HTMLInputElement>>('end');
   private readonly toggleElement =
     viewChild.required<ElementRef<HTMLButtonElement>>('toggleButton');
   private readonly calendar = viewChild(DatePickerCalendar);
@@ -288,10 +291,13 @@ export class DateRangePicker
     (part === 'start' ? this.startText : this.endText).set(text);
   }
 
-  protected onBlur(part: RangePart) {
+  protected onBlur(part: RangePart, event: FocusEvent) {
     const range = this.value();
     const text = part === 'start' ? this.startText : this.endText;
-    if (range?.start && range.end && range.start > range.end) {
+    // a new range is reversed until its second day is entered
+    const other = part === 'start' ? this.endElement() : this.startElement();
+    const leaving = event.relatedTarget !== other.nativeElement;
+    if (leaving && range?.start && range.end && range.start > range.end) {
       this.value.set({ start: range.end, end: range.start });
     } else if (this.parse(text()) !== undefined) {
       // show a valid date in the format of the locale

@@ -1,6 +1,6 @@
 import { computed } from '@angular/core';
 import { endOfQuarter, format, startOfQuarter } from '@vuestra/core/time';
-import { isValid, parseISO } from 'date-fns';
+import { isValid, parseISO, startOfDay } from 'date-fns';
 import { linkedQueryParam } from 'ngxtension/linked-query-param';
 import { Constructor } from './base';
 
@@ -15,6 +15,11 @@ function formatDay(day: Date): string {
   return format(day, 'yyyy-MM-dd');
 }
 
+/** The last day of the quarter; like a parsed day, it has no time. */
+function lastDayOfQuarter(): Date {
+  return startOfDay(endOfQuarter(new Date()));
+}
+
 // Mixin function that adds date range behavior
 export function DateRange<TBase extends Constructor>(Base: TBase) {
   return class extends Base {
@@ -23,17 +28,21 @@ export function DateRange<TBase extends Constructor>(Base: TBase) {
       stringify: formatDay,
     });
     readonly endDate = linkedQueryParam<Date>('endDate', {
-      parse: x => parseDay(x) ?? endOfQuarter(new Date()),
+      parse: x => parseDay(x) ?? lastDayOfQuarter(),
       stringify: formatDay,
     });
-    readonly range = computed(() => {
-      const start = this.startDate();
-      const end = this.endDate();
-      return {
-        start: start || startOfQuarter(new Date()),
-        end: end || endOfQuarter(new Date()),
-      };
-    });
+    // the URL returns new dates for the same days
+    readonly range = computed(
+      () => ({
+        start: this.startDate() || startOfQuarter(new Date()),
+        end: this.endDate() || lastDayOfQuarter(),
+      }),
+      {
+        equal: (a, b) =>
+          a.start.getTime() === b.start.getTime() &&
+          a.end.getTime() === b.end.getTime(),
+      }
+    );
 
     setStartDate(date: Date | null): void {
       this.startDate.set(date);

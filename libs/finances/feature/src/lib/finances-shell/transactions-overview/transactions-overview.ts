@@ -170,18 +170,14 @@ export class TransactionsOverview {
     this.dialogService
       .open<boolean, CreateTransactionDialogData>(CreateTransactionDialog)
       .closed.pipe(truthy())
-      .subscribe(() => this.store.reload());
+      .subscribe(() => this.refresh());
   }
 
   addTransfer() {
     this.dialogService
       .open<boolean, CreateTransferDialogData>(CreateTransferDialog)
       .closed.pipe(truthy())
-      .subscribe(() => {
-        // both balances change
-        this.accountsStore.reload();
-        this.store.reload();
-      });
+      .subscribe(() => this.refresh());
   }
 
   addReceipt() {
@@ -190,10 +186,12 @@ export class TransactionsOverview {
         CreateReceiptTransactionDialog
       )
       .closed.pipe(truthy())
-      .subscribe(() => this.store.reload());
+      .subscribe(() => this.refresh());
   }
 
+  /** Reloads the balances of the accounts as well. */
   refresh() {
+    this.accountsStore.reload();
     this.store.reload();
   }
 

@@ -1,4 +1,5 @@
 import { HttpRequest } from '@angular/common/http';
+import { HttpTestingController } from '@angular/common/http/testing';
 import { Component, inject } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
@@ -76,6 +77,19 @@ describe('AccountDetailsStore', () => {
     expect(queryParams['startDate']).toBe('2026-12-20');
     expect(queryParams['endDate']).toBe('2026-12-21');
     expect(queryParams['pageIndex']).not.toBe('2');
+  });
+
+  it('keeps the range when the URL returns the same days', async () => {
+    const store = await create('/account');
+    await params();
+
+    store.setDateRange(store.startDate(), new Date(2026, 11, 20));
+    const range = store.range();
+    await params();
+    await settleQueries();
+
+    expect(store.range()).toBe(range);
+    TestBed.inject(HttpTestingController).verify();
   });
 
   it('shows the current quarter for an invalid day', async () => {

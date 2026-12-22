@@ -271,6 +271,9 @@ export class FinancesDashboard {
     this.dialogService
       .open<boolean, CreateTransactionDialogData>(CreateTransactionDialog)
       .closed.pipe(truthy())
-      .subscribe(() => this.store.reload());
+      .subscribe(() => {
+        this.accountsStore.reload();
+        this.store.reload();
+      });
   }
 }

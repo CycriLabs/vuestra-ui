@@ -253,4 +253,23 @@ describe('DatePicker', () => {
       end: new Date(2026, 9, 5),
     });
   });
+
+  it('should keep a reversed range until the focus leaves the fields', async () => {
+    const { host, rangePicker, type } = await create();
+    await type(rangePicker('start'), '05.10.2026');
+    await type(rangePicker('end'), '09.10.2026');
+
+    const start = rangePicker('start') as HTMLInputElement;
+    start.value = '01.11.2026';
+    start.dispatchEvent(new Event('input'));
+    start.dispatchEvent(
+      new FocusEvent('blur', { relatedTarget: rangePicker('end') })
+    );
+    await type(rangePicker('end'), '30.11.2026');
+
+    expect(host.range()).toEqual({
+      start: new Date(2026, 10, 1),
+      end: new Date(2026, 10, 30),
+    });
+  });
 });
