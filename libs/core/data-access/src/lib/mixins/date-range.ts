@@ -1,18 +1,30 @@
 import { computed } from '@angular/core';
-import { endOfQuarter, startOfQuarter } from '@vuestra/core/time';
+import { endOfQuarter, format, startOfQuarter } from '@vuestra/core/time';
+import { isValid, parseISO } from 'date-fns';
 import { linkedQueryParam } from 'ngxtension/linked-query-param';
 import { Constructor } from './base';
+
+/** Reads a local day (`yyyy-MM-dd`); `null` if it is missing or invalid. */
+function parseDay(value: string | null): Date | null {
+  const day = value ? parseISO(value) : null;
+  return day && isValid(day) ? day : null;
+}
+
+/** Formats a local day, so that a link shows the same day in every time zone. */
+function formatDay(day: Date): string {
+  return format(day, 'yyyy-MM-dd');
+}
 
 // Mixin function that adds date range behavior
 export function DateRange<TBase extends Constructor>(Base: TBase) {
   return class extends Base {
     readonly startDate = linkedQueryParam<Date>('startDate', {
-      parse: x => (x ? new Date(x) : startOfQuarter(new Date())),
-      stringify: x => x.toISOString(),
+      parse: x => parseDay(x) ?? startOfQuarter(new Date()),
+      stringify: formatDay,
     });
     readonly endDate = linkedQueryParam<Date>('endDate', {
-      parse: x => (x ? new Date(x) : endOfQuarter(new Date())),
-      stringify: x => x.toISOString(),
+      parse: x => parseDay(x) ?? endOfQuarter(new Date()),
+      stringify: formatDay,
     });
     readonly range = computed(() => {
       const start = this.startDate();

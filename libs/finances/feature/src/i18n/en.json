@@ -190,7 +190,7 @@
     "filter": "Filter transactions",
     "list-label": "Transactions",
     "no-transactions": "No Transactions Found",
-    "no-transactions-description": "You have not created any transactions for this account yet.",
+    "no-transactions-description": "There are no transactions for the current selection.",
     "add-transfer": "Transfer",
     "tags": "Tags",
     "no-tags": "No tags",

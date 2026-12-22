@@ -88,7 +88,6 @@ describe('TransactionsStore', () => {
     const query = await params('transactions');
 
     expect(query.get('startDate')).toBe('2026-10-01');
-    // the server takes the transactions before the end
     expect(query.get('endDate')).toBe('2026-12-31');
     expect(query.has('description')).toBe(false);
     expect(query.has('category')).toBe(false);
