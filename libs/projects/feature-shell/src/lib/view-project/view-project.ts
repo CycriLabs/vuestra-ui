@@ -75,7 +75,15 @@ const TABS_WITH_PRIMARY = ['backlog', 'sprint', 'milestones'];
             <vx-tag outline>{{ t('scrum') }}</vx-tag>
           }
         </ng-container>
-        <span *vxShellDescription>{{ description() }}</span>
+      }
+
+      @if (!projectQuery.isError()) {
+        <!-- keeps its line while loading, so the tabs don't move -->
+        <ng-container *vxShellDescription>
+          <span *vxSkeleton="!description(); width: '320px'; height: '20px'">
+            {{ description() }}
+          </span>
+        </ng-container>
       }
 
       <ng-container *vxShellActions>
@@ -231,10 +239,14 @@ export class ViewProject {
     () => this.store.milestonesQuery.data()?.meta.totalCount ?? null
   );
 
-  /** "{Type} project in sprints. Created by {creator} on {date}." */
+  /**
+   * "{Type} project in sprints. Created by {creator} on {date}."; empty until
+   * project and creator are loaded.
+   */
   protected readonly description = computed(() => {
     const project = this.projectQuery.data();
-    if (!project) {
+    const creator = this.store.creatorName();
+    if (!project || !creator) {
       return '';
     }
     const date = new Intl.DateTimeFormat(this.locale(), {
@@ -246,7 +258,7 @@ export class ViewProject {
         : 'projects.secViewProject.description',
       {
         type: translate(ProjectTypeMapping[project.type]),
-        creator: this.store.creatorName(),
+        creator,
         date,
       }
     );

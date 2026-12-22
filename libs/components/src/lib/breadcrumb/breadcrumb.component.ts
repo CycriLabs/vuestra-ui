@@ -17,6 +17,9 @@ interface Breadcrumb {
   raw?: boolean;
 }
 
+/** A translation key like `projects.viewProject`, not a plain title. */
+const TRANSLATION_KEY = /^[\w-]+(\.[\w-]+)+$/;
+
 @Component({
   selector: 'vx-breadcrumb',
   imports: [RouterLink],
@@ -114,13 +117,24 @@ export class BreadcrumbComponent {
 
   protected readonly breadcrumbs = computed(() => {
     this.translations();
-    return this.setupBreadcrumbs(this.rootRoute().root).map(breadcrumb => ({
-      ...breadcrumb,
-      label: breadcrumb.raw
-        ? breadcrumb.label
-        : this.transloco.translate(breadcrumb.label),
-    }));
+    return this.setupBreadcrumbs(this.rootRoute().root)
+      .map(breadcrumb => ({
+        ...breadcrumb,
+        label: breadcrumb.raw
+          ? breadcrumb.label
+          : this.translateLabel(breadcrumb.label),
+      }))
+      .filter(breadcrumb => breadcrumb.label);
   });
+
+  /**
+   * The translated label, empty while its lazy scope is still loading:
+   * transloco returns the key itself then.
+   */
+  private translateLabel(key: string): string {
+    const label = this.transloco.translate(key);
+    return label === key && TRANSLATION_KEY.test(key) ? '' : label;
+  }
 
   private setupBreadcrumbs(activatedRoute: ActivatedRoute): Breadcrumb[] {
     const rootBreadcrumb = this.getRootBreadcrumb();

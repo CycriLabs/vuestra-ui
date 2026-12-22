@@ -56,25 +56,32 @@ import { ViewProjectStore } from './view-project-store';
       >
         <vx-stats>
           <vx-stat
+            *vxSkeleton="openIssuesQuery.isLoading(); height: statHeight"
             [description]="openDescription()"
             [title]="t('openIssues')"
-            [value]="openCount()"
+            [value]="openCount() ?? '—'"
           />
           <vx-stat
+            *vxSkeleton="
+              openIssuesQuery.isLoading() || doneIssuesQuery.isLoading();
+              height: statHeight
+            "
             [description]="t('ofIssues', { total: totalCount() ?? '—' })"
             [title]="t('done')"
-            [value]="doneCount()"
+            [value]="doneCount() ?? '—'"
           />
           <vx-stat
+            *vxSkeleton="openIssuesQuery.isLoading(); height: statHeight"
             [class]="overdueClass()"
             [description]="overdueDescription()"
             [title]="t('overdue')"
-            [value]="overdueCount()"
+            [value]="overdueCount() ?? '—'"
           />
           <vx-stat
+            *vxSkeleton="milestonesQuery.isLoading(); height: statHeight"
             [description]="milestoneDescription()"
             [title]="t('milestones')"
-            [value]="milestoneCount()"
+            [value]="milestoneCount() ?? '—'"
           />
         </vx-stats>
 
@@ -150,26 +157,39 @@ import { ViewProjectStore } from './view-project-store';
                 </a>
               </vx-card-header>
               <vx-card-content>
-                <ul class="flex flex-col gap-2 text-sm">
-                  @for (milestone of recentMilestones(); track milestone.id) {
-                    <li class="flex items-center justify-between gap-2">
-                      <span class="truncate font-medium">
-                        {{ milestone.version }}
-                      </span>
-                      @if (milestone.closed) {
-                        <vx-tag prependIcon="check" variant="success">
-                          {{ t('finished') }}
-                        </vx-tag>
-                      } @else {
-                        <vx-tag outline>{{ t('open') }}</vx-tag>
-                      }
-                    </li>
-                  } @empty {
-                    <li class="text-muted-foreground">
-                      {{ t('noMilestones') }}
-                    </li>
-                  }
-                </ul>
+                @if (milestonesQuery.isError()) {
+                  <vx-api-error-box [query]="milestonesQuery" />
+                } @else if (milestonesQuery.isLoading()) {
+                  <div
+                    *vxSkeleton="
+                      true;
+                      repeat: 3;
+                      className: 'mb-2';
+                      height: '24px'
+                    "
+                  ></div>
+                } @else {
+                  <ul class="flex flex-col gap-2 text-sm">
+                    @for (milestone of recentMilestones(); track milestone.id) {
+                      <li class="flex items-center justify-between gap-2">
+                        <span class="truncate font-medium">
+                          {{ milestone.version }}
+                        </span>
+                        @if (milestone.closed) {
+                          <vx-tag prependIcon="check" variant="success">
+                            {{ t('finished') }}
+                          </vx-tag>
+                        } @else {
+                          <vx-tag outline>{{ t('open') }}</vx-tag>
+                        }
+                      </li>
+                    } @empty {
+                      <li class="text-muted-foreground">
+                        {{ t('noMilestones') }}
+                      </li>
+                    }
+                  </ul>
+                }
               </vx-card-content>
             </vx-card>
           </div>
@@ -185,17 +205,23 @@ export class ProjectDetails {
 
   protected readonly projectQuery = this.store.projectQuery;
   protected readonly commentsQuery = this.store.commentsQuery;
+  protected readonly openIssuesQuery = this.store.openIssuesQuery;
+  protected readonly doneIssuesQuery = this.store.doneIssuesQuery;
+  protected readonly milestonesQuery = this.store.milestonesQuery;
+
+  /** Height of a stat with a one-line description, for its placeholder. */
+  protected readonly statHeight = '98px';
 
   private readonly today = new Date();
 
   private readonly openIssues = computed(
-    () => this.store.openIssuesQuery.data()?.data ?? []
+    () => this.openIssuesQuery.data()?.data ?? []
   );
   protected readonly openCount = computed(
-    () => this.store.openIssuesQuery.data()?.meta.totalCount ?? null
+    () => this.openIssuesQuery.data()?.meta.totalCount ?? null
   );
   protected readonly doneCount = computed(
-    () => this.store.doneIssuesQuery.data()?.meta.totalCount ?? null
+    () => this.doneIssuesQuery.data()?.meta.totalCount ?? null
   );
   protected readonly totalCount = computed(() => {
     const open = this.openCount();
@@ -213,12 +239,15 @@ export class ProjectDetails {
     overdueIssues(this.openIssues(), this.today)
   );
   protected readonly overdueCount = computed(() =>
-    this.store.openIssuesQuery.isSuccess() ? this.overdue().length : null
+    this.openIssuesQuery.isSuccess() ? this.overdue().length : null
   );
   protected readonly overdueClass = computed(() =>
     this.overdue().length > 0 ? '[&_.stat-value]:text-destructive' : ''
   );
   protected readonly overdueDescription = computed(() => {
+    if (!this.openIssuesQuery.isSuccess()) {
+      return '';
+    }
     const first = this.overdue()[0];
     return first
       ? translate('projects.secViewProject.overdueFirst', {
@@ -229,10 +258,10 @@ export class ProjectDetails {
   });
 
   protected readonly milestones = computed(
-    () => this.store.milestonesQuery.data()?.data ?? []
+    () => this.milestonesQuery.data()?.data ?? []
   );
   protected readonly milestoneCount = computed(
-    () => this.store.milestonesQuery.data()?.meta.totalCount ?? null
+    () => this.milestonesQuery.data()?.meta.totalCount ?? null
   );
   protected readonly recentMilestones = computed(() =>
     this.milestones().slice(0, 5)

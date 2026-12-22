@@ -22,11 +22,26 @@ import { PersonCard } from './person-card';
         <vx-skeleton size="2rem" type="circle" />
 
         @if (showName()) {
-          <vx-skeleton height="20px" type="rect" width="120px" />
+          <vx-skeleton
+            class="block w-30 max-w-full min-w-0"
+            height="20px"
+            type="rect"
+            width="100%"
+          />
         } @else if (showInfo()) {
-          <div class="flex flex-col gap-1">
-            <vx-skeleton height="20px" type="rect" width="120px" />
-            <vx-skeleton height="16px" type="rect" width="80px" />
+          <div class="flex min-w-0 flex-col gap-1">
+            <vx-skeleton
+              class="block w-30 max-w-full min-w-0"
+              height="20px"
+              type="rect"
+              width="100%"
+            />
+            <vx-skeleton
+              class="block w-20 max-w-full min-w-0"
+              height="16px"
+              type="rect"
+              width="100%"
+            />
           </div>
         }
       </div>
