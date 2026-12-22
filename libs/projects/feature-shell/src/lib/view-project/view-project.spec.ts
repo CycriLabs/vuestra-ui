@@ -27,7 +27,30 @@ const project = {
 } as ProjectDto;
 
 describe('ViewProject', () => {
-  it('should translate the description once a new language is loaded', async () => {
+  const canEdit = signal(true);
+  const canManage = signal(true);
+
+  it('should only offer the actions the user may do', async () => {
+    const { fixture } = setup();
+    await fixture.whenStable();
+    const actions = renderFeatureShellSlot('actions');
+    const labels = () =>
+      Array.from(actions.querySelectorAll('button')).map(
+        button => button.textContent?.trim().split(/\s+/)[0]
+      );
+
+    expect(labels()).toEqual(['more_horiz', 'group_add', 'edit', 'add']);
+
+    canManage.set(false);
+    await fixture.whenStable();
+    expect(labels()).toEqual(['edit', 'add']);
+
+    canEdit.set(false);
+    await fixture.whenStable();
+    expect(labels()).toEqual([]);
+  });
+
+  function setup() {
     const texts = { projectType: { software: 'Software' } };
     const german = new Subject<object>();
     const query = { data: () => undefined };
@@ -64,6 +87,9 @@ describe('ViewProject', () => {
                 isSuccess: () => true,
               },
               creatorName: signal('Alice Drop'),
+              canEdit,
+              canManage,
+              canCreateIssues: canEdit,
               issuesQuery: query,
               backlogIssuesQuery: query,
               milestonesQuery: query,
@@ -72,7 +98,11 @@ describe('ViewProject', () => {
         ],
       },
     });
-    const fixture = TestBed.createComponent(ViewProject);
+    return { fixture: TestBed.createComponent(ViewProject), german, texts };
+  }
+
+  it('should translate the description once a new language is loaded', async () => {
+    const { fixture, german, texts } = setup();
     await fixture.whenStable();
     const description = renderFeatureShellSlot('description');
     await fixture.whenStable();

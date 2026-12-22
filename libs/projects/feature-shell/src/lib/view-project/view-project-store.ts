@@ -1,8 +1,11 @@
 import { computed, inject, Injector } from '@angular/core';
 import { Router } from '@angular/router';
+import { AccessDto, includesPermission } from '@vuestra/access/api';
+import { PermissionsService } from '@vuestra/access/data-access';
+import { ShareDialog, ShareDialogData } from '@vuestra/access/shared';
 import { ConfirmationService } from '@vuestra/components/confirmation-dialog';
 import { Dialog } from '@vuestra/components/dialog';
-import { injectMutation, injectQuery } from '@vuestra/core/http';
+import { injectMutation, injectQuery, QueryClient } from '@vuestra/core/http';
 import {
   CreateWorkflowDto,
   MilestoneDto,
@@ -12,6 +15,8 @@ import { PersonsRepository } from '@vuestra/persons/data-access';
 import {
   PROJECT_ISSUES_KEYS,
   ProjectIssuesApiService,
+  PROJECTS_KEYS,
+  ProjectsApiService,
   ProjectsRepository,
 } from '@vuestra/projects/data-access';
 import { personName } from '@vuestra/projects/shared';
@@ -31,6 +36,9 @@ import { PATH_PARAM_PROJECT_SLUG } from '../routes';
 
 export class ViewProjectStore {
   private readonly injector = inject(Injector);
+  private readonly permissions = inject(PermissionsService);
+  private readonly queryClient = inject(QueryClient);
+  private readonly projectsApiService = inject(ProjectsApiService);
   private readonly router = inject(Router);
   private readonly dialogService = inject(Dialog);
   private readonly confirmationService = inject(ConfirmationService);
@@ -44,6 +52,21 @@ export class ViewProjectStore {
 
   readonly projectQuery = injectQuery(() =>
     this.projectsRepository.project(this.projectSlug())
+  );
+
+  private readonly myPermission = computed(
+    () => this.projectQuery.data()?.myPermission
+  );
+  /** Whether the user may change the project and its content. */
+  readonly canEdit = computed(() =>
+    includesPermission(this.myPermission(), 'WRITE')
+  );
+  /** Whether the user may share and delete the project. */
+  readonly canManage = computed(() =>
+    includesPermission(this.myPermission(), 'MANAGE')
+  );
+  readonly canCreateIssues = computed(
+    () => this.canEdit() && this.permissions.has('issues.create')
   );
 
   /** The most recently updated issues; its total counts all issues. */
@@ -168,6 +191,32 @@ export class ViewProjectStore {
       );
   }
 
+  /** Opens the dialog to change owner, visibility and entries. */
+  openShareDialog(project: ProjectDto) {
+    if (this.dialogService.openDialogs.length > 0) {
+      return;
+    }
+
+    const { slug } = project;
+    this.dialogService
+      .open<AccessDto, ShareDialogData>(ShareDialog, {
+        injector: this.injector,
+        data: {
+          name: project.title,
+          adapter: {
+            queryKey: PROJECTS_KEYS.access(slug),
+            read: () => this.projectsApiService.readAccess(slug),
+            update: access =>
+              this.projectsApiService.updateAccess(slug, access),
+            transferOwnership: owner =>
+              this.projectsApiService.transferOwnership(slug, owner),
+          },
+        },
+      })
+      .closed.pipe(truthy())
+      .subscribe(access => this.onShared(access));
+  }
+
   /** Opens the edit dialog, with the focus on the given field if set. */
   openEditProjectDialog(project: ProjectDto, focus?: 'manager') {
     if (this.dialogService.openDialogs.length > 0) {
@@ -233,6 +282,14 @@ export class ViewProjectStore {
       .subscribe(() =>
         this.deleteMilestoneMutation.mutate({ project, milestone })
       );
+  }
+
+  private async onShared(access: AccessDto) {
+    // without access any more, reloading the project would answer 404
+    if (!access.myPermission) {
+      await this.router.navigate(['/projects']);
+    }
+    this.queryClient.invalidateQueries({ queryKey: PROJECTS_KEYS.all() });
   }
 
   attachWorkflow(project: ProjectDto, workflowId: string) {

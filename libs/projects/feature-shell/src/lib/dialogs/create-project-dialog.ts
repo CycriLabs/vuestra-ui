@@ -1,5 +1,7 @@
 import { Component, inject, Signal, signal } from '@angular/core';
 import { form, FormField, FormRoot, required } from '@angular/forms/signals';
+import { Visibility } from '@vuestra/access/api';
+import { NewEntityAccess } from '@vuestra/access/shared';
 import { Button } from '@vuestra/components/button';
 import { DialogImports, DialogRef } from '@vuestra/components/dialog';
 import {
@@ -34,6 +36,7 @@ import { ProjectsRepository } from '@vuestra/projects/data-access';
     FormFieldImports,
     Icon,
     LoadingButtonDirective,
+    NewEntityAccess,
     Select,
     VpTextEditor,
     Input,
@@ -83,6 +86,12 @@ import { ProjectsRepository } from '@vuestra/projects/data-access';
           />
         </vx-form-field>
 
+        <new-entity-access
+          organizationPermission="WRITE"
+          [(organizationId)]="organizationId"
+          [(visibility)]="visibility"
+        />
+
         <vp-text-editor
           [formField]="form.project.description"
           [placeholder]="t('description')"
@@ -128,6 +137,8 @@ export class CreateProjectDialog {
       pattern: '',
     },
   });
+  protected readonly organizationId = signal<string | null>(null);
+  protected readonly visibility = signal<Visibility>('PRIVATE');
   protected readonly form = form(
     this.model,
     schemaPath => {
@@ -142,7 +153,11 @@ export class CreateProjectDialog {
           const formValue = f().value();
 
           const payload = {
-            ...formValue,
+            project: {
+              ...formValue.project,
+              organizationId: this.organizationId() ?? undefined,
+              visibility: this.visibility(),
+            },
             identifierDefinition: {
               ...formValue.identifierDefinition,
               patternId: formValue.identifierDefinition.pattern,

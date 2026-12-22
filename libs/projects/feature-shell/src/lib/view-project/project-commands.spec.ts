@@ -44,6 +44,7 @@ describe('registerProjectCommands', () => {
     slug: 'website',
     title: 'Website',
     scrumEnabled: false,
+    myPermission: 'WRITE',
   } as ProjectDto;
 
   it('adds the tabs of the project once it is loaded', () => {
@@ -85,6 +86,13 @@ describe('registerProjectCommands', () => {
 
     expect(registry.items(COMMAND_MODE.commands)).toEqual([]);
     canCreateIssues.set(true);
+  });
+
+  it('does not offer creating an issue in a project the user can only view', () => {
+    const { registry } = setup();
+    project.set({ ...website, myPermission: 'READ' });
+
+    expect(registry.items(COMMAND_MODE.commands)).toEqual([]);
   });
 
   it('removes the entries when the project is left', () => {

@@ -1,4 +1,11 @@
-import { Component, computed, input, output, signal } from '@angular/core';
+import {
+  booleanAttribute,
+  Component,
+  computed,
+  input,
+  output,
+  signal,
+} from '@angular/core';
 import { ClickOutside } from '@vuestra/components/click-outside';
 import { translate } from '@vuestra/core/i18n';
 import { IssueType, IssueTypeMapping } from '@vuestra/projects/api';
@@ -10,12 +17,13 @@ import { IssueTypeIcon } from '@vuestra/projects/ui';
   template: `
     <div class="relative">
       <button
-        class="flex cursor-pointer items-center gap-1"
+        class="flex cursor-pointer items-center gap-1 disabled:cursor-default"
         role="button"
         tabindex="0"
         type="button"
         [attr.aria-expanded]="selectMode()"
-        [attr.aria-label]="selectAriaLabel()"
+        [attr.aria-label]="readonly() ? null : selectAriaLabel()"
+        [disabled]="readonly()"
         (click)="onSelectMode()"
         (keydown.enter)="onSelectMode()"
         (keydown.space)="onSelectMode(); $event.preventDefault()"
@@ -57,6 +65,8 @@ import { IssueTypeIcon } from '@vuestra/projects/ui';
 })
 export class IssueTypePicker {
   readonly type = input.required<IssueType>();
+
+  readonly readonly = input(false, { transform: booleanAttribute });
 
   readonly selected = output<IssueType>();
 

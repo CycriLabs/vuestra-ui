@@ -1,4 +1,10 @@
-import { Component, input, output } from '@angular/core';
+import {
+  booleanAttribute,
+  Component,
+  computed,
+  input,
+  output,
+} from '@angular/core';
 import { Button } from '@vuestra/components/button';
 import { Icon } from '@vuestra/components/icon';
 import { MenuImports } from '@vuestra/components/menu';
@@ -43,7 +49,7 @@ const COLUMNS: TableColumn<MilestoneDto>[] = [
   template: `
     <vx-data-table
       *transloco="let t; prefix: 'projects.secViewMilestones'"
-      [columns]="columns"
+      [columns]="columns()"
       [data]="milestones()"
       [paginate]="false"
       [rowId]="rowId"
@@ -134,11 +140,16 @@ export class MilestoneTable {
   /** Number of issues per milestone ID. */
   readonly issueCounts = input<ReadonlyMap<string, number>>(new Map());
 
+  /** Leaves out the actions of the milestones. */
+  readonly readonly = input(false, { transform: booleanAttribute });
+
   readonly edit = output<MilestoneDto>();
   readonly toggleFinished = output<MilestoneDto>();
   readonly delete = output<MilestoneDto>();
 
-  protected readonly columns = COLUMNS;
+  protected readonly columns = computed(() =>
+    this.readonly() ? COLUMNS.filter(({ id }) => id !== 'actions') : COLUMNS
+  );
 
   protected readonly rowId = (milestone: MilestoneDto) => milestone.id;
 }

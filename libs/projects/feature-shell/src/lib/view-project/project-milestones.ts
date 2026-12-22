@@ -88,9 +88,11 @@ export function countIssuesByMilestone(
             </vx-select-button-option>
           </vx-select-button>
 
-          <button class="ms-auto" vx-button (click)="onAddMilestone($event)">
-            <vx-icon size="s">add</vx-icon> {{ t('newMilestone') }}
-          </button>
+          @if (canEdit()) {
+            <button class="ms-auto" vx-button (click)="onAddMilestone($event)">
+              <vx-icon size="s">add</vx-icon> {{ t('newMilestone') }}
+            </button>
+          }
         </div>
 
         <vx-card flush>
@@ -101,7 +103,7 @@ export function countIssuesByMilestone(
           } @else if (milestones().length === 0) {
             <vx-empty-state
               icon="flag"
-              [text]="t('noMilestonesDescription')"
+              [text]="canEdit() ? t('noMilestonesDescription') : ''"
               [title]="t('noMilestones')"
             />
           } @else if (filteredMilestones().length === 0) {
@@ -112,6 +114,7 @@ export function countIssuesByMilestone(
             <milestone-table
               [issueCounts]="issueCounts()"
               [milestones]="filteredMilestones()"
+              [readonly]="!canEdit()"
               (delete)="onDeleteMilestone($event)"
               (edit)="onEditMilestone($event)"
               (toggleFinished)="onToggleMilestoneFinished($event)"
@@ -127,6 +130,7 @@ export class ProjectMilestones {
   private readonly projectIssuesApiService = inject(ProjectIssuesApiService);
 
   protected readonly projectQuery = this.store.projectQuery;
+  protected readonly canEdit = this.store.canEdit;
   protected readonly milestonesQuery = this.store.milestonesQuery;
 
   /** The issues of the project, for the number of issues per milestone. */

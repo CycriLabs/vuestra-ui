@@ -5,6 +5,7 @@ import {
   FormField,
   FormRoot,
   required,
+  validate,
 } from '@angular/forms/signals';
 import { Button } from '@vuestra/components/button';
 import { Checkbox } from '@vuestra/components/checkbox';
@@ -189,6 +190,14 @@ export class CreateIssueDialog {
     this.model,
     schemaPath => {
       required(schemaPath.project);
+      validate(schemaPath.project, ({ value }) =>
+        value()?.myPermission === 'READ'
+          ? {
+              kind: 'readonly',
+              message: translate('projects.createIssueDialog.projectReadonly'),
+            }
+          : undefined
+      );
       disabled(schemaPath.project, { when: () => !!this.parent });
       required(schemaPath.title);
       required(schemaPath.description);

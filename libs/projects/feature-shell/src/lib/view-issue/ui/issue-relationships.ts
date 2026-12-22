@@ -26,16 +26,18 @@ import { RelatedIssueRow, RelatedIssueTable } from './related-issue-table';
     <vx-card *transloco="let t; prefix: 'projects.secViewIssue'">
       <vx-card-header>
         <vx-card-title>{{ t('relationships') }}</vx-card-title>
-        <button
-          size="sm"
-          variant="outline"
-          vx-button
-          [disabled]="showAddRelationship()"
-          (click)="onAddRelationship()"
-        >
-          <vx-icon size="s">link</vx-icon>
-          {{ t('linkIssue') }}
-        </button>
+        @if (canEdit()) {
+          <button
+            size="sm"
+            variant="outline"
+            vx-button
+            [disabled]="showAddRelationship()"
+            (click)="onAddRelationship()"
+          >
+            <vx-icon size="s">link</vx-icon>
+            {{ t('linkIssue') }}
+          </button>
+        }
       </vx-card-header>
       @if (showAddRelationship()) {
         <vx-card-content>
@@ -47,7 +49,7 @@ import { RelatedIssueRow, RelatedIssueTable } from './related-issue-table';
       }
       @if (rows().length > 0) {
         <related-issue-table
-          removable
+          [removable]="canEdit()"
           [rows]="rows()"
           (remove)="onRemoveRelationship($event)"
         />
@@ -62,6 +64,7 @@ import { RelatedIssueRow, RelatedIssueTable } from './related-issue-table';
 export class IssueRelationships {
   private readonly store = inject(ViewIssueStore);
 
+  protected readonly canEdit = this.store.canEdit;
   protected readonly issueQuery = this.store.issueQuery;
   protected readonly relationshipsQuery = this.store.issueRelationshipsQuery;
   protected readonly rows = computed<RelatedIssueRow[]>(() =>

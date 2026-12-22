@@ -44,7 +44,11 @@ import { ViewProjectStore } from './view-project-store';
           <project-description
             class="block [&_.ql-container]:[font-family:inherit] [&_.ql-editor]:p-0 [&_.ql-editor]:text-sm"
             [class.text-muted-foreground]="!p.description"
-            [description]="p.description || t('noProjectDescription')"
+            [description]="
+              p.description ||
+              t(canEdit() ? 'noProjectDescription' : 'noDescription')
+            "
+            [readonly]="!canEdit()"
             (update)="onDescriptionUpdate(p.slug, $event)"
           />
 
@@ -55,6 +59,8 @@ import { ViewProjectStore } from './view-project-store';
             <dd>
               @if (p.manager) {
                 <person-avatar-lazy showName [personId]="p.manager" />
+              } @else if (!canEdit()) {
+                <span class="text-muted-foreground">—</span>
               } @else {
                 <button
                   class="max-w-full"
@@ -80,15 +86,19 @@ import { ViewProjectStore } from './view-project-store';
             </dd>
             <dt>{{ t('planning') }}</dt>
             <dd>
-              <vx-switch
-                showLabels
-                [ariaLabel]="t('planning')"
-                [checked]="p.scrumEnabled"
-                [disabled]="updateProjectMutation.isPending()"
-                [offLabel]="t('scrumOff')"
-                [onLabel]="t('scrumOn')"
-                (checkedChange)="onScrumChange(p.slug, $event)"
-              />
+              @if (canEdit()) {
+                <vx-switch
+                  showLabels
+                  [ariaLabel]="t('planning')"
+                  [checked]="p.scrumEnabled"
+                  [disabled]="updateProjectMutation.isPending()"
+                  [offLabel]="t('scrumOff')"
+                  [onLabel]="t('scrumOn')"
+                  (checkedChange)="onScrumChange(p.slug, $event)"
+                />
+              } @else {
+                {{ t(p.scrumEnabled ? 'scrumOn' : 'scrumOff') }}
+              }
             </dd>
           </dl>
         </vx-card-content>
@@ -102,6 +112,7 @@ export class ProjectAboutCard {
   private readonly repository = inject(ProjectsRepository);
   private readonly store = inject(ViewProjectStore);
 
+  protected readonly canEdit = this.store.canEdit;
   protected readonly dateOptions: DateFormatOptions = { dateStyle: 'medium' };
   protected readonly dateTimeOptions: DateFormatOptions = {
     dateStyle: 'medium',

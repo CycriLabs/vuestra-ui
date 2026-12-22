@@ -1,4 +1,5 @@
 import { inject } from '@angular/core';
+import { includesPermission } from '@vuestra/access/api';
 import { PermissionsService } from '@vuestra/access/data-access';
 import {
   COMMAND_MODE,
@@ -40,7 +41,9 @@ export function registerProjectCommands(
     mode: COMMAND_MODE.commands,
     items: () => {
       const current = project();
-      return current && permissions.has('issues.create')
+      return current &&
+        permissions.has('issues.create') &&
+        includesPermission(current.myPermission, 'WRITE')
         ? [
             {
               id: `project:${current.id}:create-issue`,

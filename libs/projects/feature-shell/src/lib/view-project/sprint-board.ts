@@ -111,9 +111,11 @@ import {
             </span>
           </div>
 
-          <button vx-button (click)="completeSprint.emit(sprint())">
-            {{ t('complete') }}
-          </button>
+          @if (!readonly()) {
+            <button vx-button (click)="completeSprint.emit(sprint())">
+              {{ t('complete') }}
+            </button>
+          }
         </div>
       </vx-card>
 
@@ -132,7 +134,7 @@ import {
         [canDrop]="canDrop"
         [columnOf]="stateOf"
         [columns]="columns()"
-        [disabled]="disabled()"
+        [disabled]="disabled() || readonly()"
         [emptyLabel]="noIssues()"
         [items]="filteredIssues()"
         [trackBy]="idOf"
@@ -158,6 +160,8 @@ export class SprintBoard {
   readonly assigneeNames = input<ReadonlyMap<string, string>>(new Map());
   /** Disables drag & drop, e.g. while a move is saved. */
   readonly disabled = input(false, { transform: booleanAttribute });
+  /** Shows the sprint without the possibility to change it. */
+  readonly readonly = input(false, { transform: booleanAttribute });
   /** Today, for the remaining days. */
   readonly today = input<Date>(new Date());
 

@@ -1,6 +1,11 @@
 import { HttpContext } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import {
+  AccessDto,
+  TransferOwnershipDto,
+  UpdateAccessDto,
+} from '@vuestra/access/api';
+import {
   CollectionDto,
   CollectionRequestDto,
   ProcessRequestDto,
@@ -24,6 +29,7 @@ export const PROJECTS_KEYS = {
   project: (slug: string) => [...PROJECTS_KEYS.all(), 'project', slug] as const,
   projectTeam: (slug: string) =>
     [...PROJECTS_KEYS.project(slug), 'team'] as const,
+  access: (slug: string) => [...PROJECTS_KEYS.project(slug), 'access'] as const,
 };
 
 @Service()
@@ -81,6 +87,35 @@ export class ProjectsApiService {
     return this.rb.delete<ProcessResponseDto<string>>(ProjectsApi.CMD_DELETE, {
       path: { slug },
     });
+  }
+
+  /** Owner, visibility and entries; needs the permission `MANAGE`. */
+  readAccess(slug: string): Observable<AccessDto> {
+    return this.rb.get<AccessDto>(ProjectsApi.QUERY_ACCESS, { path: { slug } });
+  }
+
+  /** Replaces visibility and entries; needs the permission `MANAGE`. */
+  updateAccess(slug: string, access: UpdateAccessDto): Observable<AccessDto> {
+    return this.rb.put<AccessDto, UpdateAccessDto>(
+      ProjectsApi.CMD_ACCESS,
+      { value: access },
+      { path: { slug } }
+    );
+  }
+
+  /**
+   * Makes a person or organization the owner; the previous owner keeps a
+   * `MANAGE` entry. Needs the permission `MANAGE`.
+   */
+  transferOwnership(
+    slug: string,
+    owner: TransferOwnershipDto
+  ): Observable<AccessDto> {
+    return this.rb.put<AccessDto, TransferOwnershipDto>(
+      ProjectsApi.CMD_ACCESS_OWNER,
+      { value: owner },
+      { path: { slug } }
+    );
   }
 
   getProjectAssignees(

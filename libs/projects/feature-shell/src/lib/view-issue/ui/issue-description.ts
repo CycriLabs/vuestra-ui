@@ -1,4 +1,4 @@
-import { Component, input, output } from '@angular/core';
+import { booleanAttribute, Component, input, output } from '@angular/core';
 import { CardImports } from '@vuestra/components/card';
 import { TranslocoDirective } from '@vuestra/core/i18n';
 import { VpInteractiveEditor } from '@vuestra/pro/text-editor';
@@ -18,6 +18,7 @@ import { IssueDto } from '@vuestra/projects/api';
         <vp-interactive-editor
           class="block [&_.ql-container]:[font-family:inherit] [&_vp-editor-view_.ql-editor]:p-0 [&_vp-editor-view_.ql-editor]:text-base"
           [content]="issue().description || ''"
+          [readonly]="readonly()"
           (edited)="updateDescription.emit($event)"
         />
       </vx-card-content>
@@ -26,6 +27,8 @@ import { IssueDto } from '@vuestra/projects/api';
 })
 export class IssueDescription {
   readonly issue = input.required<IssueDto>();
+
+  readonly readonly = input(false, { transform: booleanAttribute });
 
   readonly updateDescription = output<string>();
 }

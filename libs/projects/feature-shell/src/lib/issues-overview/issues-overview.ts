@@ -64,7 +64,7 @@ const UNASSIGN = { unassign: true } as const;
             size="sm"
             variant="none"
             vx-button
-            [attr.title]="selectionProject() ? null : t('bulk.oneProject')"
+            [attr.title]="bulkHint(t)"
             [vxMenuTrigger]="stateMenu"
             [vxMenuTriggerDisabled]="moveTargets().length === 0"
           >
@@ -86,9 +86,9 @@ const UNASSIGN = { unassign: true } as const;
             size="sm"
             variant="none"
             vx-button
-            [attr.title]="selectionProject() ? null : t('bulk.oneProject')"
+            [attr.title]="bulkHint(t)"
             [vxMenuTrigger]="assignMenu"
-            [vxMenuTriggerDisabled]="!selectionProject()"
+            [vxMenuTriggerDisabled]="!selectionProject() || selectionReadonly()"
           >
             <vx-icon size="s">person_add</vx-icon>
             {{ t('bulk.assign.action') }}
@@ -112,6 +112,8 @@ const UNASSIGN = { unassign: true } as const;
             size="sm"
             variant="none"
             vx-button
+            [attr.title]="selectionReadonly() ? t('bulk.readonly') : null"
+            [disabled]="selectionReadonly()"
             (click)="onDeleteIssues($event)"
           >
             <vx-icon size="s">delete</vx-icon> {{ t('bulk.delete.action') }}
@@ -157,6 +159,7 @@ export class IssuesOverview {
   protected readonly requestParams = this.store.requestParams;
   protected readonly selection = this.store.selection;
   protected readonly selectionProject = this.store.selectionProject;
+  protected readonly selectionReadonly = this.store.selectionReadonly;
   protected readonly moveTargets = this.store.moveTargets;
   protected readonly unassign = UNASSIGN;
 
@@ -166,6 +169,14 @@ export class IssuesOverview {
       name: personName(person),
     }))
   );
+
+  /** Why the selected issues can't be moved or assigned, if so. */
+  protected bulkHint(translate: (key: string) => string): string | null {
+    if (!this.selectionProject()) {
+      return translate('bulk.oneProject');
+    }
+    return this.selectionReadonly() ? translate('bulk.readonly') : null;
+  }
 
   protected onMoveToState(stateId: unknown) {
     this.store.moveToState(stateId as string);

@@ -1,0 +1,41 @@
+{
+  "me": "Me",
+  "unknownPerson": "Unknown person",
+  "unknownOrganization": "Unknown organization",
+  "permission": {
+    "READ": "Can view",
+    "WRITE": "Can edit",
+    "MANAGE": "Can manage"
+  },
+  "visibilityLabel": "Visibility",
+  "visibility": {
+    "PRIVATE": "Private",
+    "AUTHENTICATED": "All registered users"
+  },
+  "visibilityHint": {
+    "PRIVATE": "Only the owner and the people and organizations it is shared with.",
+    "AUTHENTICATED": "Everyone who is signed in can view it."
+  },
+  "newEntity": {
+    "owner": "Owner",
+    "organizationRead": "Everyone in the organization can view it, and you can manage it. You can change this later under \"Share\".",
+    "organizationWrite": "Everyone in the organization can edit it, and you can manage it. You can change this later under \"Share\"."
+  },
+  "shareDialog": {
+    "title": "Share \"{{name}}\"",
+    "owner": "Owner",
+    "noOwner": "No owner",
+    "changeOwner": "Change",
+    "keepOwner": "Keep owner",
+    "newOwner": "New owner",
+    "previousOwner": "{{name}} can still manage it afterwards.",
+    "sharedWith": "Shared with",
+    "notShared": "Not shared with anyone yet.",
+    "add": "Add a person or organization",
+    "addHint": "Search by name for colleagues and your organizations. Find anyone else by their exact email address.",
+    "permissionOf": "Permission of {{name}}",
+    "remove": "Remove {{name}}",
+    "cancel": "Cancel",
+    "save": "Save"
+  }
+}

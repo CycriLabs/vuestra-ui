@@ -1,5 +1,6 @@
 import {
   afterRenderEffect,
+  booleanAttribute,
   Component,
   ElementRef,
   input,
@@ -46,10 +47,11 @@ let nextId = 0;
     } @else {
       <span
         #display
-        class="block w-full cursor-pointer"
-        role="button"
-        tabindex="0"
+        class="block w-full"
         [attr.aria-labelledby]="ariaLabel() ? labelId + ' ' + displayId : null"
+        [attr.role]="readonly() ? null : 'button'"
+        [attr.tabindex]="readonly() ? null : 0"
+        [class.cursor-pointer]="!readonly()"
         [id]="displayId"
         (click)="triggerSelectMode()"
         (keydown.enter)="triggerSelectMode($event)"
@@ -83,6 +85,9 @@ export class InteractiveInput {
   /** Formats the shown value, e.g. minutes as "2h 3m"; edited is the raw value. */
   readonly format = input<(value: string | number) => string>();
 
+  /** Shows the value without the possibility to edit it. */
+  readonly readonly = input(false, { transform: booleanAttribute });
+
   readonly valueChange = output<string | number>();
 
   protected readonly labelId = `vx-interactive-input-label-${nextId}`;
@@ -112,6 +117,9 @@ export class InteractiveInput {
   }
 
   triggerSelectMode(event?: Event) {
+    if (this.readonly()) {
+      return;
+    }
     // keeps Space from scrolling the page
     event?.preventDefault();
     this.selectMode.set(true);

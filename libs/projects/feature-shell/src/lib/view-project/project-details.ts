@@ -154,24 +154,27 @@ import { ViewProjectStore } from './view-project-store';
                     <vx-card-title class="truncate">
                       {{ t('attachments') }}
                     </vx-card-title>
-                    <button
-                      class="shrink-0"
-                      size="icon-s"
-                      variant="outline"
-                      vx-button
-                      [attr.aria-label]="t('addAttachment')"
-                      [disabled]="attachments.uploading()"
-                      [vxTooltip]="t('addAttachment')"
-                      (click)="attachments.add()"
-                    >
-                      <vx-icon size="s">add</vx-icon>
-                    </button>
+                    @if (canEdit()) {
+                      <button
+                        class="shrink-0"
+                        size="icon-s"
+                        variant="outline"
+                        vx-button
+                        [attr.aria-label]="t('addAttachment')"
+                        [disabled]="attachments.uploading()"
+                        [vxTooltip]="t('addAttachment')"
+                        (click)="attachments.add()"
+                      >
+                        <vx-icon size="s">add</vx-icon>
+                      </button>
+                    }
                   </vx-card-header>
                   <vx-card-content>
                     <entity-attachments
                       #attachments="entityAttachments"
                       [adapter]="adapter"
                       [addButton]="false"
+                      [removable]="canEdit()"
                     />
                   </vx-card-content>
                 </vx-card>
@@ -239,6 +242,7 @@ export class ProjectDetails {
   private readonly attachmentsAdapters = inject(ProjectAttachmentsAdapters);
 
   protected readonly projectQuery = this.store.projectQuery;
+  protected readonly canEdit = this.store.canEdit;
   protected readonly commentsQuery = this.store.commentsQuery;
   protected readonly openIssuesQuery = this.store.openIssuesQuery;
   protected readonly doneIssuesQuery = this.store.doneIssuesQuery;

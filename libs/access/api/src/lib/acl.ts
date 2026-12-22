@@ -1,6 +1,23 @@
 /** Permission on a single entity; each level includes the ones before. */
 export type Permission = 'READ' | 'WRITE' | 'MANAGE';
 
+/** All permissions, lowest first. */
+export const PERMISSIONS: readonly Permission[] = ['READ', 'WRITE', 'MANAGE'];
+
+/**
+ * Whether a permission includes the required one, e.g. `MANAGE` includes
+ * `WRITE`; `false` without a permission.
+ */
+export function includesPermission(
+  permission: Permission | null | undefined,
+  required: Permission
+): boolean {
+  return (
+    !!permission &&
+    PERMISSIONS.indexOf(permission) >= PERMISSIONS.indexOf(required)
+  );
+}
+
 /** `AUTHENTICATED` entities can be read by all registered users. */
 export type Visibility = 'PRIVATE' | 'AUTHENTICATED';
 

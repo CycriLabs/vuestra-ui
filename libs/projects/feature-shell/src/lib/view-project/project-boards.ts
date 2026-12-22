@@ -1,5 +1,4 @@
 import { Component, computed, inject, Signal } from '@angular/core';
-import { PermissionsService } from '@vuestra/access/data-access';
 import {
   VpBoard,
   VpBoardCardDef,
@@ -109,22 +108,26 @@ interface KanbanCard {
                 t('swimlanes', { names: swimlaneNames() || t('noSwimlanes') })
               }}
             </span>
+            @if (canEdit()) {
+              <button
+                variant="outline"
+                vx-button
+                (click)="store.openSettingsDialog(board)"
+              >
+                <vx-icon size="s">settings</vx-icon> {{ t('editBoard') }}
+              </button>
+            }
+          }
+          @if (canEdit()) {
             <button
               variant="outline"
               vx-button
-              (click)="store.openSettingsDialog(board)"
+              [class.ms-auto]="!board()"
+              (click)="store.openSettingsDialog()"
             >
-              <vx-icon size="s">settings</vx-icon> {{ t('editBoard') }}
+              <vx-icon size="s">add</vx-icon> {{ t('createBoard') }}
             </button>
           }
-          <button
-            variant="outline"
-            vx-button
-            [class.ms-auto]="!board()"
-            (click)="store.openSettingsDialog()"
-          >
-            <vx-icon size="s">add</vx-icon> {{ t('createBoard') }}
-          </button>
         </div>
 
         @if (boards().length === 0) {
@@ -143,7 +146,7 @@ interface KanbanCard {
             [canDrop]="canDrop"
             [columnOf]="stateOf"
             [columns]="columns()"
-            [disabled]="moving()"
+            [disabled]="moving() || !canEdit()"
             [emptyLabel]="noIssues()"
             [items]="filteredCards()"
             [swimlaneOf]="swimlaneOf"
@@ -169,9 +172,9 @@ interface KanbanCard {
 })
 export class ProjectBoards {
   protected readonly store = inject(ProjectBoardsStore);
-  private readonly permissions = inject(PermissionsService);
   private readonly projectStore = inject(ViewProjectStore);
 
+  protected readonly canEdit = this.projectStore.canEdit;
   protected readonly projectQuery = this.store.projectQuery;
   protected readonly boardsQuery = this.store.boardsQuery;
   protected readonly workflowQuery = this.store.workflowQuery;
@@ -274,8 +277,7 @@ export class ProjectBoards {
     kanbanColumnOf(this.workflowQuery.data() ?? { states: [] }, card.stateId);
   /** Only the first column offers creating an issue, new issues start there. */
   protected readonly canAdd = (column: BoardColumn) =>
-    column.id === this.columns()[0]?.id &&
-    this.permissions.has('issues.create');
+    column.id === this.columns()[0]?.id && this.projectStore.canCreateIssues();
   protected readonly swimlaneOf = (card: KanbanCard) => card.swimlaneId;
   protected readonly idOf = (card: KanbanCard) => card.id;
 

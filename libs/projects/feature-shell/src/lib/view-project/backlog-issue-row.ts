@@ -1,4 +1,4 @@
-import { Component, computed, input } from '@angular/core';
+import { booleanAttribute, Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Avatar } from '@vuestra/components/avatar';
 import { Icon } from '@vuestra/components/icon';
@@ -28,7 +28,12 @@ import { ScrumIssue } from './scrum-layout';
     WorkflowStateLabel,
   ],
   template: `
-    <vx-icon aria-hidden="true" class="text-muted-foreground" size="s">
+    <vx-icon
+      aria-hidden="true"
+      class="text-muted-foreground"
+      size="s"
+      [class.invisible]="!movable()"
+    >
       drag_indicator
     </vx-icon>
     <issue-key [issue]="key()" />
@@ -74,6 +79,8 @@ export class BacklogIssueRow {
   readonly projectSlug = input.required<string>();
   readonly state = input<WorkflowStateLabelModel>();
   readonly assigneeName = input<string>();
+  /** Shows a drag handle. */
+  readonly movable = input(true, { transform: booleanAttribute });
 
   protected readonly key = computed(() => ({
     businessId: this.issue().businessId,

@@ -50,12 +50,15 @@ import { ViewIssueStore } from '../view-issue-store';
         <vx-card-content class="flex flex-col gap-2">
           @switch (selectedTab()) {
             @case ('comments') {
-              @if (issueQuery.isSuccess()) {
+              @if (issueQuery.isSuccess() && canEdit()) {
                 <create-comment class="mb-2 block" [mutation]="mutation" />
               }
 
               @if (commentsQuery.isSuccess()) {
                 <comment-item-list [comments]="commentsQuery.data().data" />
+                @if (!canEdit() && commentsQuery.data().data.length === 0) {
+                  <p class="text-muted-foreground">{{ t('noComments') }}</p>
+                }
               }
             }
             @case ('history') {
@@ -145,6 +148,7 @@ import { ViewIssueStore } from '../view-issue-store';
 export class IssueActivity {
   private readonly store = inject(ViewIssueStore);
 
+  protected readonly canEdit = this.store.canEdit;
   protected readonly issueQuery = this.store.issueQuery;
   protected readonly issueHistoryView = this.store.issueHistoryView;
   protected readonly commentsQuery = this.store.commentsQuery;

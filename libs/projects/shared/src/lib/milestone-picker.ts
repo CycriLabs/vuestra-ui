@@ -1,4 +1,11 @@
-import { Component, inject, input, output, signal } from '@angular/core';
+import {
+  booleanAttribute,
+  Component,
+  inject,
+  input,
+  output,
+  signal,
+} from '@angular/core';
 import { ClickOutside } from '@vuestra/components/click-outside';
 import {
   CollectionSelectComponent,
@@ -13,9 +20,10 @@ import { ProjectMilestonesApiService } from '@vuestra/projects/data-access';
   template: `
     @if (!selectMode() && milestone(); as milestone) {
       <span
-        class="block w-full cursor-pointer"
-        role="button"
-        tabindex="0"
+        class="block w-full"
+        [attr.role]="readonly() ? null : 'button'"
+        [attr.tabindex]="readonly() ? null : 0"
+        [class.cursor-pointer]="!readonly()"
         (click)="onSelectMode()"
         (keydown.enter)="onSelectMode()"
         (keydown.space)="onSelectMode()"
@@ -24,9 +32,10 @@ import { ProjectMilestonesApiService } from '@vuestra/projects/data-access';
       </span>
     } @else if (!selectMode()) {
       <span
-        class="text-muted-foreground block w-full cursor-pointer"
-        role="button"
-        tabindex="0"
+        class="text-muted-foreground block w-full"
+        [attr.role]="readonly() ? null : 'button'"
+        [attr.tabindex]="readonly() ? null : 0"
+        [class.cursor-pointer]="!readonly()"
         (click)="onSelectMode()"
         (keydown.enter)="onSelectMode()"
         (keydown.space)="onSelectMode()"
@@ -53,6 +62,8 @@ export class MilestonePicker {
   readonly emptyLabel = input('None');
   readonly placeholder = input('Select milestone');
 
+  readonly readonly = input(false, { transform: booleanAttribute });
+
   readonly selected = output<MilestoneDto | undefined>();
 
   private readonly milestonesApiService = inject(ProjectMilestonesApiService);
@@ -63,7 +74,9 @@ export class MilestonePicker {
     this.milestonesApiService.read(this.projectSlug(), params);
 
   onSelectMode() {
-    this.selectMode.set(true);
+    if (!this.readonly()) {
+      this.selectMode.set(true);
+    }
     return false;
   }
 

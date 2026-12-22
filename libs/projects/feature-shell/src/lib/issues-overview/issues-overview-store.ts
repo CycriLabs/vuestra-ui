@@ -154,12 +154,26 @@ export class IssuesOverviewStore {
   /** Project of all selected issues; bulk changes need a single project. */
   readonly selectionProject = computed(() => commonProject(this.selection()));
 
+  /** The project of an issue only has the permission if loaded itself. */
+  private readonly selectionProjectQuery = injectQuery(() => {
+    const slug = this.selectionProject()?.slug ?? '';
+    return { ...this.projectsRepository.project(slug), enabled: !!slug };
+  });
+  /** Whether the user can only view the project of the selected issues. */
+  readonly selectionReadonly = computed(
+    () =>
+      !!this.selectionProject() &&
+      this.selectionProjectQuery.data()?.myPermission === 'READ'
+  );
+
   private readonly selectionWorkflowQuery = injectQuery(() =>
     this.projectsRepository.workflow(this.selectionProject()?.workflowId ?? '')
   );
   /** States all selected issues can be moved to. */
   readonly moveTargets = computed(() =>
-    moveTargets(this.selectionWorkflowQuery.data(), this.selection())
+    this.selectionReadonly()
+      ? []
+      : moveTargets(this.selectionWorkflowQuery.data(), this.selection())
   );
 
   /** Members of the project of the selected issues, to assign them. */
@@ -186,7 +200,7 @@ export class IssuesOverviewStore {
 
   openDeleteIssuesDialog(): boolean {
     const selection = this.selection();
-    if (selection.length === 0) {
+    if (selection.length === 0 || this.selectionReadonly()) {
       return true;
     }
 
