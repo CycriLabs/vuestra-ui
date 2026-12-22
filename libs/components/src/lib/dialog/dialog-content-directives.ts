@@ -1,7 +1,15 @@
 import { _IdGenerator } from '@angular/cdk/a11y';
-import { Dialog, DialogRef } from '@angular/cdk/dialog';
+import { CdkDialogContainer, Dialog, DialogRef } from '@angular/cdk/dialog';
 import { CdkScrollable } from '@angular/cdk/scrolling';
-import { Component, Directive, ElementRef, inject, input } from '@angular/core';
+import {
+  Component,
+  Directive,
+  ElementRef,
+  inject,
+  input,
+  OnDestroy,
+  OnInit,
+} from '@angular/core';
 import { Icon } from '../icon';
 
 @Directive()
@@ -14,7 +22,8 @@ export abstract class DialogLayoutSection {
 }
 
 /**
- * Title of a dialog element. Stays fixed to the top of the dialog when scrolling.
+ * Title of a dialog element, which also names the dialog for screen readers.
+ * Stays fixed to the top of the dialog when scrolling.
  */
 @Component({
   // attribute selector, so that it can be applied to headings like `h1`
@@ -40,12 +49,36 @@ export abstract class DialogLayoutSection {
     '[id]': 'id()',
   },
 })
-export class DialogTitle extends DialogLayoutSection {
+export class DialogTitle
+  extends DialogLayoutSection
+  implements OnInit, OnDestroy
+{
   readonly id = input<string>(inject(_IdGenerator).getId('vx-dialog-title-'));
   /**
    * Optional icon shown in front of the title.
    */
   readonly icon = input<string>();
+
+  private labelledContainer?: CdkDialogContainer;
+  private labelId = '';
+
+  ngOnInit() {
+    const container = this.dialogRef?.containerInstance;
+    if (!(container instanceof CdkDialogContainer)) {
+      return;
+    }
+    this.labelledContainer = container;
+    this.labelId = this.id();
+    // the container has been checked already when its content is rendered
+    Promise.resolve().then(() =>
+      this.labelledContainer?._addAriaLabelledBy(this.labelId)
+    );
+  }
+
+  ngOnDestroy() {
+    this.labelledContainer?._removeAriaLabelledBy(this.labelId);
+    this.labelledContainer = undefined;
+  }
 }
 
 /**
