@@ -6,6 +6,7 @@ import {
   input,
   output,
 } from '@angular/core';
+import { includesPermission } from '@vuestra/access/api';
 import { createPayload } from '@vuestra/backend/api';
 import { Button } from '@vuestra/components/button';
 import { CardImports } from '@vuestra/components/card';
@@ -69,10 +70,12 @@ import { WatchlistStore } from '../../watchlist.store';
         <vx-card-header>
           <vx-card-title>{{ t('portfolio') }}</vx-card-title>
           <vx-card-subtitle>{{ t('portfolio-subtitle') }}</vx-card-subtitle>
-          <button variant="outline" vx-button (click)="openTrade()">
-            <vx-icon>add</vx-icon>
-            {{ t('add-trade') }}
-          </button>
+          @if (canEdit()) {
+            <button variant="outline" vx-button (click)="openTrade()">
+              <vx-icon>add</vx-icon>
+              {{ t('add-trade') }}
+            </button>
+          }
         </vx-card-header>
         <vx-card-content class="flex flex-col gap-5">
           @if (portfolioQuery.error(); as error) {
@@ -84,6 +87,7 @@ import { WatchlistStore } from '../../watchlist.store';
             <position-list
               [currency]="portfolio.currency"
               [positions]="portfolio.positions"
+              [readonly]="!canEdit()"
               [watchedIds]="watchlist.watchedIds()"
               (showFundamentals)="showFundamentals($event)"
               (toggleWatch)="watchlist.toggle($event.securityId)"
@@ -116,7 +120,11 @@ import { WatchlistStore } from '../../watchlist.store';
               <vx-skeleton height="2.5rem" width="100%" />
             </div>
           } @else {
-            <trade-list [trades]="trades()" (delete)="remove($event)" />
+            <trade-list
+              [readonly]="!canEdit()"
+              [trades]="trades()"
+              (delete)="remove($event)"
+            />
           }
         </vx-card-content>
       </vx-card>
@@ -138,6 +146,11 @@ export class AccountInvestments {
   readonly account = input.required<AccountDto>();
   /** Emits after trades or prices changed, as the balances change with them. */
   readonly changed = output<void>();
+
+  /** Whether the user may change the data of the account. */
+  protected readonly canEdit = computed(() =>
+    includesPermission(this.account().myPermission, 'WRITE')
+  );
 
   protected readonly portfolioQuery = injectQuery(() => ({
     queryKey: INVESTMENTS_KEYS.portfolio(this.account().id),

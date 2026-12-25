@@ -1,4 +1,5 @@
 import {
+  booleanAttribute,
   Component,
   computed,
   DestroyRef,
@@ -87,16 +88,18 @@ const BUSINESS_TYPE = 'ACCOUNT_TRANSACTION';
         <img alt="" class="w-full rounded-md border" [src]="url" />
       }
 
-      <button
-        class="self-start"
-        size="sm"
-        variant="outline"
-        vx-button
-        (click)="attachReceipt()"
-      >
-        <vx-icon>attach_file</vx-icon>
-        {{ t('attach-receipt') }}
-      </button>
+      @if (!readonly()) {
+        <button
+          class="self-start"
+          size="sm"
+          variant="outline"
+          vx-button
+          (click)="attachReceipt()"
+        >
+          <vx-icon>attach_file</vx-icon>
+          {{ t('attach-receipt') }}
+        </button>
+      }
     </div>
   `,
 })
@@ -110,6 +113,8 @@ export class TransactionAttachments {
 
   readonly transaction = input.required<TransactionDto>();
   readonly account = input<AccountDto>();
+  /** Without the action to attach a receipt. */
+  readonly readonly = input(false, { transform: booleanAttribute });
 
   private readonly queryKey = computed(() => [
     'attachments',

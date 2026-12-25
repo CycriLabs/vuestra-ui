@@ -1,4 +1,10 @@
-import { Component, computed, input, output } from '@angular/core';
+import {
+  booleanAttribute,
+  Component,
+  computed,
+  input,
+  output,
+} from '@angular/core';
 import { TableImports } from '@vuestra/components/table';
 import { Tag } from '@vuestra/components/tag';
 import { Button } from '@vuestra/components/button';
@@ -143,12 +149,12 @@ const KIND_ICONS: Record<ValuationKind, string> = {
           </td>
         </ng-container>
 
-        <tr *cdkHeaderRowDef="columns" cdk-header-row></tr>
-        <tr *cdkRowDef="let row; columns: columns" cdk-row></tr>
+        <tr *cdkHeaderRowDef="columns()" cdk-header-row></tr>
+        <tr *cdkRowDef="let row; columns: columns()" cdk-row></tr>
         <tr *cdkNoDataRow>
           <td
             class="text-muted-foreground px-4 py-6 text-center text-xs"
-            [attr.colspan]="columns.length"
+            [attr.colspan]="columns().length"
           >
             {{ t('empty') }}
           </td>
@@ -160,17 +166,20 @@ const KIND_ICONS: Record<ValuationKind, string> = {
 export class ValuationList {
   readonly valuations = input.required<ValuationDto[]>();
 
+  /** Without the actions to edit and delete. */
+  readonly readonly = input(false, { transform: booleanAttribute });
+
   readonly edit = output<ValuationDto>();
   readonly delete = output<ValuationDto>();
 
-  protected readonly columns = [
+  protected readonly columns = computed(() => [
     'date',
     'type',
     'note',
     'balance',
     'change',
-    'actions',
-  ];
+    ...(this.readonly() ? [] : ['actions']),
+  ]);
 
   protected readonly entries = computed(() => {
     const sorted = [...this.valuations()].sort((a, b) =>

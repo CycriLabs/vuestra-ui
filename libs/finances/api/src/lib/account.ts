@@ -1,3 +1,4 @@
+import { Permission, PrincipalType, Visibility } from '@vuestra/access/api';
 import { AccountBalanceType } from './account-balance-type';
 import { AccountClassification } from './account-classification';
 import {
@@ -32,6 +33,12 @@ export interface AccountDto {
   loan?: LoanDetailsDto;
   property?: PropertyDetailsDto;
   vehicle?: VehicleDetailsDto;
+  /** Missing for accounts without owner. */
+  ownerType?: PrincipalType | null;
+  ownerId?: string | null;
+  visibility?: Visibility | null;
+  /** What the current user may do. */
+  myPermission?: Permission | null;
   creator: string;
   created: string;
   updated: string;

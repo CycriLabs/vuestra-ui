@@ -36,13 +36,13 @@ import {
   type TransactionStatus,
 } from '@vuestra/finances/api';
 import {
-  AccountsApiService,
   AccountTransactionsApiService,
   CategoriesApiService,
 } from '@vuestra/finances/data-access';
 import { AccountOption, TransactionCategory } from '@vuestra/finances/ui';
 import { indicate } from '@vuestra/utilities/rxjs';
 import { injectTranslatedOptions } from '../utils';
+import { injectWritableAccountLoader } from '../writable-account-loader';
 
 /** Whether money leaves (expense) or enters (income) the account. */
 type Direction = 'EXPENSE' | 'INCOME';
@@ -228,14 +228,12 @@ export interface CreateTransactionDialogData {
   `,
 })
 export class CreateTransactionDialog {
-  private readonly accountsService = inject(AccountsApiService);
   private readonly categoriesService = inject(CategoriesApiService);
   private readonly service = inject(AccountTransactionsApiService);
   private readonly dialogRef = inject<DialogRef<boolean>>(DialogRef);
   private readonly data = inject<CreateTransactionDialogData>(DIALOG_DATA);
 
-  protected readonly accountLoader: DataLoader<AccountDto> = params =>
-    this.accountsService.read(params);
+  protected readonly accountLoader = injectWritableAccountLoader();
 
   protected readonly categoryLoader: DataLoader<CategoryDto> = params =>
     this.categoriesService.read(params);

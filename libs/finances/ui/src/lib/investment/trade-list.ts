@@ -1,4 +1,10 @@
-import { Component, computed, input, output } from '@angular/core';
+import {
+  booleanAttribute,
+  Component,
+  computed,
+  input,
+  output,
+} from '@angular/core';
 import { Tag } from '@vuestra/components/tag';
 import { Button } from '@vuestra/components/button';
 import { Icon } from '@vuestra/components/icon';
@@ -87,15 +93,17 @@ import { SecurityAvatar } from '../security-avatar';
             }}
           </span>
 
-          <button
-            size="icon-s"
-            variant="none"
-            vx-button
-            [attr.aria-label]="t('delete-trade')"
-            (click)="delete.emit(trade)"
-          >
-            <vx-icon>delete</vx-icon>
-          </button>
+          @if (!readonly()) {
+            <button
+              size="icon-s"
+              variant="none"
+              vx-button
+              [attr.aria-label]="t('delete-trade')"
+              (click)="delete.emit(trade)"
+            >
+              <vx-icon>delete</vx-icon>
+            </button>
+          }
         </li>
       } @empty {
         <li class="text-muted-foreground py-4 text-center text-xs">
@@ -107,6 +115,9 @@ import { SecurityAvatar } from '../security-avatar';
 })
 export class TradeList {
   readonly trades = input.required<TradeDto[]>();
+
+  /** Without the action to delete. */
+  readonly readonly = input(false, { transform: booleanAttribute });
 
   readonly delete = output<TradeDto>();
 

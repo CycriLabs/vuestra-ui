@@ -1,5 +1,10 @@
 import { inject, Service } from '@angular/core';
 import {
+  AccessDto,
+  TransferOwnershipDto,
+  UpdateAccessDto,
+} from '@vuestra/access/api';
+import {
   CollectionDto,
   CollectionRequestDto,
   ProcessRequestDto,
@@ -16,6 +21,7 @@ import { map, Observable } from 'rxjs';
 
 export const ACCOUNTS_KEYS = {
   all: () => ['accounts'],
+  access: (id: string) => [...ACCOUNTS_KEYS.all(), id, 'access'],
 };
 
 @Service()
@@ -50,6 +56,37 @@ export class AccountsApiService {
     return this.rb.patch<void, ProcessRequestDto<UpdateAccountDto>>(
       AccountsApi.COMMAND_ACCOUNT,
       { value: payload },
+      { path: { id } }
+    );
+  }
+
+  /** Owner, visibility and entries; needs the permission `MANAGE`. */
+  readAccess(id: string): Observable<AccessDto> {
+    return this.rb.get<AccessDto>(AccountsApi.QUERY_ACCOUNT_ACCESS, {
+      path: { id },
+    });
+  }
+
+  /** Replaces visibility and entries; needs the permission `MANAGE`. */
+  updateAccess(id: string, access: UpdateAccessDto): Observable<AccessDto> {
+    return this.rb.put<AccessDto, UpdateAccessDto>(
+      AccountsApi.COMMAND_ACCOUNT_ACCESS,
+      { value: access },
+      { path: { id } }
+    );
+  }
+
+  /**
+   * Makes a person or organization the owner; the previous owner keeps a
+   * `MANAGE` entry. Needs the permission `MANAGE`.
+   */
+  transferOwnership(
+    id: string,
+    owner: TransferOwnershipDto
+  ): Observable<AccessDto> {
+    return this.rb.put<AccessDto, TransferOwnershipDto>(
+      AccountsApi.COMMAND_ACCOUNT_ACCESS_OWNER,
+      { value: owner },
       { path: { id } }
     );
   }

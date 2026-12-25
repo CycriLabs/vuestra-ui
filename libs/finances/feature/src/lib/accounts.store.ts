@@ -1,4 +1,5 @@
 import { computed, inject } from '@angular/core';
+import { includesPermission, Permission } from '@vuestra/access/api';
 import { createPayload } from '@vuestra/backend/api';
 import { injectMutation, injectQuery, QueryClient } from '@vuestra/core/http';
 import { AccountDto, UpdateAccountDto } from '@vuestra/finances/api';
@@ -40,6 +41,18 @@ export class AccountsStore {
   });
 
   readonly entities = computed(() => this.accountsQuery.data()?.data || []);
+  /** IDs of the accounts whose data the user may change. */
+  readonly writableIds = computed(() => this.idsWith('WRITE'));
+  /** IDs of the accounts the user may share. */
+  readonly manageableIds = computed(() => this.idsWith('MANAGE'));
+  /** Whether the user may change the selected account and its data. */
+  readonly canEdit = computed(() =>
+    includesPermission(this.selectedEntity()?.myPermission, 'WRITE')
+  );
+  /** Whether the user may share the selected account. */
+  readonly canManage = computed(() =>
+    includesPermission(this.selectedEntity()?.myPermission, 'MANAGE')
+  );
   readonly error = computed(() => this.accountsQuery.error()?.message || null);
   readonly loading = computed(() => this.accountsQuery.isLoading());
 
@@ -61,5 +74,13 @@ export class AccountsStore {
     this.queryClient.invalidateQueries({
       queryKey: ACCOUNTS_KEYS.all(),
     });
+  }
+
+  private idsWith(permission: Permission): ReadonlySet<string> {
+    return new Set(
+      this.entities()
+        .filter(account => includesPermission(account.myPermission, permission))
+        .map(account => account.id)
+    );
   }
 }

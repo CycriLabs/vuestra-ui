@@ -1,4 +1,4 @@
-import { Component, input, output } from '@angular/core';
+import { booleanAttribute, Component, input, output } from '@angular/core';
 import { Button } from '@vuestra/components/button';
 import { Icon } from '@vuestra/components/icon';
 import { MenuImports } from '@vuestra/components/menu';
@@ -157,30 +157,32 @@ export interface PositionTradeEvent {
             </button>
             <vx-menu #positionMenu="ngMenu">
               <ng-template ngMenuContent>
-                <button
-                  value="buy"
-                  vxMenuItem
-                  (click)="trade.emit({ position, type: 'BUY' })"
-                >
-                  <vx-icon>add_shopping_cart</vx-icon>
-                  <span>{{ t('types.BUY') }}</span>
-                </button>
-                <button
-                  value="sell"
-                  vxMenuItem
-                  (click)="trade.emit({ position, type: 'SELL' })"
-                >
-                  <vx-icon>sell</vx-icon>
-                  <span>{{ t('types.SELL') }}</span>
-                </button>
-                <button
-                  value="dividend"
-                  vxMenuItem
-                  (click)="trade.emit({ position, type: 'DIVIDEND' })"
-                >
-                  <vx-icon>payments</vx-icon>
-                  <span>{{ t('types.DIVIDEND') }}</span>
-                </button>
+                @if (!readonly()) {
+                  <button
+                    value="buy"
+                    vxMenuItem
+                    (click)="trade.emit({ position, type: 'BUY' })"
+                  >
+                    <vx-icon>add_shopping_cart</vx-icon>
+                    <span>{{ t('types.BUY') }}</span>
+                  </button>
+                  <button
+                    value="sell"
+                    vxMenuItem
+                    (click)="trade.emit({ position, type: 'SELL' })"
+                  >
+                    <vx-icon>sell</vx-icon>
+                    <span>{{ t('types.SELL') }}</span>
+                  </button>
+                  <button
+                    value="dividend"
+                    vxMenuItem
+                    (click)="trade.emit({ position, type: 'DIVIDEND' })"
+                  >
+                    <vx-icon>payments</vx-icon>
+                    <span>{{ t('types.DIVIDEND') }}</span>
+                  </button>
+                }
                 <button
                   value="price"
                   vxMenuItem
@@ -215,6 +217,9 @@ export class PositionList {
   readonly currency = input.required<string>();
   /** Ids of the securities on the watchlist. */
   readonly watchedIds = input<ReadonlySet<string>>(new Set());
+
+  /** Without the actions to add trades. */
+  readonly readonly = input(false, { transform: booleanAttribute });
 
   readonly trade = output<PositionTradeEvent>();
   readonly updatePrice = output<PositionDto>();

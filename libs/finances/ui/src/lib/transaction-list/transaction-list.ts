@@ -58,7 +58,7 @@ import { TransactionListSkeleton } from './transaction-list-skeleton';
           >
             @for (transaction of transactions(); track transaction.id) {
               <transaction-list-item
-                [categories]="categories()"
+                [categories]="categoriesFor(transaction)"
                 [selected]="transaction.id === selectedId()"
                 [transaction]="transaction"
                 [updating]="transaction.id === updatingId()"
@@ -73,12 +73,14 @@ import { TransactionListSkeleton } from './transaction-list-skeleton';
             [text]="t('sec-transactions.no-transactions-description')"
             [title]="t('sec-transactions.no-transactions')"
           >
-            <div class="flex gap-2" slot="actions">
-              <button vx-button (click)="onAddTransaction()">
-                <vx-icon>add</vx-icon>
-                {{ t('sec-transactions.add-transaction') }}
-              </button>
-            </div>
+            @if (canAdd()) {
+              <div class="flex gap-2" slot="actions">
+                <button vx-button (click)="onAddTransaction()">
+                  <vx-icon>add</vx-icon>
+                  {{ t('sec-transactions.add-transaction') }}
+                </button>
+              </div>
+            }
           </vx-empty-state>
         }
       }
@@ -114,6 +116,13 @@ export class TransactionList {
   readonly selectedId = input<string | null | undefined>();
   /** Categories to pick from; without them the categories are read-only. */
   readonly categories = input<CategoryDto[]>();
+  /**
+   * IDs of the accounts whose transactions can be changed; without them those
+   * of all accounts.
+   */
+  readonly writableAccountIds = input<ReadonlySet<string>>();
+  /** Whether to offer adding a transaction if there are none. */
+  readonly canAdd = input(true, { transform: booleanAttribute });
   /** ID of the transaction whose change is being saved. */
   readonly updatingId = input<string | null | undefined>();
 
@@ -163,6 +172,12 @@ export class TransactionList {
     } else {
       this.keyManager.onKeydown(event);
     }
+  }
+
+  protected categoriesFor({ accountId }: TransactionDto) {
+    return (this.writableAccountIds()?.has(accountId) ?? true)
+      ? this.categories()
+      : undefined;
   }
 
   protected onFocus() {

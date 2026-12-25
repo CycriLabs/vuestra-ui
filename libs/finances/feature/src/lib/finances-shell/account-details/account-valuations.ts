@@ -1,4 +1,5 @@
 import { Component, computed, inject, input, output } from '@angular/core';
+import { includesPermission } from '@vuestra/access/api';
 import { createPayload } from '@vuestra/backend/api';
 import { Button } from '@vuestra/components/button';
 import { CardImports } from '@vuestra/components/card';
@@ -53,16 +54,18 @@ import { injectAccountValuations } from './account-valuations.query';
         <vx-card-subtitle>
           {{ t(cash() ? 'subtitle-cash' : 'subtitle') }}
         </vx-card-subtitle>
-        @if (cash()) {
-          <button variant="outline" vx-button (click)="reconcile()">
-            <vx-icon>fact_check</vx-icon>
-            {{ t('reconcile') }}
-          </button>
-        } @else {
-          <button variant="outline" vx-button (click)="openValuation(null)">
-            <vx-icon>sell</vx-icon>
-            {{ t('update-value') }}
-          </button>
+        @if (canEdit()) {
+          @if (cash()) {
+            <button variant="outline" vx-button (click)="reconcile()">
+              <vx-icon>fact_check</vx-icon>
+              {{ t('reconcile') }}
+            </button>
+          } @else {
+            <button variant="outline" vx-button (click)="openValuation(null)">
+              <vx-icon>sell</vx-icon>
+              {{ t('update-value') }}
+            </button>
+          }
         }
       </vx-card-header>
       <vx-card-content>
@@ -77,6 +80,7 @@ import { injectAccountValuations } from './account-valuations.query';
           </div>
         } @else {
           <valuation-list
+            [readonly]="!canEdit()"
             [valuations]="valuations()"
             (delete)="remove($event)"
             (edit)="openValuation($event)"
@@ -101,6 +105,11 @@ export class AccountValuations {
 
   protected readonly cash = computed(
     () => AccountTypeTraits[this.account().type].balanceType === 'CASH'
+  );
+
+  /** Whether the user may change the data of the account. */
+  protected readonly canEdit = computed(() =>
+    includesPermission(this.account().myPermission, 'WRITE')
   );
 
   protected readonly query = injectAccountValuations(() => this.account());

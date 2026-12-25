@@ -1,3 +1,4 @@
+import { Visibility } from '@vuestra/access/api';
 import {
   CreditCardDetailsDto,
   LoanDetailsDto,
@@ -28,4 +29,8 @@ export interface CreateAccountDto {
   property?: PropertyDetailsDto | null;
   /** Only accepted for accounts of type VEHICLE. */
   vehicle?: VehicleDetailsDto | null;
+  /** The owning organization; missing for the current person. */
+  organizationId?: string;
+  /** `PRIVATE` if missing. */
+  visibility?: Visibility;
 }

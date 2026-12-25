@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { HasPermission } from '@vuestra/access/shared';
 import { Button } from '@vuestra/components/button';
 import { CardImports } from '@vuestra/components/card';
@@ -64,21 +64,23 @@ import { TransactionsStore } from './transactions.store';
         <button disabled variant="outline" vx-button>
           <vx-icon>add</vx-icon> {{ t('sec-transactions.import') }}
         </button>
-        <button vx-button (click)="addTransaction()">
-          <vx-icon>add</vx-icon> {{ t('sec-transactions.add-transaction') }}
-        </button>
-        <button variant="outline" vx-button (click)="addTransfer()">
-          <vx-icon>swap_horiz</vx-icon>
-          {{ t('sec-transactions.add-transfer') }}
-        </button>
-        <button
-          *hasPermission="'ai-nexus.receipts.parse'"
-          variant="outline"
-          vx-button
-          (click)="addReceipt()"
-        >
-          <vx-icon>add</vx-icon> {{ t('sec-transactions.add-receipt') }}
-        </button>
+        @if (canAdd()) {
+          <button vx-button (click)="addTransaction()">
+            <vx-icon>add</vx-icon> {{ t('sec-transactions.add-transaction') }}
+          </button>
+          <button variant="outline" vx-button (click)="addTransfer()">
+            <vx-icon>swap_horiz</vx-icon>
+            {{ t('sec-transactions.add-transfer') }}
+          </button>
+          <button
+            *hasPermission="'ai-nexus.receipts.parse'"
+            variant="outline"
+            vx-button
+            (click)="addReceipt()"
+          >
+            <vx-icon>add</vx-icon> {{ t('sec-transactions.add-receipt') }}
+          </button>
+        }
         <button
           variant="outline"
           vx-button
@@ -116,6 +118,7 @@ import { TransactionsStore } from './transactions.store';
 
             <transaction-list
               #list
+              [canAdd]="canAdd()"
               [categories]="categoryUpdate.categories()"
               [loading]="transactionsLoading()"
               [pageIndex]="pageIndex()"
@@ -124,6 +127,7 @@ import { TransactionsStore } from './transactions.store';
               [total]="totalCount()"
               [transactions]="transactions()"
               [updatingId]="categoryUpdate.updatingId()"
+              [writableAccountIds]="writableIds()"
               (addTransaction)="addTransaction()"
               (changeCategory)="categoryUpdate.update($event)"
               (page)="onPage($event)"
@@ -155,6 +159,9 @@ export class TransactionsOverview {
   private readonly store = inject(TransactionsStore);
 
   protected readonly accounts = this.accountsStore.entities;
+  protected readonly writableIds = this.accountsStore.writableIds;
+  /** Transactions can only be added to accounts the user may change. */
+  protected readonly canAdd = computed(() => this.writableIds().size > 0);
   protected readonly totalCount = this.store.totalCount;
   protected readonly totals = this.store.totalsData;
   protected readonly pageIndex = this.store.pageIndex;

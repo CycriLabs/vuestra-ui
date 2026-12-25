@@ -195,6 +195,7 @@ export class AiNexusCommandService implements AiCommandService {
               <vx-api-error-box [query]="transactionsQuery" />
             } @else {
               <transaction-list
+                [canAdd]="canAdd()"
                 [categories]="categoryUpdate.categories()"
                 [loading]="transactionsQuery.isLoading()"
                 [pageIndex]="0"
@@ -204,6 +205,7 @@ export class AiNexusCommandService implements AiCommandService {
                 [total]="transactions().length"
                 [transactions]="transactions()"
                 [updatingId]="categoryUpdate.updatingId()"
+                [writableAccountIds]="writableIds()"
                 (addTransaction)="addTransaction()"
                 (changeCategory)="categoryUpdate.update($event)"
                 (selectTransaction)="selectTransaction($event)"
@@ -243,6 +245,9 @@ export class FinancesDashboard {
   protected readonly transactionsQuery = this.store.recentTransactionsQuery;
   protected readonly categoryUpdate = injectTransactionCategoryUpdate();
   protected readonly accounts = this.accountsStore.entities;
+  protected readonly writableIds = this.accountsStore.writableIds;
+  /** Transactions can only be added to accounts the user may change. */
+  protected readonly canAdd = computed(() => this.writableIds().size > 0);
 
   /** Opens the reports for the current month. */
   protected readonly monthReportParams = {

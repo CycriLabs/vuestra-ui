@@ -208,6 +208,7 @@
     "portfolio": "Portfolio",
     "portfolio-description": "Bank-, Depot-, Immobilien- und Kreditkonten anlegen und verwalten.",
     "add-account": "Konto hinzufügen",
+    "share-account": "{{name}} teilen",
     "no-accounts": "Keine Konten gefunden",
     "no-accounts-description": "Sie haben noch keine Konten für Ihre Finanzen erstellt.",
     "transactions": "Transaktionen",
@@ -1055,6 +1056,11 @@
     "valuations": "Bewertungen"
   },
   "sec-account-details": {
+    "not-found": "Konto nicht gefunden",
+    "not-found-description": "Es existiert nicht oder ist nicht mit Ihnen geteilt.",
+    "share": "Teilen",
+    "shared": "Konto geteilt",
+    "shared-message": "Eigentümer, Sichtbarkeit und Berechtigungen wurden gespeichert.",
     "description": "{{type}} bei {{institution}} in {{currency}}",
     "description-no-institution": "{{type}} in {{currency}}",
     "balance": "Saldo"
