@@ -31,6 +31,7 @@
   "customers": "Kunden",
   "system": "System",
   "batch-jobs": "Batch-Jobs",
+  "roles-admin": "Rollen",
   "error": "Fehler",
   "not-found": "404 Nicht gefunden",
   "sec-nav": {
@@ -61,7 +62,8 @@
     "tooltip-bookings": "Deine anstehenden und abgeschlossenen Arbeitsplatzbuchungen",
     "tooltip-office-presence": "Wer an einem Tag in Ihrer Organisation einen Arbeitsplatz gebucht hat",
     "tooltip-colleagues": "Ihre bevorzugten Kolleg:innen und wo sie als Nächstes sitzen",
-    "tooltip-batch-jobs": "Batch-Jobs starten, planen und überwachen"
+    "tooltip-batch-jobs": "Batch-Jobs starten, planen und überwachen",
+    "tooltip-roles": "Rollen und ihre Zuweisungen verwalten"
   },
   "confirmationService": {
     "confirm": "Bestätigen",

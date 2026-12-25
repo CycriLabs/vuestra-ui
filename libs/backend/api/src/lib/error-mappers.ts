@@ -86,7 +86,8 @@ function queryErrorMessage(
   if (!error.message) {
     return `The server returned code ${error.errorCode} with message "${statusText}".`;
   }
-  if (technical) {
+  // messages without a code are written for the user
+  if (technical && error.errorCode) {
     return `(${error.family}) ${error.errorCode} - ${error.message}`;
   }
   const matches = /Exception: (.*)$/.exec(error.message);

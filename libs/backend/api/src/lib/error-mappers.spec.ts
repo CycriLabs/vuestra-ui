@@ -114,6 +114,15 @@ describe('error mappers', () => {
       expect(error?.message).toBe('(SERVER_ERROR) E42 - No services found.');
     });
 
+    it('should only show the message if there is no code', () => {
+      const error = queryErrorMapper(
+        queryError({ family: 'CLIENT_ERROR', message: 'Name already taken.' }),
+        request
+      );
+
+      expect(error?.message).toBe('Name already taken.');
+    });
+
     it('should strip exception prefixes in non-technical mode', () => {
       const error = createQueryErrorMapper({ technical: false })(
         queryError({ message: 'java.lang.IllegalStateException: Broken' }),

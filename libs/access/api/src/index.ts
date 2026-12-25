@@ -12,4 +12,12 @@ export {
   type UpdateAccessDto,
   type Visibility,
 } from './lib/acl';
-export { type ProfilePermissionsDto, type RolePermission } from './lib/roles';
+export {
+  ADMINISTRATOR_ROLE,
+  type PermissionDefinitionDto,
+  type ProfilePermissionsDto,
+  type RoleDto,
+  type RoleMemberDto,
+  type RolePermission,
+  type SaveRoleDto,
+} from './lib/roles';

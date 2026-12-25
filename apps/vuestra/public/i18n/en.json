@@ -31,6 +31,7 @@
   "customers": "Customers",
   "system": "System",
   "batch-jobs": "Batch jobs",
+  "roles-admin": "Roles",
   "error": "Error",
   "not-found": "404 Not Found",
   "sec-nav": {
@@ -61,7 +62,8 @@
     "tooltip-bookings": "Your upcoming and completed desk bookings",
     "tooltip-office-presence": "Who booked a desk in your organization on a day",
     "tooltip-colleagues": "Your favourite colleagues and where they sit next",
-    "tooltip-batch-jobs": "Run, schedule and monitor batch jobs"
+    "tooltip-batch-jobs": "Run, schedule and monitor batch jobs",
+    "tooltip-roles": "Manage roles and who has them"
   },
   "confirmationService": {
     "confirm": "Confirm",

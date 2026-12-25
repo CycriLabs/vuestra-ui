@@ -1,5 +1,6 @@
-import { inject } from '@angular/core';
+import { computed, inject } from '@angular/core';
 import { toObservable } from '@angular/core/rxjs-interop';
+import { PermissionsService } from '@vuestra/access/data-access';
 import { NavigationData } from '@vuestra/components/navigation';
 import { AuthService } from '@vuestra/core/auth';
 import { map, Observable } from 'rxjs';
@@ -7,8 +8,14 @@ import { map, Observable } from 'rxjs';
 export function createNavigationData(): Observable<NavigationData> {
   const user = inject(AuthService).user;
 
-  return toObservable(user).pipe(
-    map(user => ({
+  const permissions = inject(PermissionsService);
+  const state = computed(() => ({
+    user: user(),
+    canManageRoles: permissions.has('access.roles.manage'),
+  }));
+
+  return toObservable(state).pipe(
+    map(({ user, canManageRoles }) => ({
       HiddenNav: [
         {
           title: 'appearance',
@@ -227,6 +234,12 @@ export function createNavigationData(): Observable<NavigationData> {
           tooltip: 'sec-nav.tooltip-batch-jobs',
           url: 'batches',
           hidden: !user,
+        },
+        {
+          title: 'roles-admin',
+          tooltip: 'sec-nav.tooltip-roles',
+          url: 'users/roles',
+          hidden: !canManageRoles,
         },
       ],
     }))
