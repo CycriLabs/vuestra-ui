@@ -19,6 +19,7 @@ import {
   CreateAccountDialog,
   CreateAccountDialogData,
 } from '../../create-account-dialog';
+import { injectShareAccount } from '../../share-account';
 
 @Component({
   selector: 'portfolio-management',
@@ -80,8 +81,8 @@ import {
               </vx-empty-state>
             } @else {
               @for (entity of entities(); track entity.id) {
-                <div class="flex items-center">
-                  <div class="mr-2">
+                <div class="flex items-center gap-2">
+                  <div>
                     <account-avatar class="order-first" [account]="entity" />
                   </div>
 
@@ -95,6 +96,18 @@ import {
                     [disabled]="!writableIds().has(entity.id)"
                     (checkedChange)="onStatusChange(entity)"
                   />
+
+                  <button
+                    variant="outline"
+                    vx-button
+                    [attr.aria-label]="
+                      t('sec-settings.share-account', { name: entity.name })
+                    "
+                    [disabled]="!manageableIds().has(entity.id)"
+                    (click)="onShare(entity)"
+                  >
+                    <vx-icon>group_add</vx-icon>
+                  </button>
 
                   <button
                     variant="outline"
@@ -136,10 +149,12 @@ import {
 export class PortfolioManagement {
   private readonly dialogService = inject(Dialog);
   private readonly store = inject(AccountsStore);
+  private readonly shareAccount = injectShareAccount();
 
   protected readonly query = this.store.accountsQuery;
   protected readonly entities = this.store.entities;
   protected readonly writableIds = this.store.writableIds;
+  protected readonly manageableIds = this.store.manageableIds;
 
   constructor() {
     effect(() => {
@@ -160,6 +175,10 @@ export class PortfolioManagement {
 
   onSelect(entity: AccountDto) {
     this.store.selectEntity(entity);
+  }
+
+  onShare(entity: AccountDto) {
+    this.shareAccount(entity).subscribe(() => this.store.reload());
   }
 
   onRefresh() {

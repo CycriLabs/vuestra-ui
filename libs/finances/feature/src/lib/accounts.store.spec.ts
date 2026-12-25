@@ -52,6 +52,9 @@ describe('AccountsStore', () => {
       expect(store.canEdit()).toBe(edit);
       expect(store.canManage()).toBe(permission === 'MANAGE');
       expect([...store.writableIds()]).toEqual(ids);
+      expect([...store.manageableIds()]).toEqual(
+        permission === 'MANAGE' ? ['a1', 'a2'] : ['a2']
+      );
     }
   );
 });

@@ -208,6 +208,7 @@
     "portfolio": "Portfolio",
     "portfolio-description": "Bank-, Depot-, Immobilien- und Kreditkonten anlegen und verwalten.",
     "add-account": "Konto hinzufügen",
+    "share-account": "{{name}} teilen",
     "no-accounts": "Keine Konten gefunden",
     "no-accounts-description": "Sie haben noch keine Konten für Ihre Finanzen erstellt.",
     "transactions": "Transaktionen",

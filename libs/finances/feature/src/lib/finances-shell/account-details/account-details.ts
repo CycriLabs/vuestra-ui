@@ -2,11 +2,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
 import { AccessDto } from '@vuestra/access/api';
-import {
-  HasPermission,
-  ShareDialog,
-  ShareDialogData,
-} from '@vuestra/access/shared';
+import { HasPermission } from '@vuestra/access/shared';
 import { ChartComponent, ChartConfig, ChartData } from '@vuestra/charts';
 import { Button } from '@vuestra/components/button';
 import { CardImports } from '@vuestra/components/card';
@@ -22,15 +18,10 @@ import { Icon } from '@vuestra/components/icon';
 import { PageEvent } from '@vuestra/components/paginator';
 import { ResizeObserverDirective } from '@vuestra/components/resize-observer';
 import { SidePanel, SidePanelHeadless } from '@vuestra/components/side-panel';
-import { ToastService } from '@vuestra/components/toast';
 import { TranslocoDirective, TranslocoService } from '@vuestra/core/i18n';
 import { TranslocoDatePipe } from '@vuestra/core/l10n';
 import { TransactionDto } from '@vuestra/finances/api';
-import {
-  AccountBalancesApiService,
-  ACCOUNTS_KEYS,
-  AccountsApiService,
-} from '@vuestra/finances/data-access';
+import { AccountBalancesApiService } from '@vuestra/finances/data-access';
 import {
   DateRange,
   DateRangeFilterComponent,
@@ -51,6 +42,7 @@ import {
   CreateTransferDialog,
   CreateTransferDialogData,
 } from '../../create-transfer-dialog';
+import { injectShareAccount } from '../../share-account';
 import { TransactionDetailsComponent } from '../../transaction-details';
 import { injectTransactionCategoryUpdate } from '../../transaction-category-update';
 import { AccountInvestments } from './account-investments';
@@ -227,10 +219,9 @@ export class AccountDetails {
   private readonly accountsStore = inject(AccountsStore);
   private readonly store = inject(AccountDetailsStore);
   private readonly service = inject(AccountBalancesApiService);
-  private readonly accountsService = inject(AccountsApiService);
   private readonly router = inject(Router);
-  private readonly toastService = inject(ToastService);
   private readonly transloco = inject(TranslocoService);
+  private readonly shareAccount = injectShareAccount();
 
   protected readonly accounts = this.accountsStore.entities;
   protected readonly entity = this.accountsStore.selectedEntity;
@@ -324,31 +315,10 @@ export class AccountDetails {
       return;
     }
 
-    const { id, name } = account;
-    this.dialogService
-      .open<AccessDto, ShareDialogData>(ShareDialog, {
-        data: {
-          name,
-          adapter: {
-            queryKey: ACCOUNTS_KEYS.access(id),
-            read: () => this.accountsService.readAccess(id),
-            update: access => this.accountsService.updateAccess(id, access),
-            transferOwnership: owner =>
-              this.accountsService.transferOwnership(id, owner),
-          },
-        },
-      })
-      .closed.pipe(truthy())
-      .subscribe(access => this.onShared(access));
+    this.shareAccount(account).subscribe(access => this.onShared(access));
   }
 
   private async onShared(access: AccessDto) {
-    this.toastService.success({
-      title: this.transloco.translate('finances.sec-account-details.shared'),
-      message: this.transloco.translate(
-        'finances.sec-account-details.shared-message'
-      ),
-    });
     // without access any more, the data of the account would answer 404
     if (!access.myPermission) {
       await this.router.navigate(['/finances/accounts']);

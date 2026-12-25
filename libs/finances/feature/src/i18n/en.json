@@ -208,6 +208,7 @@
     "portfolio": "Portfolio",
     "portfolio-description": "Create and manage your bank, investment, property and loan accounts.",
     "add-account": "Add Account",
+    "share-account": "Share {{name}}",
     "no-accounts": "No Accounts Found",
     "no-accounts-description": "You have not created any accounts for your finances yet.",
     "institutions": "Institutions",
