@@ -126,7 +126,11 @@
     "kind-loan-payment": "Wird auf dem Quellkonto als Kreditrate gebucht.",
     "kind-cc-payment": "Wird auf dem Quellkonto als Kreditkartenzahlung gebucht.",
     "cancel": "Abbrechen",
-    "create": "Umbuchen"
+    "create": "Umbuchen",
+    "transfer-to": "Umbuchung an",
+    "transfer-from": "Umbuchung von",
+    "suggested": "Vorgeschlagen",
+    "not-shared": "Konto nicht mit Ihnen geteilt"
   },
   "sec-valuations": {
     "title": "Bewertungen",

@@ -126,7 +126,11 @@
     "kind-loan-payment": "Booked as a loan payment on the source account.",
     "kind-cc-payment": "Booked as a credit card payment on the source account.",
     "cancel": "Cancel",
-    "create": "Transfer"
+    "create": "Transfer",
+    "transfer-to": "Transfer to",
+    "transfer-from": "Transfer from",
+    "suggested": "Suggested",
+    "not-shared": "Account not shared with you"
   },
   "sec-valuations": {
     "title": "Valuations",

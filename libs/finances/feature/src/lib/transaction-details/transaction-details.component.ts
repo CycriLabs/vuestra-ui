@@ -39,6 +39,7 @@ import { CategoriesStore } from '../categories.store';
 import { injectTranslatedOptions } from '../utils';
 import { TransactionAttachments } from './transaction-attachments';
 import { TransactionTags } from './transaction-tags';
+import { TransactionTransfer } from './transaction-transfer';
 
 @Component({
   selector: 'transaction-details',
@@ -62,6 +63,7 @@ import { TransactionTags } from './transaction-tags';
     TransactionStatusPipe,
     TransactionAttachments,
     TransactionTags,
+    TransactionTransfer,
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'finances'">
@@ -138,6 +140,12 @@ import { TransactionTags } from './transaction-tags';
                   </ng-template>
                 </vx-select>
               </vx-form-field>
+
+              <transaction-transfer
+                class="empty:hidden"
+                [accounts]="accounts()"
+                [transaction]="transaction()"
+              />
 
               <vx-form-field class="w-full">
                 <label for="kind" vxLabel>
