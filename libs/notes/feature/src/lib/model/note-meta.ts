@@ -31,20 +31,9 @@ export const EXPIRY_OPTIONS: ExpiryOption[] = [
 
 export const DEFAULT_SCRATCH_HOURS = 24;
 
-/**
- * Local date time without zone, matching the backend's `LocalDateTime`
- * serialization.
- */
-export function toLocalDateTime(date: Date): string {
-  const pad = (n: number) => String(n).padStart(2, '0');
-  return (
-    `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}` +
-    `T${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`
-  );
-}
-
+/** The point in time `hours` from now, as ISO string in UTC. */
 export function expiresIn(hours: number, now = new Date()): string {
-  return toLocalDateTime(new Date(now.getTime() + hours * 3_600_000));
+  return new Date(now.getTime() + hours * 3_600_000).toISOString();
 }
 
 export function parseDate(value: string | null | undefined): Date | null {
