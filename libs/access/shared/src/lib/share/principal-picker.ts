@@ -7,7 +7,7 @@ import {
   output,
   viewChild,
 } from '@angular/core';
-import { PrincipalDto } from '@vuestra/access/api';
+import { PrincipalDto, PrincipalType } from '@vuestra/access/api';
 import { AccessApiService } from '@vuestra/access/data-access';
 import {
   CollectionSelectComponent,
@@ -21,7 +21,8 @@ import { isSamePrincipal } from './share-draft';
 /**
  * Searches persons and organizations to share with: colleagues and the user's
  * active organizations by name, anyone else only by exact email. Emits the
- * picked one and is empty again afterwards.
+ * picked one and is empty again afterwards. With `type`, only persons or only
+ * organizations are offered.
  */
 @Component({
   selector: 'principal-picker',
@@ -44,6 +45,7 @@ import { isSamePrincipal } from './share-draft';
 export class PrincipalPicker {
   readonly id = input<string>();
   readonly placeholder = input('');
+  readonly type = input<PrincipalType>();
   /** Offered in addition to the search results, e.g. the current person. */
   readonly extra = input<PrincipalDto | null>(null);
   /** Not offered, e.g. those that have access already. */
@@ -91,6 +93,7 @@ export class PrincipalPicker {
         .includes(search.toLowerCase());
     return (matches ? [extra, ...found] : found).filter(
       principal =>
+        (!this.type() || principal.type === this.type()) &&
         !this.exclude().some(excluded => isSamePrincipal(excluded, principal))
     );
   }

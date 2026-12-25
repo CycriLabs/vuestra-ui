@@ -42,9 +42,9 @@ import {
   QueryKey,
 } from '@vuestra/core/http';
 import { TranslocoDirective } from '@vuestra/core/i18n';
-import { UsersRepository } from '@vuestra/users/data-access';
 import { lastValueFrom, Observable } from 'rxjs';
 import { provideAccessI18nScope } from '../i18n';
+import { injectCurrentPrincipal } from './current-principal';
 import { PrincipalLabel } from './principal-label';
 import { PrincipalPicker } from './principal-picker';
 import {
@@ -267,7 +267,6 @@ export class ShareDialog {
   private readonly injector = inject(Injector);
   private readonly element = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly queryClient = inject(QueryClient);
-  private readonly usersRepository = inject(UsersRepository);
   protected readonly data = inject<ShareDialogData>(DIALOG_DATA);
 
   protected readonly permissions = PERMISSIONS as Permission[];
@@ -278,20 +277,8 @@ export class ShareDialog {
     // the dialog must not start with an outdated access
     gcTime: 0,
   }));
-  private readonly meQuery = injectQuery(() => this.usersRepository.user());
   /** The current person, whom the search for principals leaves out. */
-  protected readonly me = computed<PrincipalDto | null>(() => {
-    const me = this.meQuery.data();
-    return me
-      ? {
-          type: 'PERSON',
-          id: me.id,
-          name: [me.firstName, me.lastName].filter(Boolean).join(' '),
-          email: me.email,
-          unknown: false,
-        }
-      : null;
-  });
+  protected readonly me = injectCurrentPrincipal();
 
   /** Starts with the loaded access; loading it again keeps the changes. */
   protected readonly draft = linkedSignal<
