@@ -112,6 +112,15 @@ export class DocumentsRepository {
     return this.refreshWhenDone(this.service.uploadVersion(id, file));
   }
 
+  /** Makes the content of a previous version the new current version. */
+  restoreVersion() {
+    return mutationOptions({
+      mutationFn: ({ id, version }: { id: string; version: number }) =>
+        lastValueFrom(this.service.restoreVersion(id, version)),
+      onSuccess: (document: DocumentDto) => this.replace(document),
+    });
+  }
+
   updateDocument() {
     return mutationOptions({
       mutationFn: ({
@@ -121,13 +130,7 @@ export class DocumentsRepository {
         id: string;
         payload: UpdateDocumentDto;
       }) => lastValueFrom(this.service.update(id, createPayload(payload))),
-      onSuccess: (document: DocumentDto) => {
-        this.queryClient.setQueryData(
-          DOCUMENTS_KEYS.document(document.id),
-          document
-        );
-        return this.invalidate();
-      },
+      onSuccess: (document: DocumentDto) => this.replace(document),
     });
   }
 
@@ -191,6 +194,15 @@ export class DocumentsRepository {
     return this.queryClient.invalidateQueries({
       queryKey: DOCUMENTS_KEYS.all(),
     });
+  }
+
+  /** Shows the changed document at once and refreshes everything else. */
+  private replace(document: DocumentDto) {
+    this.queryClient.setQueryData(
+      DOCUMENTS_KEYS.document(document.id),
+      document
+    );
+    return this.invalidate();
   }
 
   private invalidateFolders() {

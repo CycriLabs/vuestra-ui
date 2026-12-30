@@ -53,12 +53,16 @@ export class DocumentsActions {
   private readonly saveMutation = injectMutation(() =>
     this.repository.updateDocument()
   );
+  private readonly restoreVersionMutation = injectMutation(() =>
+    this.repository.restoreVersion()
+  );
 
   readonly pending = computed(
     () =>
       this.updateMutation.isPending() ||
       this.deleteMutation.isPending() ||
-      this.saveMutation.isPending()
+      this.saveMutation.isPending() ||
+      this.restoreVersionMutation.isPending()
   );
 
   /**
@@ -110,6 +114,41 @@ export class DocumentsActions {
     );
   }
 
+  /**
+   * Makes the content of a previous version the new current version, after a
+   * confirmation; resolves with the result.
+   */
+  async restoreVersion(
+    document: DocumentDto,
+    { version }: DocumentVersionDto
+  ): Promise<DocumentDto | undefined> {
+    const confirmed = await firstValueFrom(
+      this.confirmation.open({
+        title: 'documents.details.versions.restore-title',
+        message: 'documents.details.versions.restore-message',
+        params: { version },
+      }),
+      { defaultValue: false }
+    );
+    if (!confirmed) {
+      return undefined;
+    }
+    try {
+      const result = await this.restoreVersionMutation.mutateAsync({
+        id: document.id,
+        version,
+      });
+      this.toast.success({
+        message: `${I18N}.version-restored`,
+        params: { version, current: result.version },
+      });
+      return result;
+    } catch (error) {
+      this.fail(error, 'version-restore-failed');
+      return undefined;
+    }
+  }
+
   /** Changes the metadata of a document; resolves with the result. */
   async edit(
     document: DocumentDto,
@@ -143,6 +182,7 @@ export class DocumentsActions {
     );
   }
 
+  /** Takes the documents out of the trash. */
   restore(documents: DocumentDto[]) {
     return this.setStatus(documents, AttachmentStatus.RECOVERED);
   }
@@ -258,9 +298,9 @@ export class DocumentsActions {
     }
   }
 
-  private fail(error: unknown) {
+  private fail(error: unknown, title = 'failed') {
     this.toast.error({
-      title: `${I18N}.failed`,
+      title: `${I18N}.${title}`,
       message: error instanceof ApiError ? error.message : String(error),
     });
   }

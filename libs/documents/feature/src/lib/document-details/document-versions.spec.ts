@@ -14,6 +14,8 @@ describe('DocumentVersions', () => {
     download: vi.fn(),
     downloadVersion: vi.fn(),
     uploadVersion: vi.fn(),
+    restoreVersion: vi.fn(),
+    pending: () => false,
   };
   const previous = {
     id: 'v1',
@@ -85,9 +87,8 @@ describe('DocumentVersions', () => {
 
     button(element, 'versions.download').click();
     expect(actions.download).toHaveBeenCalled();
-    [...element.querySelectorAll('li button')][1].dispatchEvent(
-      new Event('click')
-    );
+    const previousItem = element.querySelectorAll('li')[1];
+    button(previousItem, 'versions.download').click();
     expect(actions.downloadVersion).toHaveBeenCalledWith(
       expect.objectContaining({ id: '1' }),
       previous
@@ -96,9 +97,23 @@ describe('DocumentVersions', () => {
     expect(actions.uploadVersion).toHaveBeenCalled();
   });
 
+  it('restores a previous version, but not the current one', async () => {
+    const element = await setup();
+    const [current, previousItem] = element.querySelectorAll('li');
+
+    expect(button(current, 'versions.restore')).toBeUndefined();
+    button(previousItem, 'versions.restore').click();
+    expect(actions.restoreVersion).toHaveBeenCalledWith(
+      expect.objectContaining({ id: '1' }),
+      previous
+    );
+  });
+
   it('allows no new version of a document in the trash', async () => {
     const element = await setup(AttachmentStatus.DELETED);
 
     expect(button(element, 'versions.upload')).toBeUndefined();
+    expect(button(element, 'versions.restore')).toBeUndefined();
+    expect(button(element, 'versions.download')).toBeDefined();
   });
 });
