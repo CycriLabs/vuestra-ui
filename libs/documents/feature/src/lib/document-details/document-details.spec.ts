@@ -64,11 +64,11 @@ describe('DocumentDetails', () => {
       fixture.detectChanges();
       expect(element.textContent).toContain('Lease (copy)');
     });
-    return element;
+    return { fixture, element };
   }
 
   it('shows the document with its file and other documents with the same content', async () => {
-    const element = await setup();
+    const { element } = await setup();
 
     expect(element.querySelector('h2')?.textContent).toContain('Lease');
     expect(element.textContent).toContain('lease.pdf');
@@ -76,12 +76,33 @@ describe('DocumentDetails', () => {
   });
 
   it('downloads the document', async () => {
-    const element = await setup();
+    const { element } = await setup();
 
     [...element.querySelectorAll('button')]
       .find(b => b.textContent?.includes('details.download'))
       ?.click();
 
     expect(actions.download).toHaveBeenCalledWith(lease);
+  });
+
+  it('keeps the shown tab until another document is opened', async () => {
+    const { fixture, element } = await setup();
+    const selected = () =>
+      element.querySelector('[role="tab"][aria-selected="true"]')?.textContent;
+
+    [...element.querySelectorAll<HTMLElement>('[role="tab"]')]
+      .find(tab => tab.textContent?.includes('tabs.versions'))
+      ?.click();
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      expect(element.querySelector('document-versions')).not.toBeNull();
+    });
+    fixture.componentRef.setInput('document', { ...lease, version: 3 });
+    fixture.detectChanges();
+    expect(selected()).toContain('tabs.versions');
+
+    fixture.componentRef.setInput('document', copy);
+    fixture.detectChanges();
+    expect(selected()).toContain('tabs.details');
   });
 });

@@ -191,9 +191,11 @@ export class DocumentDetails {
   readonly closePanel = output<void>();
 
   /** The shown tab; another document starts with its details. */
-  protected readonly selectedTab = linkedSignal({
+  protected readonly selectedTab = linkedSignal<string, string>({
     source: () => this.document().id,
-    computation: () => 'details',
+    // also runs when the document changes, e.g. gets a new version
+    computation: (id, previous) =>
+      previous?.source === id ? previous.value : 'details',
   });
 
   protected readonly size = computed(() => fileSize(this.document().size));
