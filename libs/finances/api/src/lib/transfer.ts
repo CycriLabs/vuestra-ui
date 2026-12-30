@@ -54,4 +54,6 @@ export interface ConfirmTransferDto {
 
 export interface TransferQueryParams extends CollectionRequestDto {
   status?: TransferStatus[];
+  /** Only the transfer the transaction belongs to. */
+  transactionId?: string;
 }
