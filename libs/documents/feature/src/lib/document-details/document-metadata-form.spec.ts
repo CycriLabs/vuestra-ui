@@ -30,7 +30,13 @@ describe('DocumentMetadataForm', () => {
       ],
     });
     const fixture = TestBed.createComponent(DocumentMetadataForm);
-    fixture.componentRef.setInput('document', {
+    fixture.componentRef.setInput('document', stored(status));
+    await fixture.whenStable();
+    return fixture;
+  }
+
+  function stored(status: AttachmentStatus, changes: object = {}) {
+    return {
       id: '1',
       displayName: 'Lease',
       description: null,
@@ -39,9 +45,8 @@ describe('DocumentMetadataForm', () => {
       tags: ['home'],
       status,
       updated: '2026-10-01T10:00:00Z',
-    } as unknown as DocumentDto);
-    await fixture.whenStable();
-    return fixture;
+      ...changes,
+    } as unknown as DocumentDto;
   }
 
   function button(element: HTMLElement, text: string) {
@@ -74,6 +79,35 @@ describe('DocumentMetadataForm', () => {
       displayName: 'Lease 2026',
       description: 'Flat',
     });
+  });
+
+  it('keeps the edits when only the content has a new version', async () => {
+    const fixture = await setup();
+    const element = fixture.nativeElement as HTMLElement;
+    const name = element.querySelector('#document-name') as HTMLInputElement;
+    name.value = 'Lease 2026';
+    name.dispatchEvent(new Event('input'));
+
+    fixture.componentRef.setInput(
+      'document',
+      stored(AttachmentStatus.DRAFT, {
+        version: 2,
+        updated: '2026-10-02T10:00:00Z',
+      })
+    );
+    await fixture.whenStable();
+    expect(name.value).toBe('Lease 2026');
+    expect(button(element, 'documents.details.form.save').disabled).toBe(false);
+
+    fixture.componentRef.setInput(
+      'document',
+      stored(AttachmentStatus.DRAFT, {
+        displayName: 'Lease (signed)',
+        updated: '2026-10-03T10:00:00Z',
+      })
+    );
+    await fixture.whenStable();
+    expect(name.value).toBe('Lease (signed)');
   });
 
   it('does not allow changes to a document in the trash', async () => {
