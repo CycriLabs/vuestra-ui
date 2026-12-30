@@ -18,6 +18,8 @@ const PROJECT = {
   type: 'SOFTWARE',
   state: 'ACTIVE',
   manager: 'alice',
+  startDate: '2026-10-01',
+  dueDate: '2026-10-31',
 } as unknown as ProjectDto;
 
 describe('EditProjectDialog', () => {
@@ -53,6 +55,25 @@ describe('EditProjectDialog', () => {
     http.verify();
     return fixture.nativeElement as HTMLElement;
   }
+
+  it('should show and save the dates as days', async () => {
+    const element = await create();
+    const start = element.querySelector<HTMLInputElement>('#startDate')!;
+    const due = element.querySelector<HTMLInputElement>('#dueDate')!;
+    expect(start.value).toBe('10/01/2026');
+    expect(due.value).toBe('10/31/2026');
+
+    due.value = '2026-12-24';
+    due.dispatchEvent(new Event('input'));
+    due.dispatchEvent(new Event('blur'));
+    element.querySelector('form')?.dispatchEvent(new Event('submit'));
+
+    const request = await expectRequest(r => r.method === 'POST');
+    expect(request.request.body.data).toMatchObject({
+      startDate: '2026-10-01',
+      dueDate: '2026-12-24',
+    });
+  });
 
   it('should show the name of the manager', async () => {
     const element = await create();

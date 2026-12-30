@@ -38,21 +38,14 @@ import {
 } from '@vuestra/projects/api';
 import { ProjectsRepository } from '@vuestra/projects/data-access';
 import { personName } from '@vuestra/projects/shared';
-import { format, parseISO, startOfDay } from 'date-fns';
+import { parseISO } from 'date-fns';
+import { formatLocalDate } from './sprint-dialogs/sprint-dialogs-model';
 
 export interface EditProjectDialogData {
   project: ProjectDto;
 }
 
-/** The format of the backend's `LocalDateTime` project dates. */
-const DATE_TIME_FORMAT = "yyyy-MM-dd'T'HH:mm:ss";
-
-/** A picked day as the start of that day in the backend's format. */
-function toLocalDateTime(date: Date | null): string | undefined {
-  return date ? format(startOfDay(date), DATE_TIME_FORMAT) : undefined;
-}
-
-function fromLocalDateTime(date: string | null | undefined): Date | null {
+function fromLocalDate(date: string | null | undefined): Date | null {
   return date ? parseISO(date) : null;
 }
 
@@ -196,8 +189,8 @@ export class EditProjectDialog {
     type: this.data.project.type as ProjectType,
     state: this.data.project.state as ProjectState,
     manager: null as PersonDto | null,
-    startDate: fromLocalDateTime(this.data.project.startDate),
-    dueDate: fromLocalDateTime(this.data.project.dueDate),
+    startDate: fromLocalDate(this.data.project.startDate),
+    dueDate: fromLocalDate(this.data.project.dueDate),
   });
 
   protected readonly form = form(
@@ -217,8 +210,8 @@ export class EditProjectDialog {
             type,
             state,
             manager: manager?.id,
-            startDate: toLocalDateTime(startDate),
-            dueDate: toLocalDateTime(dueDate),
+            startDate: startDate ? formatLocalDate(startDate) : undefined,
+            dueDate: dueDate ? formatLocalDate(dueDate) : undefined,
           };
 
           this.mutation.mutate(

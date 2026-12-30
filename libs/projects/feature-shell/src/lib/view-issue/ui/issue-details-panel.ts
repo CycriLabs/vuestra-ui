@@ -29,7 +29,8 @@ import {
   MilestonePicker,
 } from '@vuestra/projects/shared';
 import { formatEstimation, UnassignedAvatar } from '@vuestra/projects/ui';
-import { format, isValid, parseISO, startOfDay } from 'date-fns';
+import { isValid, parseISO } from 'date-fns';
+import { formatLocalDate } from '../../dialogs/sprint-dialogs/sprint-dialogs-model';
 
 /**
  * The details of an issue as one list with a fixed label column: state,
@@ -245,11 +246,11 @@ export class IssueDetailsPanel {
   }
 
   protected onStartDate(date: Date | null) {
-    this.update.emit({ startDate: toLocalDateTime(date) });
+    this.update.emit({ startDate: date ? formatLocalDate(date) : null });
   }
 
   protected onDueDate(date: Date | null) {
-    this.update.emit({ dueDate: toLocalDateTime(date) });
+    this.update.emit({ dueDate: date ? formatLocalDate(date) : null });
   }
 
   protected onEstimation(estimation: string | number | undefined) {
@@ -258,14 +259,6 @@ export class IssueDetailsPanel {
     }
     this.update.emit({ estimation: Number(estimation) });
   }
-}
-
-/** The format of the backend's `LocalDateTime` issue dates. */
-const DATE_TIME_FORMAT = "yyyy-MM-dd'T'HH:mm:ss";
-
-/** A picked day as the start of that day in the backend's format. */
-function toLocalDateTime(date: Date | null): string | null {
-  return date ? format(startOfDay(date), DATE_TIME_FORMAT) : null;
 }
 
 /** The date of the API as a `Date`, `null` if missing or invalid. */
