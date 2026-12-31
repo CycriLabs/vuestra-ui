@@ -226,6 +226,23 @@ describe('SessionDetails', () => {
     expect(page().textContent).toContain('Session not found');
   });
 
+  it('should link the transcripts, but no other files', async () => {
+    const names = ['run-1.jsonl', 'run-1/subagents/a.jsonl.gz', 'notes.txt'];
+    service.readFiles.mockReturnValue(
+      of(listOf(names.map(name => ({ id: name, name, size: 1 }))))
+    );
+    await open();
+
+    const links = [...page().querySelectorAll('session-files a')];
+    expect(links.map(link => link.getAttribute('href'))).toEqual([
+      '/agent-sessions/s1/transcript?file=run-1.jsonl',
+      '/agent-sessions/s1/transcript?file=run-1%2Fsubagents%2Fa.jsonl.gz',
+    ]);
+    expect(
+      page().querySelector('a[href="/agent-sessions/s1/transcript"]')
+    ).not.toBeNull();
+  });
+
   it('should download a file under the last part of its name', async () => {
     const file = {
       id: 'f1',

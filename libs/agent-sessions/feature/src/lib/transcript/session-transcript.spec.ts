@@ -1,0 +1,276 @@
+import { DeferBlockBehavior, TestBed } from '@angular/core/testing';
+import { provideRouter, Router } from '@angular/router';
+import { RouterTestingHarness } from '@angular/router/testing';
+import { AgentSessionsApiService } from '@vuestra/agent-sessions/data-access';
+import { FeatureShellContainer } from '@vuestra/components/feature-shell-container';
+import { ApiError } from '@vuestra/core/http';
+import { provideHttpTesting, settleFixture } from '@vuestra/core/http/testing';
+import { TranslocoTestingModule } from '@vuestra/core/i18n';
+import { provideL10n } from '@vuestra/core/l10n';
+import { of, throwError } from 'rxjs';
+import en from '../../i18n/en.json';
+import { listOf, SESSION } from '../testing';
+import { SessionTranscript } from './session-transcript';
+
+const IMAGE = 'https://tracker.example/pixel.png';
+const UNTRUSTED = `![Plan](${IMAGE}) <img src="${IMAGE}" onerror="alert(1)"><script>alert(1)</script> [link](javascript:alert(1))`;
+
+const entry = (type: string, ...content: unknown[]) =>
+  JSON.stringify({ type, message: { content } });
+const text = (value: string) => ({ type: 'text', text: value });
+const call = (input: unknown) => ({
+  type: 'tool_use',
+  id: 't1',
+  name: 'Bash',
+  input,
+});
+const result = (content: unknown) => ({
+  type: 'tool_result',
+  tool_use_id: 't1',
+  content,
+});
+
+describe('SessionTranscript', () => {
+  let harness: RouterTestingHarness;
+  const service = {
+    readOne: vi.fn(),
+    readFiles: vi.fn(),
+    downloadFile: vi.fn(),
+  };
+
+  const page = () => harness.fixture.nativeElement as HTMLElement;
+  const button = (label: string) =>
+    [...page().querySelectorAll('button')].find(element =>
+      element.textContent?.includes(label)
+    );
+
+  async function settle() {
+    await settleFixture(harness.fixture);
+    // renders what is deferred until it is in the viewport
+    await settleFixture(harness.fixture);
+  }
+
+  /** Opens the page of a session with the files, given as name and lines. */
+  async function open(files: Record<string, string[]>, query = '') {
+    service.readFiles.mockReturnValue(
+      of(listOf(Object.keys(files).map(name => ({ id: name, name, size: 1 }))))
+    );
+    service.downloadFile.mockImplementation((_: string, id: string) =>
+      of(new Blob([files[id].join('\n')]))
+    );
+    await harness.navigateByUrl(`/agent-sessions/s1/transcript${query}`);
+    harness.fixture.detectChanges();
+    await settle();
+  }
+
+  beforeEach(async () => {
+    vi.resetAllMocks();
+    // jsdom does not implement it, and the select calls it
+    Element.prototype.scrollIntoView = vi.fn();
+    // everything is in the viewport
+    vi.stubGlobal(
+      'IntersectionObserver',
+      class {
+        constructor(private readonly callback: (entries: unknown[]) => void) {}
+        observe(target: Element) {
+          setTimeout(() => this.callback([{ target, isIntersecting: true }]));
+        }
+        unobserve = () => undefined;
+        disconnect = () => undefined;
+      }
+    );
+    service.readOne.mockReturnValue(of(SESSION));
+    TestBed.configureTestingModule({
+      deferBlockBehavior: DeferBlockBehavior.Playthrough,
+      imports: [
+        TranslocoTestingModule.forRoot({
+          langs: { en: { agentSessions: en } },
+          translocoConfig: { availableLangs: ['en'], defaultLang: 'en' },
+          preloadLangs: true,
+        }),
+      ],
+      providers: [
+        provideHttpTesting(),
+        provideL10n({ langToLocaleMapping: { en: 'en-US' } }),
+        provideRouter([
+          {
+            path: 'agent-sessions/:sessionId',
+            component: FeatureShellContainer,
+            children: [{ path: 'transcript', component: SessionTranscript }],
+          },
+        ]),
+        { provide: AgentSessionsApiService, useValue: service },
+      ],
+    });
+    harness = await RouterTestingHarness.create();
+  });
+
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('should show messages and calls, and results after a click', async () => {
+    await open({
+      'run-1.jsonl': [
+        entry('user', text('Add a **login** page')),
+        entry('assistant', call({ command: 'npm test' })),
+        entry('user', result('12 tests passed')),
+      ],
+    });
+
+    expect(page().querySelector('strong')?.textContent).toBe('login');
+    expect(page().querySelector('dl')?.textContent).toContain('npm test');
+    const line = button('Result of Bash');
+    expect(line?.getAttribute('aria-expanded')).toBe('false');
+    expect(page().querySelector('long-text.bg-muted')).toBeNull();
+
+    line?.click();
+    await settle();
+    expect(line?.getAttribute('aria-expanded')).toBe('true');
+    expect(page().querySelector('long-text.bg-muted')?.textContent).toContain(
+      '12 tests passed'
+    );
+  });
+
+  it('should show unknown entries and invalid lines on demand', async () => {
+    await open({
+      'run-1.jsonl': [
+        '{"type":"brand-new"}',
+        '{"broken',
+        entry('user', text('Hello')),
+      ],
+    });
+
+    expect(page().textContent).toContain('Hello');
+    expect(page().textContent).toContain('1 of 3 entries');
+    expect(page().textContent).not.toContain('brand-new');
+
+    page().querySelector<HTMLElement>('[role=switch]')?.click();
+    await settle();
+    expect(button('brand-new')).toBeDefined();
+    expect(button('Unreadable line')).toBeDefined();
+    expect(page().querySelector('vx-api-error-box')).toBeNull();
+  });
+
+  it('should neither run nor load anything from the content', async () => {
+    await open({
+      'run-1.jsonl': [
+        entry('user', text(UNTRUSTED)),
+        entry(
+          'assistant',
+          { type: 'thinking', thinking: UNTRUSTED },
+          call({ [UNTRUSTED]: UNTRUSTED })
+        ),
+        entry('user', result([text(UNTRUSTED)])),
+        JSON.stringify({ type: UNTRUSTED }),
+        UNTRUSTED,
+      ],
+    });
+    page().querySelector<HTMLElement>('[role=switch]')?.click();
+    await settle();
+    page()
+      .querySelectorAll<HTMLElement>('button[aria-expanded=false]')
+      .forEach(line => line.click());
+    await settle();
+
+    const entries = page().querySelector('transcript-entries') as HTMLElement;
+    expect(entries.querySelectorAll('button[aria-expanded=true]')).toHaveLength(
+      4
+    );
+    expect(
+      entries.querySelector(
+        'img, script, iframe, [onerror], [href^="javascript:"]'
+      )
+    ).toBeNull();
+    expect(entries.querySelector(`a[href="${IMAGE}"]`)?.textContent).toBe(
+      'Image: Plan'
+    );
+    // calls and results show the source of the image
+    expect(entries.querySelector('dd')?.textContent).toContain(
+      `![Plan](${IMAGE})`
+    );
+  });
+
+  it('should show only the start of a long text', async () => {
+    await open({
+      'run-1.jsonl': [
+        entry('user', result('x'.repeat(800_000))),
+        entry('assistant', text('y'.repeat(100_000))),
+      ],
+    });
+    button('Result')?.click();
+    await settle();
+
+    const [first, message] = page().querySelectorAll('pre');
+    expect(first.textContent).toHaveLength(20_000);
+    expect(message.textContent).toHaveLength(20_000);
+    button('780,000 characters left')?.click();
+    await settle();
+    expect(first.textContent).toHaveLength(70_000);
+  });
+
+  it('should offer all transcripts and show the one of the URL', async () => {
+    const files = {
+      'a.jsonl': [entry('user', text('First'))],
+      'b.jsonl': [entry('user', text('Second'))],
+      'a/subagents/agent-1.jsonl': [entry('user', text('Find the forms'))],
+    };
+    await open(files);
+    expect(page().textContent).toContain('First');
+    page().querySelector<HTMLElement>('[ngCombobox]')?.click();
+    await settle();
+    const options = [
+      ...document.querySelectorAll<HTMLElement>('[role=option]'),
+    ];
+    expect(options).toHaveLength(3);
+    Object.keys(files).forEach((name, index) =>
+      expect(options[index].textContent).toContain(name)
+    );
+
+    options[1].click();
+    await settle();
+    expect(TestBed.inject(Router).url).toContain('file=b.jsonl');
+    expect(page().textContent).toContain('Second');
+
+    await open(files, '?file=a%2Fsubagents%2Fagent-1.jsonl');
+    expect(page().textContent).toContain('Find the forms');
+  });
+
+  it('should show an empty state with the files', async () => {
+    await open({ 'notes.txt': [] });
+
+    expect(page().textContent).toContain('No transcript');
+    expect(
+      page().querySelector('[aria-label="Download notes.txt"]')
+    ).not.toBeNull();
+    expect(service.downloadFile).not.toHaveBeenCalled();
+  });
+
+  it('should show an error for damaged gzip', async () => {
+    await open({ 'run-1.jsonl.gz': ['no gzip'] });
+
+    expect(page().querySelector('vx-api-error-box')?.textContent).toContain(
+      'damaged'
+    );
+  });
+
+  it('should load again after a failed download', async () => {
+    const files = { 'run-1.jsonl': [entry('user', text('Hello'))] };
+    await open(files);
+    service.downloadFile.mockReturnValue(
+      throwError(() => new ApiError('Not reachable', 503))
+    );
+    service.readFiles.mockReturnValue(
+      of(listOf([{ id: 'new', name: 'new.jsonl', size: 1 }]))
+    );
+    await harness.navigateByUrl('/agent-sessions/s2/transcript');
+    harness.fixture.detectChanges();
+    await settle();
+    expect(page().textContent).toContain('Not reachable');
+
+    service.downloadFile.mockReturnValue(
+      of(new Blob([files['run-1.jsonl'][0]]))
+    );
+    button('Try again')?.click();
+    await settle();
+    expect(page().textContent).toContain('Hello');
+  });
+});

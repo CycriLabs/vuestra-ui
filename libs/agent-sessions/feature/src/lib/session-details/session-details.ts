@@ -51,8 +51,15 @@ import { SessionMetadata } from './session-metadata';
           <session-status-tag [status]="session.status" />
         </ng-container>
 
-        @if (store.canManage()) {
-          <ng-container *vxShellActions>
+        <ng-container *vxShellActions>
+          <a
+            variant="outline"
+            vx-button
+            [routerLink]="['/agent-sessions', session.id, 'transcript']"
+          >
+            <vx-icon>forum</vx-icon> {{ t('transcript.title') }}
+          </a>
+          @if (store.canManage()) {
             <button
               variant="outline"
               vx-button
@@ -69,8 +76,8 @@ import { SessionMetadata } from './session-metadata';
             >
               <vx-icon>group_add</vx-icon> {{ t('details.share') }}
             </button>
-          </ng-container>
-        }
+          }
+        </ng-container>
 
         <div
           class="grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_--spacing(96)]"
@@ -138,6 +145,6 @@ export class SessionDetails {
   );
 
   constructor() {
-    injectBreadcrumbLabel(() => this.session()?.title);
+    injectBreadcrumbLabel(() => this.session()?.title, { parent: true });
   }
 }

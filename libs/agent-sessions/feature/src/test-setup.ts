@@ -1,3 +1,5 @@
+import { Blob } from 'node:buffer';
+import { DecompressionStream, TextDecoderStream } from 'node:stream/web';
 import '@analogjs/vitest-angular/setup-snapshots';
 import { setupTestBed } from '@analogjs/vitest-angular/setup-testbed';
 import '@angular/compiler';
@@ -17,3 +19,6 @@ window.matchMedia ??= (query: string) =>
     removeListener: () => undefined,
     dispatchEvent: () => false,
   }) as MediaQueryList;
+
+// jsdom lacks the streams that unpack the transcripts
+Object.assign(globalThis, { Blob, DecompressionStream, TextDecoderStream });

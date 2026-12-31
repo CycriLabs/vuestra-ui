@@ -98,7 +98,35 @@
     "title": "Dateien",
     "none": "Diese Session hat keine Dateien.",
     "download": "{{name}} herunterladen",
-    "downloadError": "Die Datei konnte nicht heruntergeladen werden"
+    "downloadError": "Die Datei konnte nicht heruntergeladen werden",
+    "read": "{{name}} lesen"
+  },
+  "transcript": {
+    "title": "Transkript",
+    "select": "Transkript auswählen",
+    "showAll": "Alle Einträge anzeigen",
+    "count": "{{shown}} von {{total}} Einträgen",
+    "loading": "Das Transkript wird geladen…",
+    "user": "Benutzer",
+    "agent": "Agent",
+    "thinking": "Überlegung",
+    "toolResult": "Ergebnis",
+    "toolResultOf": "Ergebnis von {{tool}}",
+    "failed": "Fehlgeschlagen",
+    "invalidLine": "Nicht lesbare Zeile",
+    "noContent": "Kein Inhalt",
+    "more": "Mehr anzeigen (noch {{count}} Zeichen)",
+    "none": {
+      "title": "Kein Transkript",
+      "text": "Für diese Session hat kein Tool ein Transkript hochgeladen."
+    },
+    "unknownFile": "Die Session hat kein Transkript mit diesem Namen.",
+    "noEntries": "Nichts zu lesen",
+    "onlyHidden": "Das Transkript enthält nur interne Einträge. „Alle Einträge anzeigen“ zeigt sie.",
+    "emptyFile": "Das Transkript ist leer.",
+    "damaged": "Das Transkript ist beschädigt und kann nicht gelesen werden.",
+    "reload": "Erneut versuchen",
+    "back": "Zurück zur Session"
   },
   "share": {
     "successTitle": "Session geteilt",

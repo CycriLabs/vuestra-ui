@@ -1,4 +1,5 @@
 import { Component, computed, inject, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { AgentSessionFileDto } from '@vuestra/agent-sessions/api';
 import {
   AgentSessionsApiService,
@@ -13,16 +14,22 @@ import { SkeletonDirective } from '@vuestra/components/skeleton';
 import { injectMutation, injectQuery } from '@vuestra/core/http';
 import { TranslocoDirective } from '@vuestra/core/i18n';
 import { lastValueFrom } from 'rxjs';
+import { QUERY_PARAM_FILE } from '../model/route-params';
+import { transcriptKind } from '../model/transcript-file';
 
 /** The last part of the path, as a download can't create directories. */
 export function downloadName(name: string): string {
   return name.slice(name.lastIndexOf('/') + 1);
 }
 
-/** The files of a session, to download them as they were uploaded. */
+/**
+ * The files of a session, to download them as they were uploaded. Transcripts
+ * can be read as well.
+ */
 @Component({
   selector: 'session-files',
   imports: [
+    RouterLink,
     TranslocoDirective,
     ApiErrorBox,
     Button,
@@ -44,7 +51,23 @@ export function downloadName(name: string): string {
           <ul class="flex flex-col gap-1 text-sm">
             @for (file of files(); track file.id) {
               <li class="flex items-center gap-3">
-                <span class="min-w-0 flex-1 break-all">{{ file.name }}</span>
+                <span class="min-w-0 flex-1 break-all">
+                  @if (isTranscript(file)) {
+                    <a
+                      class="text-primary hover:underline"
+                      [queryParams]="transcriptParams(file)"
+                      [routerLink]="[
+                        '/agent-sessions',
+                        sessionId(),
+                        'transcript',
+                      ]"
+                      [title]="t('read', { name: file.name })"
+                      >{{ file.name }}</a
+                    >
+                  } @else {
+                    {{ file.name }}
+                  }
+                </span>
                 <span class="text-muted-foreground whitespace-nowrap">
                   {{ size(file.size) }}
                 </span>
@@ -96,6 +119,14 @@ export class SessionFiles {
   }));
 
   protected readonly size = fileSize;
+
+  protected isTranscript({ name }: AgentSessionFileDto): boolean {
+    return transcriptKind(name) !== null;
+  }
+
+  protected transcriptParams({ name }: AgentSessionFileDto) {
+    return { [QUERY_PARAM_FILE]: name };
+  }
 
   protected downloading(file: AgentSessionFileDto): boolean {
     return (

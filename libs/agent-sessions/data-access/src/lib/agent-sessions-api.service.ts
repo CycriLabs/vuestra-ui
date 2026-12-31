@@ -22,6 +22,8 @@ export const AGENT_SESSIONS_KEYS = {
   session: (id: string) =>
     [...AGENT_SESSIONS_KEYS.all(), 'session', id] as const,
   files: (id: string) => [...AGENT_SESSIONS_KEYS.session(id), 'files'] as const,
+  file: (id: string, fileId: string) =>
+    [...AGENT_SESSIONS_KEYS.files(id), fileId] as const,
   access: (id: string) =>
     [...AGENT_SESSIONS_KEYS.session(id), 'access'] as const,
 };

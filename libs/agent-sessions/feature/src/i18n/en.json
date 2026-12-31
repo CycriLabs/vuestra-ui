@@ -98,7 +98,35 @@
     "title": "Files",
     "none": "This session has no files.",
     "download": "Download {{name}}",
-    "downloadError": "The file could not be downloaded"
+    "downloadError": "The file could not be downloaded",
+    "read": "Read {{name}}"
+  },
+  "transcript": {
+    "title": "Transcript",
+    "select": "Select a transcript",
+    "showAll": "Show all entries",
+    "count": "{{shown}} of {{total}} entries",
+    "loading": "Loading the transcript…",
+    "user": "User",
+    "agent": "Agent",
+    "thinking": "Thinking",
+    "toolResult": "Result",
+    "toolResultOf": "Result of {{tool}}",
+    "failed": "Failed",
+    "invalidLine": "Unreadable line",
+    "noContent": "No content",
+    "more": "Show more ({{count}} characters left)",
+    "none": {
+      "title": "No transcript",
+      "text": "No tool has uploaded a transcript for this session."
+    },
+    "unknownFile": "The session has no transcript with this name.",
+    "noEntries": "Nothing to read",
+    "onlyHidden": "The transcript has only internal entries. “Show all entries” shows them.",
+    "emptyFile": "The transcript is empty.",
+    "damaged": "The transcript is damaged and cannot be read.",
+    "reload": "Try again",
+    "back": "Back to the session"
   },
   "share": {
     "successTitle": "Session shared",
