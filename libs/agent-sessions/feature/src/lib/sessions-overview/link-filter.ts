@@ -53,10 +53,10 @@ function issueOption({ id, businessId, title }: IssueDto): LinkOption {
   host: { class: 'block w-56' },
 })
 export class LinkFilter {
-  private readonly issuesApiService = inject(IssuesApiService);
-
   /** URL of a GitHub issue or pull request, or ID of a Vuestra issue. */
   readonly value = model<string | null>(null);
+
+  private readonly issuesApiService = inject(IssuesApiService);
 
   protected readonly expanded = signal(false);
   protected readonly search = signal('');

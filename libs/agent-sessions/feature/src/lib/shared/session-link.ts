@@ -70,11 +70,11 @@ const ISSUE_STALE_TIME = 5 * 60 * 1000;
   host: { class: 'inline-flex max-w-full' },
 })
 export class SessionLink {
-  private readonly issuesApiService = inject(IssuesApiService);
-
   readonly link = input.required<AgentSessionLinkDto>();
   /** Leaves out the owner of the GitHub repository, e.g. in a table. */
   readonly short = input(false, { transform: booleanAttribute });
+
+  private readonly issuesApiService = inject(IssuesApiService);
 
   protected readonly github = computed(() => parseGitHubLink(this.link().url));
 

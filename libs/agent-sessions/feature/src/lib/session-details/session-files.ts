@@ -71,10 +71,10 @@ export function downloadName(name: string): string {
   host: { class: 'block' },
 })
 export class SessionFiles {
+  readonly sessionId = input.required<string>();
+
   private readonly repository = inject(AgentSessionsRepository);
   private readonly service = inject(AgentSessionsApiService);
-
-  readonly sessionId = input.required<string>();
 
   protected readonly query = injectQuery(() =>
     this.repository.files(this.sessionId())

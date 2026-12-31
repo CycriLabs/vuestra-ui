@@ -65,9 +65,9 @@ import { SessionStatusTag } from '../shared/session-status-tag';
   host: { class: 'block' },
 })
 export class SessionChildren {
-  private readonly repository = inject(AgentSessionsRepository);
-
   readonly sessionId = input.required<string>();
+
+  private readonly repository = inject(AgentSessionsRepository);
 
   protected readonly query = injectQuery(() =>
     this.repository.children(this.sessionId())
