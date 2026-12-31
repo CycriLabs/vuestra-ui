@@ -1,6 +1,7 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { AccessDto } from '@vuestra/access/api';
 import { HasPermission } from '@vuestra/access/shared';
 import { ChartComponent, ChartConfig, ChartData } from '@vuestra/charts';
@@ -15,9 +16,12 @@ import {
   FeatureShellTitle,
 } from '@vuestra/components/feature-shell-container';
 import { Icon } from '@vuestra/components/icon';
+import { ApiErrorBox } from '@vuestra/components/notification';
 import { PageEvent } from '@vuestra/components/paginator';
 import { ResizeObserverDirective } from '@vuestra/components/resize-observer';
 import { SidePanel, SidePanelHeadless } from '@vuestra/components/side-panel';
+import { SkeletonComponent } from '@vuestra/components/skeleton';
+import { ApiError } from '@vuestra/core/http';
 import { TranslocoDirective, TranslocoService } from '@vuestra/core/i18n';
 import { TranslocoDatePipe } from '@vuestra/core/l10n';
 import { TransactionDto } from '@vuestra/finances/api';
@@ -54,8 +58,11 @@ import { AccountDetailsStore } from './account-details.store';
 @Component({
   selector: 'account-details',
   imports: [
+    NgTemplateOutlet,
+    RouterLink,
     HasPermission,
     TranslocoDirective,
+    ApiErrorBox,
     CardImports,
     ChartComponent,
     Button,
@@ -69,6 +76,7 @@ import { AccountDetailsStore } from './account-details.store';
     SidePanel,
     SidePanelHeadless,
     ResizeObserverDirective,
+    SkeletonComponent,
     DateRangeFilterComponent,
     TransactionDetailsComponent,
     TransactionList,
@@ -78,58 +86,66 @@ import { AccountDetailsStore } from './account-details.store';
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'finances'">
-      <ng-container *vxShellActions>
-        @if (canManage()) {
-          <button variant="outline" vx-button (click)="share()">
-            <vx-icon>group_add</vx-icon>
-            {{ t('sec-account-details.share') }}
-          </button>
-        }
-        @if (canEdit()) {
-          <button vx-button (click)="addTransaction()">
-            <vx-icon>add</vx-icon> {{ t('sec-transactions.add-transaction') }}
-          </button>
-          <button variant="outline" vx-button (click)="addTransfer()">
-            <vx-icon>swap_horiz</vx-icon>
-            {{ t('sec-transactions.add-transfer') }}
-          </button>
-          <button
-            *hasPermission="'ai-nexus.receipts.parse'"
-            variant="outline"
-            vx-button
-            (click)="addReceipt()"
-          >
-            <vx-icon>add</vx-icon> {{ t('sec-transactions.add-receipt') }}
-          </button>
-        }
-        <button
-          variant="outline"
-          vx-button
-          [attr.aria-label]="t('actions.refresh')"
-          (click)="refresh()"
-        >
-          <vx-icon>refresh</vx-icon>
-        </button>
-      </ng-container>
-
       @if (notFound()) {
+        <span *vxShellTitle>{{ t('sec-account-details.not-found') }}</span>
+
         <vx-empty-state
           icon="wallet"
           [text]="t('sec-account-details.not-found-description')"
-          [title]="t('sec-account-details.not-found')"
-        />
-      } @else {
-        @if (entity(); as account) {
-          <span *vxShellTitle>{{ account.name }}</span>
-          <span *vxShellBadge>{{ t('account-types.' + account.type) }}</span>
-          <span *vxShellDescription>{{ description() }}</span>
+        >
+          <a
+            routerLink="/finances/accounts"
+            slot="actions"
+            variant="outline"
+            vx-button
+          >
+            {{ t('sec-account-details.back') }}
+          </a>
+        </vx-empty-state>
+      } @else if (entity(); as account) {
+        <ng-container *vxShellActions>
+          @if (canManage()) {
+            <button variant="outline" vx-button (click)="share()">
+              <vx-icon>group_add</vx-icon>
+              {{ t('sec-account-details.share') }}
+            </button>
+          }
+          @if (canEdit()) {
+            <button vx-button (click)="addTransaction()">
+              <vx-icon>add</vx-icon> {{ t('sec-transactions.add-transaction') }}
+            </button>
+            <button variant="outline" vx-button (click)="addTransfer()">
+              <vx-icon>swap_horiz</vx-icon>
+              {{ t('sec-transactions.add-transfer') }}
+            </button>
+            <button
+              *hasPermission="'ai-nexus.receipts.parse'"
+              variant="outline"
+              vx-button
+              (click)="addReceipt()"
+            >
+              <vx-icon>add</vx-icon> {{ t('sec-transactions.add-receipt') }}
+            </button>
+          }
+          <button
+            variant="outline"
+            vx-button
+            [attr.aria-label]="t('actions.refresh')"
+            (click)="refresh()"
+          >
+            <vx-icon>refresh</vx-icon>
+          </button>
+        </ng-container>
 
-          <account-summary
-            class="mb-4"
-            [account]="account"
-            [valuations]="valuations()"
-          />
-        }
+        <span *vxShellTitle>{{ account.name }}</span>
+        <span *vxShellBadge>{{ t('account-types.' + account.type) }}</span>
+        <span *vxShellDescription>{{ description() }}</span>
+
+        <account-summary
+          class="mb-4"
+          [account]="account"
+          [valuations]="valuations()"
+        />
 
         <vx-card class="mb-4">
           <vx-card-header class="flex-wrap">
@@ -156,43 +172,55 @@ import { AccountDetailsStore } from './account-details.store';
                 [width]="chartWidth()"
                 (widthChanged)="chartWidth.set($event)"
               />
+            } @else if (balancesError(); as error) {
+              <ng-container
+                [ngTemplateOutlet]="failed"
+                [ngTemplateOutletContext]="{ $implicit: error }"
+              />
+            } @else {
+              <vx-skeleton width="100%" [height]="chartHeight() + 'px'" />
             }
           </vx-card-content>
         </vx-card>
 
-        @if (entity(); as account) {
-          @if (account.balanceType === 'INVESTMENT') {
-            <account-investments
-              class="mb-4 block"
-              [account]="account"
-              (changed)="onValuationsChanged()"
-            />
-          }
-          <account-valuations
+        @if (account.balanceType === 'INVESTMENT') {
+          <account-investments
             class="mb-4 block"
             [account]="account"
             (changed)="onValuationsChanged()"
           />
         }
+        <account-valuations
+          class="mb-4 block"
+          [account]="account"
+          (changed)="onValuationsChanged()"
+        />
 
         <vx-card>
           <vx-card-content class="flex flex-col">
-            <transaction-list
-              [canAdd]="canEdit()"
-              [categories]="categoryUpdate.categories()"
-              [loading]="transactionsLoading()"
-              [pageIndex]="pageIndex()"
-              [pageSize]="pageSize()"
-              [selectedId]="selectedTransaction()?.id"
-              [total]="totalCount()"
-              [transactions]="transactions()"
-              [updatingId]="categoryUpdate.updatingId()"
-              [writableAccountIds]="writableIds()"
-              (addTransaction)="addTransaction()"
-              (changeCategory)="categoryUpdate.update($event)"
-              (page)="onPage($event)"
-              (selectTransaction)="selectTransaction($event)"
-            />
+            @if (transactionsError(); as error) {
+              <ng-container
+                [ngTemplateOutlet]="failed"
+                [ngTemplateOutletContext]="{ $implicit: error }"
+              />
+            } @else {
+              <transaction-list
+                [canAdd]="canEdit()"
+                [categories]="categoryUpdate.categories()"
+                [loading]="transactionsLoading()"
+                [pageIndex]="pageIndex()"
+                [pageSize]="pageSize()"
+                [selectedId]="selectedTransaction()?.id"
+                [total]="totalCount()"
+                [transactions]="transactions()"
+                [updatingId]="categoryUpdate.updatingId()"
+                [writableAccountIds]="writableIds()"
+                (addTransaction)="addTransaction()"
+                (changeCategory)="categoryUpdate.update($event)"
+                (page)="onPage($event)"
+                (selectTransaction)="selectTransaction($event)"
+              />
+            }
           </vx-card-content>
         </vx-card>
 
@@ -209,7 +237,26 @@ import { AccountDetailsStore } from './account-details.store';
             </ng-template>
           </vx-side-panel>
         }
+      } @else if (accountsQuery.error(); as error) {
+        <ng-container
+          [ngTemplateOutlet]="failed"
+          [ngTemplateOutletContext]="{ $implicit: error }"
+        />
+      } @else {
+        <div class="flex flex-col gap-4">
+          <vx-skeleton height="120px" width="100%" />
+          <vx-skeleton width="100%" [height]="chartHeight() + 'px'" />
+        </div>
       }
+
+      <ng-template #failed let-error>
+        <div class="flex flex-col items-start gap-3">
+          <vx-api-error-box class="w-full" [apiError]="error" />
+          <button variant="outline" vx-button (click)="refresh()">
+            <vx-icon>refresh</vx-icon> {{ t('sec-account-details.retry') }}
+          </button>
+        </div>
+      </ng-template>
     </ng-container>
   `,
   providers: [AccountDetailsStore],
@@ -225,9 +272,15 @@ export class AccountDetails {
 
   protected readonly accounts = this.accountsStore.entities;
   protected readonly entity = this.accountsStore.selectedEntity;
-  /** Whether the account does not exist or is not shared with the user. */
+  protected readonly accountsQuery = this.accountsStore.accountsQuery;
+  /**
+   * Whether the account does not exist or is not shared with the user. The
+   * list may still hold an account whose balances already answer 404.
+   */
   protected readonly notFound = computed(
-    () => this.accountsStore.accountsQuery.isSuccess() && !this.entity()
+    () =>
+      (this.accountsQuery.isSuccess() && !this.entity()) ||
+      this.balancesError()?.status === 404
   );
   protected readonly canEdit = this.accountsStore.canEdit;
   protected readonly canManage = this.accountsStore.canManage;
@@ -241,6 +294,7 @@ export class AccountDetails {
   protected readonly endDate = this.store.endDate;
   protected readonly range = this.store.range;
   protected readonly transactions = this.store.entities;
+  protected readonly transactionsError = this.store.transactions.error;
   protected readonly transactionsLoading = this.store.loading;
   protected readonly selectedTransaction = this.store.selectedEntity;
   protected readonly transactionUpdater = () => this.refresh();
@@ -286,6 +340,11 @@ export class AccountDetails {
         endDate: format(params.range.end, 'yyyy-MM-dd'),
       }),
   });
+
+  /** Failed requests are mapped to an `ApiError` by the interceptor. */
+  protected readonly balancesError = computed(
+    () => this.data.error() as ApiError | undefined
+  );
 
   readonly chartWidth = signal<number>(800);
   readonly chartHeight = signal<number>(300);
