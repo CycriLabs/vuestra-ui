@@ -9,6 +9,8 @@ describe('DocumentsRepository', () => {
   const update = vi.fn();
   const invalidateQueries = vi.fn(() => Promise.resolve());
   const fetchQuery = vi.fn();
+  const setQueryData = vi.fn();
+  const restoreVersion = vi.fn();
   let repository: DocumentsRepository;
 
   beforeEach(() => {
@@ -17,10 +19,10 @@ describe('DocumentsRepository', () => {
     invalidateQueries.mockClear();
     TestBed.configureTestingModule({
       providers: [
-        { provide: DocumentsApiService, useValue: { update } },
+        { provide: DocumentsApiService, useValue: { update, restoreVersion } },
         {
           provide: QueryClient,
-          useValue: { invalidateQueries, fetchQuery },
+          useValue: { invalidateQueries, fetchQuery, setQueryData },
         },
       ],
     });
@@ -55,6 +57,30 @@ describe('DocumentsRepository', () => {
     update.mockReturnValue(throwError(() => new Error('not found')));
 
     await expect(updateDocuments(['1', '2'])).rejects.toThrow('not found');
+  });
+
+  it('should show the restored version and refresh the rest', async () => {
+    const restored = { id: '1', version: 4 };
+    restoreVersion.mockReturnValue(of(restored));
+
+    const { mutationFn, onSuccess } = repository.restoreVersion();
+    const variables = { id: '1', version: 1 };
+    const result = await mutationFn?.(variables, undefined as never);
+    await onSuccess?.(
+      result as DocumentDto,
+      variables,
+      undefined,
+      undefined as never
+    );
+
+    expect(restoreVersion).toHaveBeenCalledWith('1', 1);
+    expect(setQueryData).toHaveBeenCalledWith(
+      ['documents', 'document', '1'],
+      restored
+    );
+    expect(invalidateQueries).toHaveBeenCalledWith({
+      queryKey: ['documents'],
+    });
   });
 
   it('should find other documents with the same content', async () => {

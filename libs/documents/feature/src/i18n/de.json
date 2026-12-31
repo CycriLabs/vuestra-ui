@@ -65,6 +65,8 @@
     "nothing-to-change": "Keines der ausgewählten Dokumente kann so geändert werden.",
     "failed": "Die Dokumente konnten nicht geändert werden",
     "version-uploaded": "Version {{version}} hochgeladen",
+    "version-restored": "Version {{version}} als Version {{current}} wiederhergestellt",
+    "version-restore-failed": "Die Version konnte nicht wiederhergestellt werden",
     "saved": "Änderungen gespeichert",
     "download-failed": "Das Dokument konnte nicht heruntergeladen werden"
   },
@@ -186,6 +188,10 @@
       "current": "Aktuell",
       "download": "Version {{version}} herunterladen",
       "upload": "Neue Version hochladen",
+      "restore": "Diese Version wiederherstellen",
+      "restore-label": "Diese Version wiederherstellen (v{{version}})",
+      "restore-title": "Version {{version}} wiederherstellen",
+      "restore-message": "Der Inhalt von Version {{version}} wird zu einer neuen Version und damit zur aktuellen. Der Verlauf bleibt vollständig: Alle bisherigen Versionen bleiben erhalten.",
       "none": "Es gibt noch keine früheren Versionen. Beim Hochladen einer neuen Version bleibt die aktuelle hier erhalten."
     }
   },

@@ -7,6 +7,7 @@ import { Icon } from '@vuestra/components/icon';
 import { ApiErrorBox } from '@vuestra/components/notification';
 import { SkeletonDirective } from '@vuestra/components/skeleton';
 import { Tag } from '@vuestra/components/tag';
+import { Tooltip } from '@vuestra/components/tooltip';
 import { injectQuery } from '@vuestra/core/http';
 import { TranslocoDirective } from '@vuestra/core/i18n';
 import { DocumentDto, DocumentVersionDto } from '@vuestra/documents/api';
@@ -15,7 +16,8 @@ import { DocumentsActions } from '../state/documents-actions';
 
 /**
  * The current and the previous versions of a document, newest first. Each
- * version can be downloaded; a new version can be uploaded.
+ * version can be downloaded; a new version can be uploaded and a previous one
+ * restored, unless the document is in the trash.
  */
 @Component({
   selector: 'document-versions',
@@ -27,6 +29,7 @@ import { DocumentsActions } from '../state/documents-actions';
     ApiErrorBox,
     SkeletonDirective,
     Tag,
+    Tooltip,
   ],
   template: `
     <div
@@ -37,7 +40,7 @@ import { DocumentsActions } from '../state/documents-actions';
         <span class="text-muted-foreground grow text-sm">
           {{ t('count', { count: document().version }) }}
         </span>
-        @if (canUpload()) {
+        @if (canChange()) {
           <button
             size="sm"
             variant="outline"
@@ -104,6 +107,21 @@ import { DocumentsActions } from '../state/documents-actions';
                 · {{ version.creator }}
               </span>
             </div>
+            @if (canChange()) {
+              <button
+                size="icon-s"
+                variant="none"
+                vx-button
+                [attr.aria-label]="
+                  t('restore-label', { version: version.version })
+                "
+                [disabled]="actions.pending()"
+                [vxTooltip]="t('restore')"
+                (click)="actions.restoreVersion(document(), version)"
+              >
+                <vx-icon size="s">restore</vx-icon>
+              </button>
+            }
             <button
               size="icon-s"
               variant="none"
@@ -135,7 +153,7 @@ export class DocumentVersions {
   protected readonly versions = computed(
     () => this.versionsQuery.data()?.data ?? []
   );
-  protected readonly canUpload = computed(
+  protected readonly canChange = computed(
     () => this.document().status !== AttachmentStatus.DELETED
   );
 

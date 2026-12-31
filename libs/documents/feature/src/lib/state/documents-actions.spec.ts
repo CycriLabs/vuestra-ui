@@ -5,7 +5,7 @@ import { ConfirmationService } from '@vuestra/components/confirmation-dialog';
 import { Dialog } from '@vuestra/components/dialog';
 import { ToastService } from '@vuestra/components/toast';
 import { provideHttpTesting } from '@vuestra/core/http/testing';
-import { DocumentDto } from '@vuestra/documents/api';
+import { DocumentDto, DocumentVersionDto } from '@vuestra/documents/api';
 import {
   DocumentsApiService,
   DocumentsRepository,
@@ -21,6 +21,7 @@ describe('DocumentsActions', () => {
   const update = vi.fn((id: string) => of({ id }));
   const remove = vi.fn(() => of(undefined));
   const download = vi.fn(() => of(new Blob(['pdf'])));
+  const restoreVersion = vi.fn(() => of({ id: '1', version: 4 }));
   const toast = { success: vi.fn(), warning: vi.fn(), error: vi.fn() };
   const dialogResult = vi.fn();
   const confirm = vi.fn(() => of(true));
@@ -37,7 +38,7 @@ describe('DocumentsActions', () => {
         provideRouter([]),
         {
           provide: DocumentsApiService,
-          useValue: { update, delete: remove, download },
+          useValue: { update, delete: remove, download, restoreVersion },
         },
         { provide: ToastService, useValue: toast },
         {
@@ -130,6 +131,46 @@ describe('DocumentsActions', () => {
     });
     expect(toast.success).toHaveBeenCalledWith({
       message: 'documents.notifications.saved',
+    });
+  });
+
+  describe('restoring a version', () => {
+    const current = document('1', AttachmentStatus.PUBLISHED);
+    const version = { version: 1 } as DocumentVersionDto;
+
+    it('restores the version after a confirmation', async () => {
+      const result = await actions.restoreVersion(current, version);
+
+      expect(confirm).toHaveBeenCalledWith({
+        title: 'documents.details.versions.restore-title',
+        message: 'documents.details.versions.restore-message',
+        params: { version: 1 },
+      });
+      expect(restoreVersion).toHaveBeenCalledWith('1', 1);
+      expect(result).toEqual({ id: '1', version: 4 });
+      expect(toast.success).toHaveBeenCalledWith({
+        message: 'documents.notifications.version-restored',
+        params: { version: 1, current: 4 },
+      });
+    });
+
+    it('sends nothing if the confirmation is cancelled', async () => {
+      confirm.mockReturnValueOnce(of(false));
+
+      expect(await actions.restoreVersion(current, version)).toBeUndefined();
+      expect(restoreVersion).not.toHaveBeenCalled();
+      expect(toast.success).not.toHaveBeenCalled();
+    });
+
+    it('shows the error of the backend', async () => {
+      restoreVersion.mockReturnValueOnce(throwError(() => new Error('gone')));
+
+      expect(await actions.restoreVersion(current, version)).toBeUndefined();
+      expect(toast.success).not.toHaveBeenCalled();
+      expect(toast.error).toHaveBeenCalledWith({
+        title: 'documents.notifications.version-restore-failed',
+        message: 'Error: gone',
+      });
     });
   });
 

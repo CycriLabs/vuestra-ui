@@ -113,6 +113,16 @@ export class DocumentsApiService {
     return this.uploadEvents(DocumentsApi.COMMAND_VERSIONS, data, { id });
   }
 
+  /** Makes the content of a previous version the new current version. */
+  restoreVersion(id: string, version: number): Observable<DocumentDto> {
+    return this.rb
+      .post<
+        ProcessResponseDto<DocumentDto>,
+        undefined
+      >(DocumentsApi.COMMAND_VERSION_RESTORE, { value: undefined }, { path: { id, version } })
+      .pipe(map(response => response.data));
+  }
+
   update(
     id: string,
     payload: ProcessRequestDto<UpdateDocumentDto>

@@ -65,6 +65,8 @@
     "nothing-to-change": "None of the selected documents can be changed that way.",
     "failed": "The documents could not be changed",
     "version-uploaded": "Version {{version}} uploaded",
+    "version-restored": "Version {{version}} restored as version {{current}}",
+    "version-restore-failed": "The version could not be restored",
     "saved": "Changes saved",
     "download-failed": "The document could not be downloaded"
   },
@@ -186,6 +188,10 @@
       "current": "Current",
       "download": "Download version {{version}}",
       "upload": "Upload new version",
+      "restore": "Restore this version",
+      "restore-label": "Restore this version (v{{version}})",
+      "restore-title": "Restore version {{version}}",
+      "restore-message": "The content of version {{version}} becomes a new version, which is then the current one. The history stays complete: all existing versions are kept.",
       "none": "There are no previous versions yet. Uploading a new version keeps the current one here."
     }
   },

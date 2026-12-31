@@ -143,6 +143,19 @@ describe('DocumentsApiService', () => {
     ]);
   });
 
+  it('should restore a previous version', async () => {
+    const restored = firstValueFrom(service.restoreVersion('1', 2));
+
+    const request = httpController.expectOne({
+      method: 'POST',
+      url: `${API}/command/documents/1/versions/2/restore`,
+    });
+    expect(request.request.body).toBeFalsy();
+    request.flush({ metadata: {}, data: { id: '1', version: 4 } });
+
+    expect(await restored).toEqual({ id: '1', version: 4 });
+  });
+
   it('should update and delete a document', async () => {
     const updated = firstValueFrom(
       service.update('1', { metadata: {}, data: { status: 'PUBLISHED' } })

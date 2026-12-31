@@ -46,7 +46,8 @@ import { normalizeTag, TAG_SEPARATORS } from '../model/document-meta';
 
 /**
  * Edits the name, description, type, folder and tags of a document. Edits
- * are kept until the document changes on the server.
+ * are kept until this metadata changes on the server; a new version of the
+ * content does not discard them.
  */
 @Component({
   selector: 'document-metadata-form',
@@ -185,9 +186,16 @@ export class DocumentMetadataForm {
   private readonly stored = computed(() => this.document(), {
     equal: (a, b) => a.id === b.id && a.updated === b.updated,
   });
-  protected readonly model = linkedSignal(() =>
-    formModel(documentFormValue(this.stored()))
-  );
+  protected readonly model = linkedSignal<
+    DocumentDto,
+    ReturnType<typeof formModel>
+  >({
+    source: this.stored,
+    computation: (document, previous) =>
+      previous && sameMetadata(previous.source, document)
+        ? previous.value
+        : formModel(documentFormValue(document)),
+  });
   protected readonly readonly = computed(
     () => this.stored().status === AttachmentStatus.DELETED
   );
@@ -249,6 +257,15 @@ export class DocumentMetadataForm {
     }
     await this.actions.edit(this.stored(), changes);
   }
+}
+
+/** Whether edits of the one state still apply to the other. */
+function sameMetadata(a: DocumentDto, b: DocumentDto) {
+  return (
+    a.id === b.id &&
+    a.status === b.status &&
+    Object.keys(documentChanges(a, documentFormValue(b))).length === 0
+  );
 }
 
 /** The form value with the folder as select value. */

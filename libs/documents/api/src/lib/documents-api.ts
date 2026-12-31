@@ -17,6 +17,8 @@ export class DocumentsApi {
   static readonly COMMAND_DOCUMENT = '{api}/business/command/documents/{id}';
   static readonly COMMAND_VERSIONS =
     '{api}/business/command/documents/{id}/versions';
+  static readonly COMMAND_VERSION_RESTORE =
+    '{api}/business/command/documents/{id}/versions/{version}/restore';
   static readonly COMMAND_FOLDERS = '{api}/business/command/documents/folders';
   static readonly COMMAND_FOLDER =
     '{api}/business/command/documents/folders/{id}';
