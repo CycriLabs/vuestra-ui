@@ -8,10 +8,19 @@ import {
   renderFeatureShellSlot,
 } from '@vuestra/components/feature-shell-container/testing';
 import { PermissionsService } from '@vuestra/access/data-access';
+import {
+  EnvironmentConfig,
+  provideEnvironmentConfig,
+} from '@vuestra/core/environment-config';
 import { provideHttpTesting, settleFixture } from '@vuestra/core/http/testing';
-import { TranslocoTestingModule } from '@vuestra/core/i18n';
+import {
+  provideI18nFeatureScope,
+  TranslocoService,
+  TranslocoTestingModule,
+} from '@vuestra/core/i18n';
 import { provideL10n } from '@vuestra/core/l10n';
-import { AccountDto } from '@vuestra/finances/api';
+import { AccountDto, ValuationDto } from '@vuestra/finances/api';
+import de from '../../../i18n/de.json';
 import en from '../../../i18n/en.json';
 import { AccountsStore } from '../../accounts.store';
 import { AccountDetails } from './account-details';
@@ -27,6 +36,11 @@ const ACCOUNT = {
   myPermission: 'MANAGE',
 } as unknown as AccountDto;
 
+const VALUATIONS = [
+  { id: 'v-1', kind: 'OPENING_ANCHOR', date: '2026-03-01', amount: 50 },
+  { id: 'v-2', kind: 'RECONCILIATION', date: '2026-03-05', amount: 100 },
+] as unknown as ValuationDto[];
+
 const collection = (data: unknown[]) => ({
   data,
   meta: {
@@ -36,13 +50,19 @@ const collection = (data: unknown[]) => ({
   },
 });
 
+/** Answers by the end of their path, empty for all others. */
+const DATA: Record<string, unknown[]> = {
+  '/accounts': [ACCOUNT],
+  '/valuations': VALUATIONS,
+};
+
 /** Statuses of failing requests by the end of their path. */
 type Failures = Record<string, number>;
 
 describe('AccountDetails', () => {
   let fixture: ComponentFixture<unknown>;
   let element: HTMLElement;
-  let slots: { title: HTMLElement; actions: HTMLElement };
+  let slots: Record<'title' | 'description' | 'actions', HTMLElement>;
   let failures: Failures;
 
   /** Answers everything that is requested until the page is idle. */
@@ -59,9 +79,8 @@ describe('AccountDetails', () => {
             statusText: 'Failed',
           });
         } else {
-          request.flush(
-            collection(path.endsWith('/accounts') ? [ACCOUNT] : [])
-          );
+          const data = Object.entries(DATA).find(([end]) => path.endsWith(end));
+          request.flush(collection(data?.[1] ?? []));
         }
       }
     });
@@ -80,6 +99,7 @@ describe('AccountDetails', () => {
     element = harness.routeNativeElement as HTMLElement;
     slots = {
       title: renderFeatureShellSlot('title'),
+      description: renderFeatureShellSlot('description'),
       actions: renderFeatureShellSlot('actions'),
     };
     fixture.detectChanges();
@@ -115,17 +135,34 @@ describe('AccountDetails', () => {
     TestBed.configureTestingModule({
       imports: [
         TranslocoTestingModule.forRoot({
-          langs: { en: { finances: en } },
-          translocoConfig: { availableLangs: ['en'], defaultLang: 'en' },
+          langs: { en: {}, de: {} },
+          translocoConfig: {
+            availableLangs: ['en', 'de'],
+            defaultLang: 'en',
+            reRenderOnLangChange: true,
+          },
         }),
       ],
       providers: [
         provideHttpTesting(),
         provideRouter([
-          { path: 'finances/accounts/:accountId', component: AccountDetails },
+          {
+            path: 'finances/accounts/:accountId',
+            component: AccountDetails,
+            // loads a language once it is used, as the routes of the app do
+            providers: [
+              provideI18nFeatureScope('finances', lang =>
+                Promise.resolve(lang === 'de' ? de : en)
+              ),
+            ],
+          },
         ]),
         provideFeatureShellSlotsTesting(),
-        provideL10n({ langToLocaleMapping: { en: 'en-US' } }),
+        provideL10n({ langToLocaleMapping: { en: 'en-US', de: 'de-DE' } }),
+        provideEnvironmentConfig({
+          languages: ['en', 'de'],
+          defaultLanguage: 'en',
+        } as EnvironmentConfig),
         AccountsStore,
         {
           provide: PermissionsService,
@@ -137,6 +174,7 @@ describe('AccountDetails', () => {
 
   afterEach(() => {
     slots.title.remove();
+    slots.description.remove();
     slots.actions.remove();
     vi.unstubAllGlobals();
   });
@@ -149,6 +187,34 @@ describe('AccountDetails', () => {
     expect(element.querySelector('vc-chart')).not.toBeNull();
     expect(element.querySelector('transaction-list')).not.toBeNull();
     expect(retry()).toBeUndefined();
+  });
+
+  it('changes its texts with the language', async () => {
+    const summary = () =>
+      element
+        .querySelector('account-summary')
+        ?.textContent?.replace(/\s+/g, ' ');
+    const expectEnglish = () => {
+      expect(slots.description.textContent).toBe('Bank account in EUR');
+      expect(summary()).toContain('1 Reconciliation · 1 Opening balance');
+      expect(summary()).toContain('Mar 5, 2026 · +€50.00');
+      expect(summary()).toContain('Mar 1, 2026');
+    };
+    const transloco = TestBed.inject(TranslocoService);
+    await open('account-1');
+    expectEnglish();
+
+    transloco.setActiveLang('de');
+    await settle();
+
+    expect(slots.description.textContent).toBe('Bankkonto in EUR');
+    expect(summary()).toContain('1 Abgleich · 1 Eröffnungssaldo');
+    expect(summary()).toContain('05.03.2026 · +50,00 €');
+    expect(summary()).toContain('01.03.2026');
+
+    transloco.setActiveLang('en');
+    await settle();
+    expectEnglish();
   });
 
   it.each([404, 400])(
