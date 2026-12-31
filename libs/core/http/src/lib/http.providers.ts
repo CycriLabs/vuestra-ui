@@ -10,7 +10,7 @@ import {
   makeEnvironmentProviders,
 } from '@angular/core';
 import { provideTanStackQuery, QueryClient } from '@tanstack/angular-query';
-import { withDevtools } from '@tanstack/angular-query-devtools/production';
+import { withDevtools } from '@tanstack/angular-query-devtools';
 import {
   API_GATEWAY,
   API_URL,

@@ -4,13 +4,13 @@ import { provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { Observable, of, Subject } from 'rxjs';
 import { multiSelectFilter } from '../filter-bar/filter-definitions';
-import { TableColumn, templateColumn } from './column';
 import {
   LocalTableSettingsStorage,
   TABLE_SETTINGS_USER,
   TableColumnSettings,
   TableSettingsStorage,
-} from './table-settings';
+} from '../table-settings';
+import { TableColumn, templateColumn } from './column';
 import { tableState, TableStoreConfig } from './table-store';
 
 interface Issue {
