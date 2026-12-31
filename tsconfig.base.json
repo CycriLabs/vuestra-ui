@@ -136,6 +136,8 @@
     "strictInjectionParameters": true,
     "strictInputAccessModifiers": true,
     "strictTemplates": true,
+    "strictUnknownElements": true,
+    "strictNgTemplateTypes": true,
     "extendedDiagnostics": {
       "defaultCategory": "warning",
       "checks": {
