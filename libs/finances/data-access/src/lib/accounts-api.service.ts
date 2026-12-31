@@ -77,8 +77,9 @@ export class AccountsApiService {
   }
 
   /**
-   * Makes a person or organization the owner; the previous owner keeps a
-   * `MANAGE` entry. Needs the permission `MANAGE`.
+   * Makes a person or organization the owner. A person as the previous owner
+   * gets a `MANAGE` entry; an organization gets none, but the current person
+   * does, unless they become the owner. Needs the permission `MANAGE`.
    */
   transferOwnership(
     id: string,

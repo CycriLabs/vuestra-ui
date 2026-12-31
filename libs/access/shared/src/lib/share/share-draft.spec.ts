@@ -1,7 +1,10 @@
 import { AccessDto, PrincipalDto } from '@vuestra/access/api';
 import {
+  keepsManage,
   ownerChanged,
+  rebase,
   remainingEntries,
+  ShareDraft,
   toDraft,
   toUpdate,
   withEntry,
@@ -77,5 +80,76 @@ describe('share draft', () => {
         { ...toDraft(ACCESS), owner: organization }
       )
     ).toBe(true);
+  });
+
+  describe('after a newer access was loaded', () => {
+    const manage = {
+      principal: person('alice'),
+      permission: 'MANAGE',
+    } as const;
+    const transferred: AccessDto = {
+      ...ACCESS,
+      owner: person('carol'),
+      entries: [...ACCESS.entries, manage],
+    };
+    const draft = { ...toDraft(ACCESS), owner: person('carol') };
+
+    it('should take over added, changed and removed entries', () => {
+      expect(rebase(ACCESS, transferred, draft).entries).toEqual(
+        transferred.entries
+      );
+      const raised = withEntry(ACCESS.entries, person('bob'), 'MANAGE');
+      expect(
+        rebase(ACCESS, { ...ACCESS, entries: raised }, draft).entries
+      ).toEqual(raised);
+      expect(rebase(ACCESS, { ...ACCESS, entries: [] }, draft).entries).toEqual(
+        []
+      );
+    });
+
+    it('should keep the changes of the user', () => {
+      const dave = { principal: person('dave'), permission: 'READ' } as const;
+
+      expect(
+        rebase(ACCESS, transferred, { ...draft, entries: [dave] }).entries
+      ).toEqual([dave, manage]);
+      expect(
+        rebase(ACCESS, transferred, {
+          ...draft,
+          visibility: 'AUTHENTICATED',
+          entries: withEntry(ACCESS.entries, person('bob'), 'WRITE'),
+        })
+      ).toEqual({
+        owner: person('carol'),
+        visibility: 'AUTHENTICATED',
+        entries: [{ principal: person('bob'), permission: 'WRITE' }, manage],
+      });
+    });
+
+    it('should change nothing when applied twice', () => {
+      const once = rebase(ACCESS, transferred, { ...draft, entries: [] });
+
+      expect(rebase(ACCESS, transferred, once)).toEqual(once);
+    });
+
+    it('should take over the owner unless the user chose one', () => {
+      expect(rebase(ACCESS, transferred, toDraft(ACCESS)).owner?.id).toBe(
+        'carol'
+      );
+      expect(
+        rebase(ACCESS, transferred, { ...draft, owner: person('dave') }).owner
+          ?.id
+      ).toBe('dave');
+    });
+  });
+
+  it('should tell whether a change prevents that a person can manage', () => {
+    const withBob = (entries: ShareDraft['entries']) =>
+      keepsManage(ACCESS, { ...toDraft(ACCESS), entries }, person('bob'));
+
+    expect(withBob(ACCESS.entries)).toBe(true);
+    expect(withBob(withEntry([], person('bob'), 'MANAGE'))).toBe(true);
+    expect(withBob(withEntry([], person('bob'), 'WRITE'))).toBe(false);
+    expect(withBob([])).toBe(false);
   });
 });

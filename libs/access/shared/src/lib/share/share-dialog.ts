@@ -28,7 +28,7 @@ import {
 import { Hint, Label } from '@vuestra/components/form-field';
 import { Icon } from '@vuestra/components/icon';
 import { LoadingButtonDirective } from '@vuestra/components/loading-button';
-import { ApiErrorBox } from '@vuestra/components/notification';
+import { ApiErrorBox, NotificationBox } from '@vuestra/components/notification';
 import {
   Select,
   SelectLabelDef,
@@ -49,7 +49,9 @@ import { PrincipalLabel } from './principal-label';
 import { PrincipalPicker } from './principal-picker';
 import {
   isSamePrincipal,
+  keepsManage,
   ownerChanged,
+  rebase,
   remainingEntries,
   ShareDraft,
   toDraft,
@@ -93,6 +95,7 @@ export interface ShareDialogData {
     Icon,
     Label,
     LoadingButtonDirective,
+    NotificationBox,
     Select,
     SelectLabelDef,
     SelectOptionDef,
@@ -164,10 +167,16 @@ export interface ShareDialogData {
                   (picked)="onOwner($event)"
                 />
               }
-              @if (previousOwner(); as previous) {
-                <vx-hint>
-                  {{ t('previousOwner', { name: nameOf(previous, a) }) }}
-                </vx-hint>
+              @if (transferHint(); as hint) {
+                @if (hint.key === 'ownEntryChanged') {
+                  <vx-notification-box type="warning">
+                    {{ t(hint.key) }}
+                  </vx-notification-box>
+                } @else {
+                  <vx-hint>
+                    {{ t(hint.key, { name: nameOf(hint.principal, a) }) }}
+                  </vx-hint>
+                }
               }
             </section>
 
@@ -280,14 +289,21 @@ export class ShareDialog {
   /** The current person, whom the search for principals leaves out. */
   protected readonly me = injectCurrentPrincipal();
 
-  /** Starts with the loaded access; loading it again keeps the changes. */
+  /** Starts with the loaded access; a newer access keeps the changes. */
   protected readonly draft = linkedSignal<
     AccessDto | undefined,
     ShareDraft | null
   >({
     source: () => this.query.data(),
-    computation: (access, previous) =>
-      previous?.value ?? (access ? toDraft(access) : null),
+    computation: (access, previous) => {
+      const draft = previous?.value ?? null;
+      if (!access) {
+        return draft;
+      }
+      return previous?.source && draft
+        ? rebase(previous.source, access, draft)
+        : toDraft(access);
+    },
   });
   protected readonly choosingOwner = signal(false);
   private readonly newOwner = computed(() => {
@@ -298,10 +314,31 @@ export class ShareDialog {
   protected readonly transferring = computed(
     () => this.choosingOwner() || !!this.newOwner()
   );
-  /** The owner who keeps an entry once the new owner is saved. */
-  protected readonly previousOwner = computed(() =>
-    this.newOwner() ? (this.query.data()?.owner ?? null) : null
-  );
+  /**
+   * Who can still manage the entity after the transfer: a person as the
+   * previous owner, or the current person if it was an organization. Warns if
+   * the current person changed their own entry, because this change wins.
+   */
+  protected readonly transferHint = computed(() => {
+    const access = this.query.data();
+    const draft = this.draft();
+    const newOwner = this.newOwner();
+    if (!access?.owner || !draft || !newOwner) {
+      return null;
+    }
+    const me = this.me();
+    const byOrganization = access.owner.type === 'ORGANIZATION';
+    const principal = byOrganization ? me : access.owner;
+    if (!principal || isSamePrincipal(principal, newOwner)) {
+      return null;
+    }
+    if (keepsManage(access, draft, principal)) {
+      return { key: byOrganization ? 'youManage' : 'previousOwner', principal };
+    }
+    return isSamePrincipal(principal, me)
+      ? { key: 'ownEntryChanged', principal }
+      : null;
+  });
   protected readonly changed = computed(() => {
     const access = this.query.data();
     const draft = this.draft();
@@ -437,7 +474,10 @@ export class ShareDialog {
   private async save(access: AccessDto, draft: ShareDraft): Promise<AccessDto> {
     const { adapter } = this.data;
     let saved = access;
-    let entries = remainingEntries(access, draft);
+    let changes: ShareDraft = {
+      ...draft,
+      entries: remainingEntries(access, draft),
+    };
     if (draft.owner && ownerChanged(access, draft)) {
       saved = await lastValueFrom(
         adapter.transferOwnership({
@@ -445,15 +485,13 @@ export class ShareDialog {
           ownerId: draft.owner.id,
         })
       );
-      // the entry the previous owner got has to stay in the list
-      if (access.owner) {
-        entries = withEntry(entries, access.owner, 'MANAGE');
-      }
+      // the backend decides who gets an entry for the transfer
+      changes = rebase(access, saved, changes);
       // saving again after an error must not transfer again
       this.queryClient.setQueryData(adapter.queryKey, saved);
-      this.draft.set({ ...draft, owner: saved.owner ?? null, entries });
+      this.draft.set(changes);
     }
-    const update = toUpdate(saved, { visibility: draft.visibility, entries });
+    const update = toUpdate(saved, changes);
     return update ? lastValueFrom(adapter.update(update)) : saved;
   }
 }

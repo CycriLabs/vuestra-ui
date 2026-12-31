@@ -29,6 +29,8 @@
     "keepOwner": "Keep owner",
     "newOwner": "New owner",
     "previousOwner": "{{name}} can still manage it afterwards.",
+    "youManage": "You can still manage it afterwards.",
+    "ownEntryChanged": "The change to your own permission is kept, so you may no longer be able to manage it afterwards.",
     "sharedWith": "Shared with",
     "notShared": "Not shared with anyone yet.",
     "add": "Add a person or organization",
