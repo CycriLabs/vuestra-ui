@@ -22,7 +22,7 @@ import { ResizeObserverDirective } from '@vuestra/components/resize-observer';
 import { SidePanel, SidePanelHeadless } from '@vuestra/components/side-panel';
 import { SkeletonComponent } from '@vuestra/components/skeleton';
 import { ApiError } from '@vuestra/core/http';
-import { TranslocoDirective, TranslocoService } from '@vuestra/core/i18n';
+import { TranslocoDirective } from '@vuestra/core/i18n';
 import { TranslocoDatePipe } from '@vuestra/core/l10n';
 import { TransactionDto } from '@vuestra/finances/api';
 import { AccountBalancesApiService } from '@vuestra/finances/data-access';
@@ -139,7 +139,18 @@ import { AccountDetailsStore } from './account-details.store';
 
         <span *vxShellTitle>{{ account.name }}</span>
         <span *vxShellBadge>{{ t('account-types.' + account.type) }}</span>
-        <span *vxShellDescription>{{ description() }}</span>
+        <span *vxShellDescription>{{
+          t(
+            account.institution
+              ? 'sec-account-details.description'
+              : 'sec-account-details.description-no-institution',
+            {
+              type: t('account-types.' + account.type),
+              institution: account.institution?.name,
+              currency: account.currency,
+            }
+          )
+        }}</span>
 
         <account-summary
           class="mb-4"
@@ -267,7 +278,6 @@ export class AccountDetails {
   private readonly store = inject(AccountDetailsStore);
   private readonly service = inject(AccountBalancesApiService);
   private readonly router = inject(Router);
-  private readonly transloco = inject(TranslocoService);
   private readonly shareAccount = injectShareAccount();
 
   protected readonly accounts = this.accountsStore.entities;
@@ -306,25 +316,6 @@ export class AccountDetails {
   protected readonly valuations = computed(() =>
     this.entity() ? (this.valuationsQuery.data()?.data ?? []) : []
   );
-
-  /** e.g. "Bank account at ING in EUR", from the fields the account has. */
-  protected readonly description = computed(() => {
-    const account = this.entity();
-    if (!account) {
-      return '';
-    }
-    const params = {
-      type: this.transloco.translate('finances.account-types.' + account.type),
-      institution: account.institution?.name,
-      currency: account.currency,
-    };
-    return this.transloco.translate(
-      account.institution
-        ? 'finances.sec-account-details.description'
-        : 'finances.sec-account-details.description-no-institution',
-      params
-    );
-  });
 
   protected readonly data = rxResource({
     params: () =>

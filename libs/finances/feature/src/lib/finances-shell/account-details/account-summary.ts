@@ -1,9 +1,10 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { Stat, Stats } from '@vuestra/components/stat';
-import { TranslocoDirective, TranslocoService } from '@vuestra/core/i18n';
+import { translateSignal, TranslocoDirective } from '@vuestra/core/i18n';
 import {
-  TranslocoLocaleService,
+  injectLocale,
   TranslocoCurrencyPipe,
+  TranslocoLocaleService,
 } from '@vuestra/core/l10n';
 import { AccountDto, ValuationDto, ValuationKind } from '@vuestra/finances/api';
 
@@ -59,11 +60,14 @@ const KIND_ORDER: ValuationKind[] = [
   host: { class: 'block' },
 })
 export class AccountSummary {
-  private readonly transloco = inject(TranslocoService);
-  private readonly locale = inject(TranslocoLocaleService);
-
   readonly account = input.required<AccountDto>();
   readonly valuations = input.required<ValuationDto[]>();
+
+  private readonly localeService = inject(TranslocoLocaleService);
+  private readonly locale = injectLocale();
+  private readonly kindLabels = translateSignal(
+    KIND_ORDER.map(kind => `sec-valuations.kinds.${kind}`)
+  );
 
   private readonly sorted = computed(() =>
     [...this.valuations()].sort((a, b) => b.date.localeCompare(a.date))
@@ -96,10 +100,10 @@ export class AccountSummary {
     if (!last.change) {
       return date;
     }
-    const change = this.locale.localizeNumber(
+    const change = this.localeService.localizeNumber(
       last.change,
       'currency',
-      undefined,
+      this.locale(),
       {
         currency: this.account().currency,
         signDisplay: 'always',
@@ -114,17 +118,19 @@ export class AccountSummary {
     for (const valuation of this.valuations()) {
       counts.set(valuation.kind, (counts.get(valuation.kind) ?? 0) + 1);
     }
-    return KIND_ORDER.filter(kind => counts.has(kind))
-      .map(
-        kind =>
-          `${counts.get(kind)} ${this.transloco.translate(
-            'finances.sec-valuations.kinds.' + kind
-          )}`
-      )
+    const labels = this.kindLabels();
+    return KIND_ORDER.map((kind, index) => ({
+      count: counts.get(kind),
+      label: labels[index],
+    }))
+      .filter(({ count }) => count)
+      .map(({ count, label }) => `${count} ${label}`)
       .join(' · ');
   });
 
   protected date(value: string) {
-    return this.locale.localizeDate(value, undefined, { dateStyle: 'medium' });
+    return this.localeService.localizeDate(value, this.locale(), {
+      dateStyle: 'medium',
+    });
   }
 }
