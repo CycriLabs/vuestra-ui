@@ -189,8 +189,6 @@
     "issue-date": "Issue Date",
     "items": "Transaction Items",
     "attachments": "Attachments",
-    "no-attachments": "No Attachments",
-    "no-attachments-description": "There are no attachments. Add attachments to display them here.",
     "filter": "Filter transactions",
     "list-label": "Transactions",
     "no-transactions": "No Transactions Found",
@@ -200,8 +198,6 @@
     "no-tags": "No tags",
     "add-tag": "Add tag",
     "remove-tag": "Remove tag {{name}}",
-    "preview-attachment": "Show preview",
-    "download-attachment": "Download",
     "attach-receipt": "Attach receipt",
     "change-category": "Change category",
     "remove-category": "Remove category"
@@ -831,7 +827,8 @@
   },
   "sec-attach-receipt": {
     "title": "Attach a receipt",
-    "attach": "Attach"
+    "attach": "Attach",
+    "uploading": "The receipt is being read. This can take a moment."
   },
   "sec-receipt-transaction": {
     "title": "Create transaction from receipt",
@@ -891,6 +888,11 @@
     "update-tags": "Could not update tags",
     "update-rule": "Could not update rule",
     "load-attachment": "Could not load attachment",
+    "receipt-forbidden": "You do not have the permission to have receipts read by the AI.",
+    "receipt-not-found": "The receipt does not exist or is not shared with you.",
+    "receipt-not-processed": "The receipt could not be processed. Please try again later.",
+    "receipt-too-large": "The file is too large.",
+    "server-not-available": "The server cannot be reached. Please try again later.",
     "delete-valuation": "Could not delete valuation",
     "transaction-not-applied": "Transaction not applied",
     "update-transaction": "Could not update transaction"

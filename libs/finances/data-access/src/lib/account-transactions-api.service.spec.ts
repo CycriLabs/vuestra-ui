@@ -142,6 +142,36 @@ describe('AccountTransactionsApiService', () => {
     expect(await result).toEqual(response.data);
   });
 
+  it('should fetch the receipts of a transaction', async () => {
+    const response = { data: [] };
+
+    const result = firstValueFrom(service.readReceipts('123', '456'));
+
+    httpController
+      .expectOne({
+        method: 'GET',
+        url: `https://api.cycrilabs.com/api/business/query/accounting/accounts/123/transactions/456/receipts`,
+      })
+      .flush(response);
+
+    expect(await result).toEqual(response);
+  });
+
+  it('should download a receipt of a transaction', async () => {
+    const response = new Blob(['content']);
+
+    const result = firstValueFrom(service.downloadReceipt('123', '456', '789'));
+
+    httpController
+      .expectOne({
+        method: 'GET',
+        url: `https://api.cycrilabs.com/api/business/query/accounting/accounts/123/transactions/456/receipts/789/download`,
+      })
+      .flush(response);
+
+    expect(await result).toBe(response);
+  });
+
   it('should fetch transaction data', async () => {
     const response = {};
 

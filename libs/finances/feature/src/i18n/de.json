@@ -189,8 +189,6 @@
     "issue-date": "Ausgabedatum",
     "items": "Transaktionspositionen",
     "attachments": "Anhänge",
-    "no-attachments": "Keine Anhänge",
-    "no-attachments-description": "Es sind keine Anhänge vorhanden. Fügen Sie Anhänge hinzu, um sie hier anzuzeigen.",
     "filter": "Transaktionen filtern",
     "list-label": "Transaktionen",
     "no-transactions": "Keine Transaktionen gefunden",
@@ -200,8 +198,6 @@
     "no-tags": "Keine Tags",
     "add-tag": "Tag hinzufügen",
     "remove-tag": "Tag {{name}} entfernen",
-    "preview-attachment": "Vorschau anzeigen",
-    "download-attachment": "Herunterladen",
     "attach-receipt": "Beleg anhängen",
     "change-category": "Kategorie ändern",
     "remove-category": "Kategorie entfernen"
@@ -831,7 +827,8 @@
   },
   "sec-attach-receipt": {
     "title": "Beleg anhängen",
-    "attach": "Anhängen"
+    "attach": "Anhängen",
+    "uploading": "Der Beleg wird ausgelesen. Das kann einen Moment dauern."
   },
   "sec-receipt-transaction": {
     "title": "Transaktion aus Beleg erstellen",
@@ -891,6 +888,11 @@
     "update-tags": "Tags konnten nicht geändert werden",
     "update-rule": "Regel konnte nicht geändert werden",
     "load-attachment": "Anhang konnte nicht geladen werden",
+    "receipt-forbidden": "Sie haben nicht die Berechtigung, Belege von der KI auslesen zu lassen.",
+    "receipt-not-found": "Der Beleg existiert nicht oder ist nicht für Sie freigegeben.",
+    "receipt-not-processed": "Der Beleg konnte nicht verarbeitet werden. Bitte versuchen Sie es später erneut.",
+    "receipt-too-large": "Die Datei ist zu groß.",
+    "server-not-available": "Der Server ist nicht erreichbar. Bitte versuchen Sie es später erneut.",
     "delete-valuation": "Bewertung konnte nicht gelöscht werden",
     "transaction-not-applied": "Transaktion wurde nicht übernommen",
     "update-transaction": "Transaktion konnte nicht geändert werden"

@@ -212,6 +212,7 @@ export {
   TransactionKindNames,
 } from './lib/transaction-kind';
 export type { TransactionQueryParams } from './lib/transaction-query-params';
+export type { TransactionReceiptDto } from './lib/transaction-receipt';
 export {
   type TransactionStatus,
   TransactionStatuses,

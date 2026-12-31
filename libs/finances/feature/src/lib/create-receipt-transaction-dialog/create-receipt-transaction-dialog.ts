@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { form, FormField, required, submit } from '@angular/forms/signals';
 import { createPayload } from '@vuestra/backend/api';
 import { Button } from '@vuestra/components/button';
@@ -19,6 +19,7 @@ import { AccountDto } from '@vuestra/finances/api';
 import { AccountTransactionsApiService } from '@vuestra/finances/data-access';
 import { AccountOption } from '@vuestra/finances/ui';
 import { lastValueFrom } from 'rxjs';
+import { RECEIPT_FILE_TYPES } from '../receipt-file-types';
 import { injectWritableAccountLoader } from '../writable-account-loader';
 
 export interface CreateReceiptTransactionDialogData {
@@ -72,10 +73,7 @@ export interface CreateReceiptTransactionDialogData {
             </vx-collection-select>
           </vx-form-field>
 
-          <vx-file-upload
-            accept="image/*"
-            (valueChange)="onFileInput($event)"
-          />
+          <vx-file-upload [accept]="fileTypes" [(value)]="files" />
         </div>
       </div>
 
@@ -83,7 +81,7 @@ export interface CreateReceiptTransactionDialogData {
         <button type="button" variant="outline" vx-button (click)="onCancel()">
           {{ t('dialog.cancel') }}
         </button>
-        <button type="submit" vx-button>
+        <button type="submit" vx-button [disabled]="!file()">
           <vx-icon>add</vx-icon>
           {{ t('dialog.create') }}
         </button>
@@ -108,14 +106,10 @@ export class CreateReceiptTransactionDialog {
 
   protected readonly accountLoader = injectWritableAccountLoader();
 
-  private readonly file = signal<File | null>(null);
+  protected readonly fileTypes = RECEIPT_FILE_TYPES;
+  protected readonly files = signal<File[]>([]);
+  protected readonly file = computed(() => this.files().at(0));
   protected readonly error = signal<ApiError | null>(null);
-
-  onFileInput(fileList: File[]) {
-    if (fileList?.length === 1) {
-      this.file.set(fileList[0]);
-    }
-  }
 
   onCreate(event: Event) {
     event.preventDefault();
@@ -128,7 +122,7 @@ export class CreateReceiptTransactionDialog {
       }
 
       const data = new FormData();
-      data.append('receipt', receipt, 'receipt.jpg');
+      data.append('receipt', receipt, receipt.name);
       data.append(
         'payload',
         JSON.stringify(

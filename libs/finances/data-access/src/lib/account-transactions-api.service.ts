@@ -14,6 +14,7 @@ import {
   DataPointDto,
   DiscardDraftTransactionDto,
   TransactionDto,
+  TransactionReceiptDto,
   UpdateTransactionDto,
 } from '@vuestra/finances/api';
 import { map, Observable } from 'rxjs';
@@ -33,6 +34,12 @@ export const ACCOUNT_TRANSACTIONS_KEYS = {
     endDate,
     pageSize,
     pageIndex,
+  ],
+  receipts: (accountId: string, transactionId: string) => [
+    ...ACCOUNT_TRANSACTIONS_KEYS.all(),
+    'receipts',
+    accountId,
+    transactionId,
   ],
 };
 
@@ -122,6 +129,30 @@ export class AccountTransactionsApiService {
         FormData
       >(AccountsApi.COMMAND_ACCOUNT_ATTACH_RECEIPT, { value: payload }, { path: { id: accountId } })
       .pipe(map(response => response.data));
+  }
+
+  readReceipts(
+    accountId: string,
+    transactionId: string
+  ): Observable<CollectionDto<TransactionReceiptDto>> {
+    return this.rb.get<CollectionDto<TransactionReceiptDto>>(
+      AccountsApi.QUERY_ACCOUNT_TRANSACTION_RECEIPTS,
+      { path: { id: accountId, transactionId } }
+    );
+  }
+
+  downloadReceipt(
+    accountId: string,
+    transactionId: string,
+    attachmentId: string
+  ): Observable<Blob> {
+    return this.rb.get<Blob>(
+      AccountsApi.QUERY_ACCOUNT_TRANSACTION_RECEIPT_DOWNLOAD,
+      {
+        responseType: 'blob',
+        path: { id: accountId, transactionId, attachmentId },
+      }
+    );
   }
 
   readData(
