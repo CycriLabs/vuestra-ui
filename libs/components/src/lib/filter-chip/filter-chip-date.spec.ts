@@ -90,6 +90,23 @@ describe('FilterChipDate', () => {
     expect(document.querySelector('[data-test="popup"]')).toBeNull();
   });
 
+  it('closes on Escape and keeps the key from the page', async () => {
+    const { fixture, due } = await create();
+    const onWindow = vi.fn();
+    window.addEventListener('keydown', onWindow);
+
+    due.click();
+    await fixture.whenStable();
+    popup()?.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })
+    );
+    await fixture.whenStable();
+    window.removeEventListener('keydown', onWindow);
+
+    expect(document.querySelector('[data-test="popup"]')).toBeNull();
+    expect(onWindow).not.toHaveBeenCalled();
+  });
+
   it('applies a range once both ends are picked', async () => {
     const { fixture, host, created } = await create();
     host.range.set({

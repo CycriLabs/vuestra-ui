@@ -85,17 +85,23 @@ import { TranslocoDirective } from '@vuestra/core/i18n';
     </ng-container>
   `,
   host: {
-    '(window:keyup.esc)': 'handleKeyEvent()',
+    '(window:keydown.escape)': 'onEscape($event)',
   },
 })
 export class SettingsSidebar {
   private readonly router = inject(Router);
   private readonly dialogService = inject(Dialog);
 
-  handleKeyEvent() {
-    // the settings view heavily works with dialogs; if a dialog is open,
-    // we do not want to leave via ESC key
-    if (this.dialogService.openDialogs.length > 0) {
+  /**
+   * Leaves the settings. Popups that close on Escape stop the event, so it
+   * doesn't get here. Dialogs ignore the key, but must not be left with it.
+   */
+  protected onEscape(event: Event) {
+    if (
+      event.defaultPrevented ||
+      (event as KeyboardEvent).repeat ||
+      this.dialogService.openDialogs.length > 0
+    ) {
       return;
     }
     this.router.navigate(['finances']);

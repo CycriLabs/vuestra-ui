@@ -95,6 +95,22 @@ describe('InteractiveDatepicker', () => {
     expect(host.form.followUp().touched()).toBe(true);
   });
 
+  it('closes on Escape and keeps the key from the page', async () => {
+    const { fixture, trigger, popup, click } = await create();
+    const onWindow = vi.fn();
+    window.addEventListener('keydown', onWindow);
+
+    await click(trigger());
+    popup()?.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })
+    );
+    await fixture.whenStable();
+    window.removeEventListener('keydown', onWindow);
+
+    expect(popup()).toBeNull();
+    expect(onWindow).not.toHaveBeenCalled();
+  });
+
   it('disables the days before minDate()', async () => {
     const { host, trigger, cell, click } = await create();
 

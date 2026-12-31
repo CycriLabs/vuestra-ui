@@ -81,7 +81,7 @@ let nextId = 0;
         [attr.aria-label]="label()"
         [class]="popupClass"
         [id]="popupId"
-        (keydown.escape)="close(true)"
+        (keydown.escape)="$event.stopPropagation(); close(true)"
       >
         @if (selectionMode() === 'range') {
           <vx-date-picker-calendar

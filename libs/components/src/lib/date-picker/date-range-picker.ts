@@ -133,7 +133,7 @@ let nextId = 0;
         [attr.aria-label]="startLabel() || ('datePicker.start' | transloco)"
         [class]="popupClass"
         [id]="popupId"
-        (keydown.escape)="close(true)"
+        (keydown.escape)="$event.stopPropagation(); close(true)"
       >
         <vx-date-picker-calendar
           selectionMode="range"

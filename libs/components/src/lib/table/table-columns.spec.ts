@@ -139,6 +139,23 @@ describe('TableColumns', () => {
     });
   });
 
+  it('closes on Escape and keeps the key from the page', async () => {
+    const { fixture, element } = await create();
+    const onWindow = vi.fn();
+    window.addEventListener('keydown', onWindow);
+
+    button(element, 'Columns').click();
+    await fixture.whenStable();
+    panel()?.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })
+    );
+    await fixture.whenStable();
+    window.removeEventListener('keydown', onWindow);
+
+    expect(document.querySelector('[data-test="columns"]')).toBeNull();
+    expect(onWindow).not.toHaveBeenCalled();
+  });
+
   it('moves a column with the arrow keys of its handle', async () => {
     const { fixture, element } = await create();
     button(element, 'Columns').click();
