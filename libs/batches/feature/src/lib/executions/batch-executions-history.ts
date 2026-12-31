@@ -25,10 +25,10 @@ import {
   TranslocoPipe,
   TranslocoService,
 } from '@vuestra/core/i18n';
+import { DurationPipe } from '@vuestra/core/l10n';
 import { lastValueFrom } from 'rxjs';
 import {
   batchErrorMessage,
-  BatchDurationPipe,
   BatchStatusTag,
   refetchWhileRunning,
 } from '../shared';
@@ -50,7 +50,7 @@ const I18N = 'batches.sec-executions';
 @Component({
   selector: 'batch-executions-history',
   imports: [
-    BatchDurationPipe,
+    DurationPipe,
     BatchExecutionMenu,
     BatchScheduleFilterTag,
     BatchStatusTag,
@@ -175,7 +175,7 @@ const I18N = 'batches.sec-executions';
 
             <ng-template let-execution vxCellDef="duration">
               <span class="whitespace-nowrap tabular-nums">
-                {{ execution.durationMillis | batchDuration }}
+                {{ execution.durationMillis | duration }}
               </span>
             </ng-template>
 

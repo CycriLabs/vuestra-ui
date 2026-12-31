@@ -7,7 +7,7 @@ import {
 } from '@vuestra/components/attribute-list';
 import { DateTimeDisplayComponent } from '@vuestra/components/date-time-display';
 import { TranslocoDirective, TranslocoPipe } from '@vuestra/core/i18n';
-import { BatchDurationPipe } from '../shared';
+import { DurationPipe } from '@vuestra/core/l10n';
 
 /**
  * Job, origin, times and exit status of an execution, with links to its job,
@@ -19,7 +19,7 @@ import { BatchDurationPipe } from '../shared';
   imports: [
     AttributeComponent,
     AttributeListComponent,
-    BatchDurationPipe,
+    DurationPipe,
     DateTimeDisplayComponent,
     RouterLink,
     TranslocoDirective,
@@ -99,7 +99,7 @@ import { BatchDurationPipe } from '../shared';
           }
         </vx-attribute>
         <vx-attribute [key]="t('duration')">
-          {{ (execution.durationMillis | batchDuration) || '–' }}
+          {{ (execution.durationMillis | duration) || '–' }}
         </vx-attribute>
         <vx-attribute [key]="t('exit-status')">
           <code class="text-xs">{{ execution.exitStatus ?? '–' }}</code>

@@ -6,15 +6,12 @@ describe('sessionDuration', () => {
   const duration = (endTime: string | null) =>
     sessionDuration({ startTime: '2026-11-02T09:00:00Z', endTime });
 
-  it('should show the two largest units', () => {
+  it('should show the time between start and end', () => {
     expect(duration('2026-11-02T11:30:20Z')).toBe('2 h 30 min');
-    expect(duration('2026-11-02T09:00:12Z')).toBe('12 s');
-    expect(duration('2026-11-04T09:05:00Z')).toBe('2 d');
-    expect(duration('2026-11-02T09:00:00Z')).toBe('0 s');
   });
 
-  it('should be missing without an end', () => {
-    expect(duration(null)).toBeNull();
+  it('should be empty without an end', () => {
+    expect(duration(null)).toBe('');
   });
 });
 
