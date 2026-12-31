@@ -152,7 +152,9 @@ export class CreateInstitutionDialog {
     if (!this.data || !this.data.entity) {
       return;
     }
-    this.model.set({ ...this.data.entity });
+    const { name, color, type, iconUrl } = this.data.entity;
+    // the backend leaves out an unset icon URL, but the form needs the field
+    this.model.set({ name, color, type, iconUrl: iconUrl ?? '' });
   }
 
   onExecute(event: Event) {

@@ -126,7 +126,9 @@ export class CreateMerchantDialog {
     if (!this.data || !this.data.entity) {
       return;
     }
-    this.model.set({ ...this.data.entity });
+    const { name, color, iconUrl } = this.data.entity;
+    // the backend leaves out an unset icon URL, but the form needs the field
+    this.model.set({ name, color, iconUrl: iconUrl ?? '' });
   }
 
   onExecute(event: Event) {
