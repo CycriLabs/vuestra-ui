@@ -1064,6 +1064,8 @@
   "sec-account-details": {
     "not-found": "Konto nicht gefunden",
     "not-found-description": "Es existiert nicht oder ist nicht mit Ihnen geteilt.",
+    "back": "Zurück zu den Konten",
+    "retry": "Erneut versuchen",
     "share": "Teilen",
     "shared": "Konto geteilt",
     "shared-message": "Eigentümer, Sichtbarkeit und Berechtigungen wurden gespeichert.",
