@@ -3,9 +3,9 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { TranslocoTestingModule } from '@vuestra/core/i18n';
 import { of } from 'rxjs';
+import { TableColumnSettings, TableSettingsStorage } from '../table-settings';
 import { TableColumn } from './column';
 import { DataTable } from './data-table';
-import { TableColumnSettings, TableSettingsStorage } from './table-settings';
 import { tableState } from './table-store';
 
 interface Row {

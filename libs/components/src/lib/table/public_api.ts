@@ -27,7 +27,7 @@ export {
   TABLE_SETTINGS_USER,
   TableSettingsStorage,
   type TableColumnSettings,
-} from './table-settings';
+} from '../table-settings';
 export {
   TABLE_PARAMS,
   tableState,

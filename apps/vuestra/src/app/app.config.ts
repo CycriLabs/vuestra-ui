@@ -10,7 +10,7 @@ import {
 import { provideRouter, TitleStrategy } from '@angular/router';
 import { processErrorMapper, queryErrorMapper } from '@vuestra/backend/api';
 import { DEFAULT_DIALOG_CONFIG_PROVIDER } from '@vuestra/components/dialog';
-import { TABLE_SETTINGS_USER } from '@vuestra/components/table';
+import { TABLE_SETTINGS_USER } from '@vuestra/components/table-settings';
 import { provideToast, ToastService } from '@vuestra/components/toast';
 import { AuthService, provideAuth } from '@vuestra/core/auth';
 import { AppTitleStrategy, provideCore } from '@vuestra/core/common';

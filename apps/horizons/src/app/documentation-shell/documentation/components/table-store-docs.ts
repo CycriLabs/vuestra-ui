@@ -70,7 +70,9 @@ const TEMPLATE_EXAMPLE = `<vx-filter-bar [state]="table.filters" />
   [totalItems]="total()"
 />`;
 
-const STORAGE_EXAMPLE = `// e.g. in the app config: keep the columns per signed-in user …
+const STORAGE_EXAMPLE = `import { TABLE_SETTINGS_USER } from '@vuestra/components/table-settings';
+
+// e.g. in the app config: keep the columns per signed-in user …
 {
   provide: TABLE_SETTINGS_USER,
   useFactory: () => {

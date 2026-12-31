@@ -10,8 +10,8 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { linkedQueryParam } from '@vuestra/utilities/inject';
 import { FilterDefinitions } from '../filter-bar/filter-definitions';
 import { filterState, FilterState } from '../filter-bar/filter-state';
+import { TableColumnSettings, TableSettingsStorage } from '../table-settings';
 import { TableColumn, TableSort, TableState } from './column';
-import { TableColumnSettings, TableSettingsStorage } from './table-settings';
 
 export interface TableStoreConfig<T, D extends FilterDefinitions> {
   /**
