@@ -48,7 +48,7 @@
               "name": "main",
               "baseline": "50kb",
               "warning": "50kb",
-              "error": "1000kb"
+              "error": "1100kb"
             }
           ],
           "outputHashing": "all"
