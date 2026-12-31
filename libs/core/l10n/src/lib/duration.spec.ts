@@ -1,6 +1,6 @@
-import { formatBatchDuration } from './batch-duration';
+import { formatDuration } from './duration';
 
-describe('formatBatchDuration', () => {
+describe('formatDuration', () => {
   it.each([
     [0, '0 ms'],
     [850, '850 ms'],
@@ -14,11 +14,11 @@ describe('formatBatchDuration', () => {
     [3_605_000, '1 h'],
     [183_600_000, '2 d 3 h'],
   ])('formats %d ms as "%s"', (millis, text) => {
-    expect(formatBatchDuration(millis)).toBe(text);
+    expect(formatDuration(millis)).toBe(text);
   });
 
   it('is empty without a duration', () => {
-    expect(formatBatchDuration(null)).toBe('');
-    expect(formatBatchDuration(undefined)).toBe('');
+    expect(formatDuration(null)).toBe('');
+    expect(formatDuration(undefined)).toBe('');
   });
 });

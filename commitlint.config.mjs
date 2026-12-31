@@ -15,6 +15,7 @@ const Configuration = {
         'vuestra',
         'horizons',
         'access',
+        'agent-sessions',
         'attachments',
         'batches',
         'blog',

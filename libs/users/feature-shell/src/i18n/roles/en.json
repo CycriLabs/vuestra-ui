@@ -45,6 +45,7 @@
   "module": {
     "access": "Access",
     "accounting": "Finances",
+    "agentSessions": "Agent sessions",
     "aiNexus": "AI",
     "blog": "Blog",
     "projects": "Projects"
@@ -52,6 +53,7 @@
   "permission": {
     "rolesManage": "Manage roles",
     "accountsCreate": "Create accounts",
+    "agentSessionsCreate": "Store agent sessions",
     "chatCreate": "Use the AI chat",
     "receiptsParse": "Read receipts with AI",
     "issuesCreate": "Create issues",

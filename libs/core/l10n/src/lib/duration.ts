@@ -10,7 +10,7 @@ const DAY = 24 * HOUR;
  * `1 h 2 min` or `2 d 3 h`; units that are zero are left out. The unit
  * symbols are the same in all supported languages. Empty for `null`.
  */
-export function formatBatchDuration(millis: number | null | undefined): string {
+export function formatDuration(millis: number | null | undefined): string {
   if (millis === null || millis === undefined || millis < 0) {
     return '';
   }
@@ -31,10 +31,10 @@ export function formatBatchDuration(millis: number | null | undefined): string {
     .join(' ');
 }
 
-/** Formats a duration in milliseconds, see {@link formatBatchDuration}. */
-@Pipe({ name: 'batchDuration' })
-export class BatchDurationPipe implements PipeTransform {
+/** Formats a duration in milliseconds, see {@link formatDuration}. */
+@Pipe({ name: 'duration' })
+export class DurationPipe implements PipeTransform {
   transform(millis: number | null | undefined): string {
-    return formatBatchDuration(millis);
+    return formatDuration(millis);
   }
 }

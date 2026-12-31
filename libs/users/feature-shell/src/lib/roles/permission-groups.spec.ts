@@ -1,3 +1,5 @@
+import de from '../../i18n/roles/de.json';
+import en from '../../i18n/roles/en.json';
 import { groupPermissions } from './permission-groups';
 
 describe('groupPermissions', () => {
@@ -33,5 +35,22 @@ describe('groupPermissions', () => {
         ],
       },
     ]);
+  });
+
+  it('should label the permission of the agent sessions', () => {
+    const [group] = groupPermissions([
+      {
+        key: 'agent-sessions.create',
+        module: 'agent-sessions',
+        description: '',
+      },
+    ]);
+
+    expect(group.label).toBe('module.agentSessions');
+    expect(group.permissions[0].label).toBe('permission.agentSessionsCreate');
+    for (const texts of [de, en]) {
+      expect(texts.module.agentSessions).toBeTruthy();
+      expect(texts.permission.agentSessionsCreate).toBeTruthy();
+    }
   });
 });

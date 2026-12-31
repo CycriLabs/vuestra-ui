@@ -22,12 +22,12 @@ import { SkeletonDirective } from '@vuestra/components/skeleton';
 import { Tag } from '@vuestra/components/tag';
 import { ApiError, injectQuery, QueryClient } from '@vuestra/core/http';
 import { TranslocoDirective, TranslocoService } from '@vuestra/core/i18n';
+import { DurationPipe } from '@vuestra/core/l10n';
 import { injectParams } from '@vuestra/utilities/inject';
 import { lastValueFrom } from 'rxjs';
 import { PATH_PARAM_JOB_NAME } from '../batches-params';
 import {
   batchErrorMessage,
-  BatchDurationPipe,
   BatchStatusTag,
   refetchWhileRunning,
 } from '../shared';
@@ -43,7 +43,7 @@ import { BatchJobParameters } from './batch-job-parameters';
 @Component({
   selector: 'batch-job-detail',
   imports: [
-    BatchDurationPipe,
+    DurationPipe,
     BatchJobExecutions,
     BatchJobParameters,
     BatchScheduleList,
@@ -120,7 +120,7 @@ import { BatchJobParameters } from './batch-job-parameters';
                       class="inline"
                       [date]="execution.startTime ?? execution.createTime"
                     />
-                    @let duration = execution.durationMillis | batchDuration;
+                    @let duration = execution.durationMillis | duration;
                     @if (duration) {
                       <span class="text-muted-foreground">
                         {{ duration }}

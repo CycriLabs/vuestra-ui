@@ -9,7 +9,8 @@ import {
   templateColumn,
 } from '@vuestra/components/table';
 import { TranslocoDirective } from '@vuestra/core/i18n';
-import { BatchDurationPipe, BatchStatusTag } from '../shared';
+import { DurationPipe } from '@vuestra/core/l10n';
+import { BatchStatusTag } from '../shared';
 import { BatchExecutionFailure } from './batch-execution-failure';
 
 const I18N = 'batches.sec-execution-detail';
@@ -31,7 +32,7 @@ function countColumn(
 @Component({
   selector: 'batch-execution-steps',
   imports: [
-    BatchDurationPipe,
+    DurationPipe,
     BatchExecutionFailure,
     BatchStatusTag,
     CellDef,
@@ -60,7 +61,7 @@ function countColumn(
       </ng-template>
       <ng-template let-step vxCellDef="duration">
         <span class="whitespace-nowrap tabular-nums">
-          {{ step.durationMillis | batchDuration }}
+          {{ step.durationMillis | duration }}
         </span>
       </ng-template>
       <ng-template let-step vxRowDetailDef>

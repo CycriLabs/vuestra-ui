@@ -18,12 +18,9 @@ import {
 } from '@vuestra/components/table';
 import { injectQuery } from '@vuestra/core/http';
 import { TranslocoDirective } from '@vuestra/core/i18n';
+import { DurationPipe } from '@vuestra/core/l10n';
 import { lastValueFrom } from 'rxjs';
-import {
-  BatchDurationPipe,
-  BatchStatusTag,
-  refetchWhileRunning,
-} from '../shared';
+import { BatchStatusTag, refetchWhileRunning } from '../shared';
 
 const I18N = 'batches.sec-job-detail';
 
@@ -35,7 +32,7 @@ export const RECENT_EXECUTIONS = 10;
   selector: 'batch-job-executions',
   imports: [
     ApiErrorBox,
-    BatchDurationPipe,
+    DurationPipe,
     BatchStatusTag,
     CellDef,
     DataTable,
@@ -80,7 +77,7 @@ export const RECENT_EXECUTIONS = 10;
           </ng-template>
           <ng-template let-execution vxCellDef="duration">
             <span class="whitespace-nowrap tabular-nums">
-              {{ execution.durationMillis | batchDuration }}
+              {{ execution.durationMillis | duration }}
             </span>
           </ng-template>
           <ng-template let-execution vxCellDef="status">

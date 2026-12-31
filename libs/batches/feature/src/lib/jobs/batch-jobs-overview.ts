@@ -20,10 +20,10 @@ import {
 } from '@vuestra/components/table';
 import { injectQuery, QueryClient } from '@vuestra/core/http';
 import { TranslocoDirective, TranslocoService } from '@vuestra/core/i18n';
+import { DurationPipe } from '@vuestra/core/l10n';
 import { lastValueFrom } from 'rxjs';
 import {
   batchErrorMessage,
-  BatchDurationPipe,
   BatchStatusTag,
   refetchWhileRunning,
 } from '../shared';
@@ -38,7 +38,7 @@ const I18N = 'batches.sec-jobs';
 @Component({
   selector: 'batch-jobs-overview',
   imports: [
-    BatchDurationPipe,
+    DurationPipe,
     BatchStatusTag,
     Button,
     CardImports,
@@ -140,7 +140,7 @@ const I18N = 'batches.sec-jobs';
                       class="inline"
                       [date]="execution.startTime ?? execution.createTime"
                     />
-                    @let duration = execution.durationMillis | batchDuration;
+                    @let duration = execution.durationMillis | duration;
                     @if (duration) {
                       · {{ duration }}
                     }
