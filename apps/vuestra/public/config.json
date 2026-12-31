@@ -10,7 +10,7 @@
     "refetchOnWindowFocus": false
   },
   "auth": {
-    "iamServer": "http://localhost:8080",
+    "iamServer": "http://keycloak.localhost:8080",
     "clientId": "vuestra-ui",
     "realm": "vuestra",
     "forceLogin": false,
