@@ -15,12 +15,10 @@ import { TransactionDto } from '@vuestra/finances/api';
 import {
   ACCOUNT_TRANSACTIONS_KEYS,
   AccountTransactionsApiService,
-  BUDGETS_KEYS,
-  REPORTS_KEYS,
-  TRANSACTIONS_KEYS,
 } from '@vuestra/finances/data-access';
 import { injectReceiptErrors } from '../receipt-errors';
 import { RECEIPT_FILE_TYPES } from '../receipt-file-types';
+import { injectTransactionsReload } from '../transactions-reload';
 
 export interface AttachReceiptDialogData {
   transaction: TransactionDto;
@@ -61,7 +59,7 @@ export interface AttachReceiptDialogData {
 
           <p class="text-muted-foreground text-sm empty:hidden" role="status">
             @if (uploading()) {
-              {{ t('sec-attach-receipt.uploading') }}
+              {{ t('sec-transactions.reading-receipt') }}
             }
           </p>
         </div>
@@ -90,6 +88,7 @@ export class AttachReceiptDialog {
   private readonly dialogRef = inject<DialogRef<boolean>>(DialogRef);
   private readonly data = inject<AttachReceiptDialogData>(DIALOG_DATA);
   private readonly receiptErrors = injectReceiptErrors();
+  private readonly reload = injectTransactionsReload();
 
   protected readonly fileTypes = RECEIPT_FILE_TYPES;
   protected readonly files = signal<File[]>([]);
@@ -142,16 +141,5 @@ export class AttachReceiptDialog {
 
   onCancel() {
     this.dialogRef.close(false);
-  }
-
-  private reload() {
-    for (const queryKey of [
-      ACCOUNT_TRANSACTIONS_KEYS.all(),
-      TRANSACTIONS_KEYS.all(),
-      REPORTS_KEYS.all(),
-      BUDGETS_KEYS.all(),
-    ]) {
-      this.queryClient.invalidateQueries({ queryKey });
-    }
   }
 }

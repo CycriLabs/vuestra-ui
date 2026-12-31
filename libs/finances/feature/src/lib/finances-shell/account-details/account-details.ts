@@ -403,16 +403,12 @@ export class AccountDetails {
       .subscribe(() => this.refresh());
   }
 
+  /** The dialog reloads the transactions, also when it is cancelled. */
   addReceipt() {
-    this.dialogService
-      .open<boolean, CreateReceiptTransactionDialogData>(
-        CreateReceiptTransactionDialog,
-        {
-          data: { entity: this.entity() },
-        }
-      )
-      .closed.pipe(truthy())
-      .subscribe(() => this.refresh());
+    this.dialogService.open<boolean, CreateReceiptTransactionDialogData>(
+      CreateReceiptTransactionDialog,
+      { data: { entity: this.entity() } }
+    );
   }
 
   onValuationsChanged() {

@@ -1,5 +1,11 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { form, FormField, required, submit } from '@angular/forms/signals';
+import {
+  disabled,
+  form,
+  FormField,
+  required,
+  submit,
+} from '@angular/forms/signals';
 import { createPayload } from '@vuestra/backend/api';
 import { Button } from '@vuestra/components/button';
 import { CollectionSelectComponent } from '@vuestra/components/collection-select';
@@ -11,6 +17,7 @@ import {
 import { FileUpload } from '@vuestra/components/file-upload';
 import { FormFieldImports } from '@vuestra/components/form-field';
 import { Icon } from '@vuestra/components/icon';
+import { LoadingButtonDirective } from '@vuestra/components/loading-button';
 import { ApiErrorBox } from '@vuestra/components/notification';
 import { SelectLabelDef, SelectOptionDef } from '@vuestra/components/select';
 import { ApiError } from '@vuestra/core/http';
@@ -19,7 +26,9 @@ import { AccountDto } from '@vuestra/finances/api';
 import { AccountTransactionsApiService } from '@vuestra/finances/data-access';
 import { AccountOption } from '@vuestra/finances/ui';
 import { lastValueFrom } from 'rxjs';
+import { injectReceiptErrors } from '../receipt-errors';
 import { RECEIPT_FILE_TYPES } from '../receipt-file-types';
+import { injectTransactionsReload } from '../transactions-reload';
 import { injectWritableAccountLoader } from '../writable-account-loader';
 
 export interface CreateReceiptTransactionDialogData {
@@ -37,6 +46,7 @@ export interface CreateReceiptTransactionDialogData {
     FileUpload,
     FormFieldImports,
     Icon,
+    LoadingButtonDirective,
     ApiErrorBox,
     SelectLabelDef,
     SelectOptionDef,
@@ -73,7 +83,18 @@ export interface CreateReceiptTransactionDialogData {
             </vx-collection-select>
           </vx-form-field>
 
-          <vx-file-upload [accept]="fileTypes" [(value)]="files" />
+          <vx-file-upload
+            [accept]="fileTypes"
+            [disabled]="uploading()"
+            [value]="files()"
+            (valueChange)="onFiles($event)"
+          />
+
+          <p class="text-muted-foreground text-sm empty:hidden" role="status">
+            @if (uploading()) {
+              {{ t('sec-transactions.reading-receipt') }}
+            }
+          </p>
         </div>
       </div>
 
@@ -81,7 +102,12 @@ export interface CreateReceiptTransactionDialogData {
         <button type="button" variant="outline" vx-button (click)="onCancel()">
           {{ t('dialog.cancel') }}
         </button>
-        <button type="submit" vx-button [disabled]="!file()">
+        <button
+          type="submit"
+          vx-button
+          [disabled]="!file() || uploading()"
+          [loading]="uploading()"
+        >
           <vx-icon>add</vx-icon>
           {{ t('dialog.create') }}
         </button>
@@ -94,6 +120,10 @@ export class CreateReceiptTransactionDialog {
   private readonly dialogRef = inject<DialogRef<boolean>>(DialogRef);
   private readonly data =
     inject<CreateReceiptTransactionDialogData>(DIALOG_DATA);
+  private readonly receiptErrors = injectReceiptErrors();
+  private readonly reload = injectTransactionsReload();
+
+  protected readonly uploading = signal(false);
 
   protected readonly formModel = signal<{
     account: AccountDto | null;
@@ -102,6 +132,7 @@ export class CreateReceiptTransactionDialog {
   });
   protected readonly form = form(this.formModel, schemaPath => {
     required(schemaPath.account);
+    disabled(schemaPath.account, () => this.uploading());
   });
 
   protected readonly accountLoader = injectWritableAccountLoader();
@@ -111,13 +142,19 @@ export class CreateReceiptTransactionDialog {
   protected readonly file = computed(() => this.files().at(0));
   protected readonly error = signal<ApiError | null>(null);
 
+  onFiles(files: File[]) {
+    this.files.set(files);
+    // it was about the file before
+    this.error.set(null);
+  }
+
   onCreate(event: Event) {
     event.preventDefault();
 
     submit(this.form, async f => {
       const formValue = f().value();
       const receipt = this.file();
-      if (!formValue.account || !receipt) {
+      if (!formValue.account || !receipt || this.uploading()) {
         return;
       }
 
@@ -133,14 +170,21 @@ export class CreateReceiptTransactionDialog {
         )
       );
 
+      this.uploading.set(true);
+      this.error.set(null);
       try {
+        // goes on when the dialog is cancelled: the backend may already have
+        // created the transaction, so the lists have to be reloaded anyway
         await lastValueFrom(
-          this.service.createReceipt(formValue.account.id, data)
+          this.service
+            .createReceipt(formValue.account.id, data)
+            .pipe(this.receiptErrors.upload())
         );
+        this.reload();
         this.dialogRef.close(true);
       } catch (err: unknown) {
         this.error.set(err as ApiError);
-        return;
+        this.uploading.set(false);
       }
     });
   }

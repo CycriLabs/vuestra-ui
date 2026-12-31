@@ -199,6 +199,7 @@
     "add-tag": "Tag hinzufügen",
     "remove-tag": "Tag {{name}} entfernen",
     "attach-receipt": "Beleg anhängen",
+    "reading-receipt": "Der Beleg wird ausgelesen. Das kann einen Moment dauern.",
     "change-category": "Kategorie ändern",
     "remove-category": "Kategorie entfernen"
   },
@@ -827,8 +828,7 @@
   },
   "sec-attach-receipt": {
     "title": "Beleg anhängen",
-    "attach": "Anhängen",
-    "uploading": "Der Beleg wird ausgelesen. Das kann einen Moment dauern."
+    "attach": "Anhängen"
   },
   "sec-receipt-transaction": {
     "title": "Transaktion aus Beleg erstellen",

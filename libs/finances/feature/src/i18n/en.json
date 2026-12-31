@@ -199,6 +199,7 @@
     "add-tag": "Add tag",
     "remove-tag": "Remove tag {{name}}",
     "attach-receipt": "Attach receipt",
+    "reading-receipt": "The receipt is being read. This can take a moment.",
     "change-category": "Change category",
     "remove-category": "Remove category"
   },
@@ -827,8 +828,7 @@
   },
   "sec-attach-receipt": {
     "title": "Attach a receipt",
-    "attach": "Attach",
-    "uploading": "The receipt is being read. This can take a moment."
+    "attach": "Attach"
   },
   "sec-receipt-transaction": {
     "title": "Create transaction from receipt",

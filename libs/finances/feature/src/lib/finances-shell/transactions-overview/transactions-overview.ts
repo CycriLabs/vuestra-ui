@@ -187,13 +187,11 @@ export class TransactionsOverview {
       .subscribe(() => this.refresh());
   }
 
+  /** The dialog reloads the transactions, also when it is cancelled. */
   addReceipt() {
-    this.dialogService
-      .open<boolean, CreateReceiptTransactionDialogData>(
-        CreateReceiptTransactionDialog
-      )
-      .closed.pipe(truthy())
-      .subscribe(() => this.refresh());
+    this.dialogService.open<boolean, CreateReceiptTransactionDialogData>(
+      CreateReceiptTransactionDialog
+    );
   }
 
   /** Reloads the balances of the accounts as well. */
