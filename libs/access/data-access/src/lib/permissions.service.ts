@@ -2,11 +2,10 @@ import { computed, inject, Service } from '@angular/core';
 import { RolePermission } from '@vuestra/access/api';
 import { AuthService } from '@vuestra/core/auth';
 import { injectQuery, QueryClient, queryOptions } from '@vuestra/core/http';
-import { milliseconds } from '@vuestra/core/time';
 import { lastValueFrom } from 'rxjs';
 import { ACCESS_KEYS, AccessApiService } from './access-api.service';
 
-const STALE_TIME_MS = milliseconds({ minutes: 5 });
+const STALE_TIME_MS = 5 * 60 * 1000;
 
 /**
  * The permissions the current user holds through their roles, loaded once the

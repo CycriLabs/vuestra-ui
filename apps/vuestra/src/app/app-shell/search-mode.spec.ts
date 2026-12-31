@@ -5,7 +5,8 @@ import {
   ProjectsApiService,
 } from '@vuestra/projects/data-access';
 import { of, throwError } from 'rxjs';
-import { combineSearches, SearchMode } from './search-mode';
+import { combineSearches } from './entity-search';
+import { SearchMode } from './search-mode';
 
 describe('SearchMode', () => {
   const website = {

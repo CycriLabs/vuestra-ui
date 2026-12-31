@@ -6,7 +6,6 @@ import {
   ProcessResponseDto,
 } from '@vuestra/backend/api';
 import { mutationOptions, QueryClient, queryOptions } from '@vuestra/core/http';
-import { milliseconds } from '@vuestra/core/time';
 import { CreatePersonDto, PersonDto } from '@vuestra/persons/api';
 import { lastValueFrom } from 'rxjs';
 import { PERSONS_KEYS, PersonsClient } from './persons-client';
@@ -14,7 +13,7 @@ import { PERSONS_KEYS, PersonsClient } from './persons-client';
 /**
  * Time in milliseconds before person data is considered stale.
  */
-const STALE_TIME_MS = milliseconds({ minutes: 5 });
+const STALE_TIME_MS = 5 * 60 * 1000;
 
 @Service()
 export class PersonsRepository {

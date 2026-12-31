@@ -1,13 +1,12 @@
 import { inject, Pipe, PipeTransform } from '@angular/core';
 import { TranslocoLocaleService } from '@jsverse/transloco-locale';
-import {
-  differenceInCalendarDays,
-  differenceInCalendarMonths,
-  differenceInCalendarYears,
-  differenceInHours,
-  differenceInMinutes,
-  parseISO,
-} from 'date-fns';
+// single functions, the main entry point adds all of date-fns to the bundle
+import { differenceInCalendarDays } from 'date-fns/differenceInCalendarDays';
+import { differenceInCalendarMonths } from 'date-fns/differenceInCalendarMonths';
+import { differenceInCalendarYears } from 'date-fns/differenceInCalendarYears';
+import { differenceInHours } from 'date-fns/differenceInHours';
+import { differenceInMinutes } from 'date-fns/differenceInMinutes';
+import { parseISO } from 'date-fns/parseISO';
 
 const formatters = new Map<string, Intl.RelativeTimeFormat>();
 
