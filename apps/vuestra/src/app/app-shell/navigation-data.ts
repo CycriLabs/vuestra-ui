@@ -199,6 +199,12 @@ export function createNavigationData(): Observable<NavigationData> {
           hidden: !user,
         },
         {
+          title: 'agent-sessions',
+          tooltip: 'sec-nav.tooltip-agent-sessions',
+          url: 'agent-sessions',
+          hidden: !user,
+        },
+        {
           title: 'service-desk',
           icon: 'group',
           type: 'divider',

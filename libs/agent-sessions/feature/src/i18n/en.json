@@ -1,0 +1,115 @@
+{
+  "title": "Agent sessions",
+  "overview": "Overview",
+  "session": "Session",
+  "description": "What AI agents did, why, and for which issue and pull request",
+  "image": "Image",
+  "count": "{{count}} sessions",
+  "countOne": "1 session",
+  "status": {
+    "RUNNING": "Running",
+    "COMPLETED": "Completed",
+    "FAILED": "Failed",
+    "CANCELLED": "Cancelled"
+  },
+  "columns": {
+    "title": "Title",
+    "role": "Role",
+    "repository": "Repository",
+    "branch": "Branch",
+    "links": "Links",
+    "status": "Status",
+    "start": "Start",
+    "duration": "Duration"
+  },
+  "filters": {
+    "label": "Filter sessions",
+    "search": "Title and handoff summary",
+    "searchPlaceholder": "Title or summary",
+    "repository": "Repository",
+    "repositoryPlaceholder": "Repository (owner/name)",
+    "branch": "Branch",
+    "branchPlaceholder": "Branch (exact name)",
+    "status": "Status",
+    "period": "Start",
+    "role": "Roles",
+    "link": "Issue or pull request",
+    "linkSearch": "Key, title or GitHub URL",
+    "linkLoading": "Searching…",
+    "linkNotFound": "No issue found. Paste the URL for GitHub.",
+    "linkError": "The search failed."
+  },
+  "links": {
+    "GITHUB_ISSUE": "GitHub issue",
+    "GITHUB_PULL_REQUEST": "GitHub pull request",
+    "unavailable": "Issue not available",
+    "more": "Show {{count}} more links"
+  },
+  "empty": {
+    "title": "No sessions yet",
+    "text": "Sessions appear here once a tool has stored them, or someone shares theirs with you."
+  },
+  "noMatches": {
+    "title": "No matching sessions",
+    "text": "No session matches all filters.",
+    "clear": "Clear filters"
+  },
+  "notFound": {
+    "title": "Session not found",
+    "text": "It does not exist, was deleted, or is not shared with you.",
+    "back": "Back to the sessions"
+  },
+  "details": {
+    "handoffSummary": "Handoff summary",
+    "noHandoffSummary": "The agent has not written a handoff summary.",
+    "share": "Share",
+    "delete": "Delete"
+  },
+  "metadata": {
+    "title": "Details",
+    "role": "Role",
+    "project": "Project",
+    "repository": "Repository",
+    "branch": "Branch",
+    "start": "Start",
+    "end": "End",
+    "duration": "Duration",
+    "tool": "Tool",
+    "model": "Model",
+    "externalId": "External ID",
+    "parent": "Started by",
+    "links": "Links",
+    "noLinks": "None",
+    "tokens": {
+      "title": "Tokens",
+      "none": "Unknown",
+      "input": "Input tokens",
+      "output": "Output tokens",
+      "cacheRead": "Cache read",
+      "cacheWrite": "Cache written"
+    }
+  },
+  "children": {
+    "title": "Child sessions",
+    "none": "There are no child sessions you can open.",
+    "more": "{{count}} more child sessions are not shown."
+  },
+  "files": {
+    "title": "Files",
+    "none": "This session has no files.",
+    "download": "Download {{name}}",
+    "downloadError": "The file could not be downloaded"
+  },
+  "share": {
+    "successTitle": "Session shared",
+    "success": "The access to the session was changed.",
+    "ownerConflict": "The new owner already has a session with the same external ID. Nothing was changed."
+  },
+  "delete": {
+    "title": "Delete session",
+    "message": "“{{title}}” and its files are deleted for good. This cannot be undone.",
+    "successTitle": "Session deleted",
+    "success": "“{{title}}” was deleted.",
+    "errorTitle": "The session could not be deleted"
+  }
+}

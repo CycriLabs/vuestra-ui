@@ -1,0 +1,115 @@
+{
+  "title": "Agent-Sessions",
+  "overview": "Übersicht",
+  "session": "Session",
+  "description": "Was KI-Agenten getan haben, warum, und für welche Aufgabe und welchen Pull Request",
+  "image": "Bild",
+  "count": "{{count}} Sessions",
+  "countOne": "1 Session",
+  "status": {
+    "RUNNING": "Läuft",
+    "COMPLETED": "Abgeschlossen",
+    "FAILED": "Fehlgeschlagen",
+    "CANCELLED": "Abgebrochen"
+  },
+  "columns": {
+    "title": "Titel",
+    "role": "Rolle",
+    "repository": "Repository",
+    "branch": "Branch",
+    "links": "Links",
+    "status": "Status",
+    "start": "Start",
+    "duration": "Dauer"
+  },
+  "filters": {
+    "label": "Sessions filtern",
+    "search": "Titel und Übergabe",
+    "searchPlaceholder": "Titel oder Übergabe",
+    "repository": "Repository",
+    "repositoryPlaceholder": "Repository (Besitzer/Name)",
+    "branch": "Branch",
+    "branchPlaceholder": "Branch (genauer Name)",
+    "status": "Status",
+    "period": "Start",
+    "role": "Rollen",
+    "link": "Aufgabe oder Pull Request",
+    "linkSearch": "Schlüssel, Titel oder GitHub-URL",
+    "linkLoading": "Suche läuft…",
+    "linkNotFound": "Keine Aufgabe gefunden. Für GitHub die URL einfügen.",
+    "linkError": "Die Suche ist fehlgeschlagen."
+  },
+  "links": {
+    "GITHUB_ISSUE": "GitHub-Issue",
+    "GITHUB_PULL_REQUEST": "GitHub-Pull-Request",
+    "unavailable": "Aufgabe nicht verfügbar",
+    "more": "{{count}} weitere Links anzeigen"
+  },
+  "empty": {
+    "title": "Noch keine Sessions",
+    "text": "Sessions erscheinen hier, sobald ein Tool sie speichert oder jemand sie mit Ihnen teilt."
+  },
+  "noMatches": {
+    "title": "Keine passenden Sessions",
+    "text": "Keine Session erfüllt alle Filter.",
+    "clear": "Filter zurücksetzen"
+  },
+  "notFound": {
+    "title": "Session nicht gefunden",
+    "text": "Sie existiert nicht, wurde gelöscht oder ist nicht mit Ihnen geteilt.",
+    "back": "Zurück zu den Sessions"
+  },
+  "details": {
+    "handoffSummary": "Übergabe",
+    "noHandoffSummary": "Der Agent hat keine Übergabe geschrieben.",
+    "share": "Teilen",
+    "delete": "Löschen"
+  },
+  "metadata": {
+    "title": "Details",
+    "role": "Rolle",
+    "project": "Projekt",
+    "repository": "Repository",
+    "branch": "Branch",
+    "start": "Start",
+    "end": "Ende",
+    "duration": "Dauer",
+    "tool": "Tool",
+    "model": "Modell",
+    "externalId": "Externe ID",
+    "parent": "Gestartet von",
+    "links": "Links",
+    "noLinks": "Keine",
+    "tokens": {
+      "title": "Tokens",
+      "none": "Unbekannt",
+      "input": "Eingabe-Tokens",
+      "output": "Ausgabe-Tokens",
+      "cacheRead": "Cache gelesen",
+      "cacheWrite": "Cache geschrieben"
+    }
+  },
+  "children": {
+    "title": "Untergeordnete Sessions",
+    "none": "Es gibt keine untergeordneten Sessions, die Sie öffnen können.",
+    "more": "{{count}} weitere untergeordnete Sessions werden nicht angezeigt."
+  },
+  "files": {
+    "title": "Dateien",
+    "none": "Diese Session hat keine Dateien.",
+    "download": "{{name}} herunterladen",
+    "downloadError": "Die Datei konnte nicht heruntergeladen werden"
+  },
+  "share": {
+    "successTitle": "Session geteilt",
+    "success": "Der Zugriff auf die Session wurde geändert.",
+    "ownerConflict": "Der neue Besitzer hat bereits eine Session mit derselben externen ID. Es wurde nichts geändert."
+  },
+  "delete": {
+    "title": "Session löschen",
+    "message": "„{{title}}“ und alle Dateien der Session werden endgültig gelöscht. Das lässt sich nicht rückgängig machen.",
+    "successTitle": "Session gelöscht",
+    "success": "„{{title}}“ wurde gelöscht.",
+    "errorTitle": "Die Session konnte nicht gelöscht werden"
+  }
+}

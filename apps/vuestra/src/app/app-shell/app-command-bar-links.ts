@@ -55,6 +55,9 @@ import { TranslocoDirective } from '@vuestra/core/i18n';
           <a routerLink="/issues" variant="outline" vx-button>
             {{ t('issues') }}
           </a>
+          <a routerLink="/agent-sessions" variant="outline" vx-button>
+            {{ t('agent-sessions') }}
+          </a>
 
           <div class="text-muted-foreground text-xs uppercase">
             {{ t('notes') }}

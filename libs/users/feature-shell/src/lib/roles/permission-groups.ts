@@ -4,6 +4,7 @@ import { PermissionDefinitionDto, RolePermission } from '@vuestra/access/api';
 const PERMISSION_LABELS: Record<RolePermission, string> = {
   'access.roles.manage': 'permission.rolesManage',
   'accounting.accounts.create': 'permission.accountsCreate',
+  'agent-sessions.create': 'permission.agentSessionsCreate',
   'ai-nexus.chat.create': 'permission.chatCreate',
   'ai-nexus.receipts.parse': 'permission.receiptsParse',
   'issues.create': 'permission.issuesCreate',
@@ -14,6 +15,7 @@ const PERMISSION_LABELS: Record<RolePermission, string> = {
 const MODULE_LABELS: Record<string, string> = {
   access: 'module.access',
   accounting: 'module.accounting',
+  'agent-sessions': 'module.agentSessions',
   'ai-nexus': 'module.aiNexus',
   blog: 'module.blog',
   projects: 'module.projects',

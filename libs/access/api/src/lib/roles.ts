@@ -5,6 +5,7 @@
 export type RolePermission =
   | 'access.roles.manage'
   | 'accounting.accounts.create'
+  | 'agent-sessions.create'
   | 'ai-nexus.chat.create'
   | 'ai-nexus.receipts.parse'
   | 'issues.create'

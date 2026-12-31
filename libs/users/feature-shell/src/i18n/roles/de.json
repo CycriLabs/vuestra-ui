@@ -45,6 +45,7 @@
   "module": {
     "access": "Zugriff",
     "accounting": "Finanzen",
+    "agentSessions": "Agent-Sessions",
     "aiNexus": "KI",
     "blog": "Blog",
     "projects": "Projekte"
@@ -52,6 +53,7 @@
   "permission": {
     "rolesManage": "Rollen verwalten",
     "accountsCreate": "Konten erstellen",
+    "agentSessionsCreate": "Agent-Sessions speichern",
     "chatCreate": "KI-Chat verwenden",
     "receiptsParse": "Belege mit KI auslesen",
     "issuesCreate": "Aufgaben erstellen",
