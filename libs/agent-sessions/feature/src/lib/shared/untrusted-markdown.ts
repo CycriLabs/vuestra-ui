@@ -6,19 +6,59 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import { TranslocoPipe } from '@vuestra/core/i18n';
-import { untrustedMarkdownToHtml } from './untrusted-html';
+import { Marked, Renderer, Token } from 'marked';
 
-/** Pure, so the Markdown is only converted when it changes. */
+const NEW_TAB = 'target="_blank" rel="noopener noreferrer"';
+
+/**
+ * Converts Markdown without anything that loads on its own. The result still
+ * has to pass the sanitizer of Angular, which removes unsafe links but keeps
+ * images; binding it to `innerHTML` does that.
+ */
 @Pipe({ name: 'untrustedMarkdownToHtml' })
 class UntrustedMarkdownToHtml implements PipeTransform {
   transform(markdown: string, imageLabel: string): string {
-    return untrustedMarkdownToHtml(markdown, imageLabel);
+    return new Marked({
+      // without these tokens, HTML is text like any other and gets escaped
+      tokenizer: { html: () => undefined, tag: () => undefined },
+      walkTokens: token => replaceImages(token, imageLabel),
+      renderer: {
+        link(token) {
+          const link = Renderer.prototype.link.call(this, token);
+          return link.replace('<a ', `<a ${NEW_TAB} `);
+        },
+        // the sanitizer removes form fields, but the state must stay readable
+        checkbox: ({ checked }) => (checked ? '☑ ' : '☐ '),
+      },
+    }).parse(markdown, { async: false });
+  }
+}
+
+/** Turns images into links, and into text inside of a link. */
+function replaceImages(token: Token, label: string) {
+  const textOf = ({ text, href }: Token & { text?: string; href?: string }) =>
+    `${label}: ${text || href}`;
+  if (token.type === 'image') {
+    const text = textOf(token);
+    const tokens = [{ type: 'text', raw: text, text }];
+    Object.assign(token, { type: 'link', tokens });
+  } else if (token.type === 'link') {
+    token.tokens
+      ?.filter(({ type }) => type === 'image')
+      .forEach(image =>
+        Object.assign(image, {
+          type: 'text',
+          text: textOf(image),
+          tokens: undefined,
+        })
+      );
   }
 }
 
 /**
  * Shows Markdown that was not written by a user, e.g. by an agent. It runs no
- * scripts and sends no request to other servers: images are shown as links.
+ * scripts and sends no request to other servers: images are shown as links,
+ * and HTML as text.
  *
  * @example
  * <untrusted-markdown [content]="session.handoffSummary" />
@@ -61,8 +101,7 @@ class UntrustedMarkdownToHtml implements PipeTransform {
       ol,
       pre,
       blockquote,
-      table,
-      details {
+      table {
         margin: 0.5rem 0;
       }
       ul {
