@@ -1062,6 +1062,8 @@
   "sec-account-details": {
     "not-found": "Account not found",
     "not-found-description": "It does not exist or is not shared with you.",
+    "back": "Back to the accounts",
+    "retry": "Retry",
     "share": "Share",
     "shared": "Account shared",
     "shared-message": "Owner, visibility and permissions have been saved.",
