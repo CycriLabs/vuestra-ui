@@ -92,7 +92,7 @@ import { FilterOption, filterSummary } from './filter-chip-menu';
               [attr.aria-label]="'filterChip.search' | transloco"
               [placeholder]="'filterChip.search' | transloco"
               [(value)]="query"
-              (keydown.escape)="close(true)"
+              (keydown.escape)="$event.stopPropagation(); close(true)"
               (keydown.tab)="close()"
             />
           </div>

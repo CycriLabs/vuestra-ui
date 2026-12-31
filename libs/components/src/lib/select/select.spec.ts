@@ -174,6 +174,21 @@ describe('Select', () => {
     expect(host.value()).toBeNull();
   });
 
+  it('closes on Escape in the search and keeps the key from the page', async () => {
+    const onWindow = vi.fn();
+    window.addEventListener('keydown', onWindow);
+
+    await open();
+    searchInput()?.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })
+    );
+    await fixture.whenStable();
+    window.removeEventListener('keydown', onWindow);
+
+    expect(host.expanded()).toBe(false);
+    expect(onWindow).not.toHaveBeenCalled();
+  });
+
   it('filters options by the search query', async () => {
     await open();
     const input = searchInput();

@@ -87,8 +87,12 @@ describe('InteractiveInput', () => {
     const { host, display, editor, key } = await create();
     await key(display(), ' ');
 
+    const onWindow = vi.fn();
+    window.addEventListener('keydown', onWindow);
     editor()!.value = 'Intranet';
     await key(editor()!, 'Escape');
+    window.removeEventListener('keydown', onWindow);
+    expect(onWindow).not.toHaveBeenCalled();
 
     expect(host.saved).toEqual([]);
     expect(editor()).toBeNull();

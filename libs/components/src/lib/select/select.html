@@ -105,7 +105,7 @@
           [placeholder]="searchPlaceholder()"
           [(value)]="query"
           (input)="onQueryInput()"
-          (keydown.escape)="close(true)"
+          (keydown.escape)="$event.stopPropagation(); close(true)"
           (keydown.tab)="close()"
         />
       </div>

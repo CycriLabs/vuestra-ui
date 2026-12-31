@@ -6,11 +6,11 @@ import { SettingsSidebar } from './settings-sidebar';
 
 describe('SettingsSidebar', () => {
   let openDialogs: unknown[];
-  let popup: HTMLElement;
+  let element: HTMLElement;
 
   function setup() {
     openDialogs = [];
-    popup = document.body.appendChild(document.createElement('div'));
+    element = document.body.appendChild(document.createElement('div'));
     TestBed.configureTestingModule({
       imports: [
         SettingsSidebar,
@@ -26,7 +26,7 @@ describe('SettingsSidebar', () => {
   }
 
   function press(init: KeyboardEventInit = {}) {
-    popup.dispatchEvent(
+    element.dispatchEvent(
       new KeyboardEvent('keydown', {
         key: 'Escape',
         bubbles: true,
@@ -36,7 +36,7 @@ describe('SettingsSidebar', () => {
     );
   }
 
-  afterEach(() => popup.remove());
+  afterEach(() => element.remove());
 
   it('goes back to Finances on Escape', () => {
     const navigate = setup();
@@ -46,28 +46,17 @@ describe('SettingsSidebar', () => {
     expect(navigate).toHaveBeenCalledWith(['finances']);
   });
 
-  it.each(['dialog', 'menu', 'listbox', 'grid'])(
-    'stays while a %s is open',
-    role => {
+  it.each(['stopPropagation', 'preventDefault'] as const)(
+    'stays if a popup used the key (%s)',
+    method => {
       const navigate = setup();
-      popup.className = 'cdk-overlay-pane';
-      popup.innerHTML = `<div role="${role}"></div>`;
+      element.addEventListener('keydown', event => event[method]());
 
       press();
 
       expect(navigate).not.toHaveBeenCalled();
     }
   );
-
-  it('leaves in spite of a tooltip', () => {
-    const navigate = setup();
-    popup.className = 'cdk-overlay-pane';
-    popup.innerHTML = '<div role="tooltip"></div>';
-
-    press();
-
-    expect(navigate).toHaveBeenCalled();
-  });
 
   it('stays if a dialog is open', () => {
     const navigate = setup();
@@ -78,29 +67,10 @@ describe('SettingsSidebar', () => {
     expect(navigate).not.toHaveBeenCalled();
   });
 
-  it('leaves if the focused element stops the key, like a menu trigger', () => {
-    const navigate = setup();
-    popup.addEventListener('keydown', event => event.stopPropagation());
-
-    press();
-
-    expect(navigate).toHaveBeenCalled();
-  });
-
-  it('stays while the key is held down and on other keys', () => {
+  it('stays while the key is held down', () => {
     const navigate = setup();
 
     press({ repeat: true });
-    press({ key: 'Enter' });
-
-    expect(navigate).not.toHaveBeenCalled();
-  });
-
-  it('no longer listens once it is destroyed', () => {
-    const navigate = setup();
-    TestBed.resetTestingModule();
-
-    press();
 
     expect(navigate).not.toHaveBeenCalled();
   });

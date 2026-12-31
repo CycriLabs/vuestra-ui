@@ -109,6 +109,25 @@ describe('FilterChipSearch', () => {
     expect(popup()?.textContent).toContain('No matches');
   });
 
+  it('closes on Escape and keeps the key from the page', async () => {
+    const { fixture, chip } = await create();
+    const onWindow = vi.fn();
+    window.addEventListener('keydown', onWindow);
+
+    chip.click();
+    await fixture.whenStable();
+    popup()
+      ?.querySelector('input')
+      ?.dispatchEvent(
+        new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })
+      );
+    await fixture.whenStable();
+    window.removeEventListener('keydown', onWindow);
+
+    expect(popup()).toBeNull();
+    expect(onWindow).not.toHaveBeenCalled();
+  });
+
   it('picks several options and keeps those hidden by the search', async () => {
     const { fixture, host, chip } = await create();
 

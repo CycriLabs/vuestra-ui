@@ -1,17 +1,10 @@
-import { Component, DestroyRef, DOCUMENT, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { Dialog } from '@vuestra/components/dialog';
 import { Icon } from '@vuestra/components/icon';
 import { KbdComponent } from '@vuestra/components/kbd';
 import { ListImports } from '@vuestra/components/list';
 import { TranslocoDirective } from '@vuestra/core/i18n';
-
-/**
- * What closes on Escape: popups and the app sidebar as an off-canvas panel.
- * Tooltips and toasts don't count.
- */
-const OPEN_POPUP =
-  '.cdk-overlay-pane :is([role="dialog"], [role="menu"], [role="listbox"], [role="grid"]), [aria-modal="true"]';
 
 @Component({
   selector: 'settings-sidebar',
@@ -91,29 +84,23 @@ const OPEN_POPUP =
       </section>
     </ng-container>
   `,
+  host: {
+    '(window:keydown.escape)': 'onEscape($event)',
+  },
 })
 export class SettingsSidebar {
   private readonly router = inject(Router);
   private readonly dialogService = inject(Dialog);
-  private readonly document = inject(DOCUMENT);
 
-  constructor() {
-    // Runs in the capture phase, before a popup closes on the same key. Menu
-    // triggers also stop the event, even while their menu is closed.
-    const onKeydown = (event: KeyboardEvent) => this.onKeydown(event);
-    this.document.addEventListener('keydown', onKeydown, { capture: true });
-    inject(DestroyRef).onDestroy(() =>
-      this.document.removeEventListener('keydown', onKeydown, { capture: true })
-    );
-  }
-
-  /** Leaves the settings on Escape, unless the key closes something. */
-  private onKeydown(event: KeyboardEvent) {
+  /**
+   * Leaves the settings. Popups that close on Escape stop the event, so it
+   * doesn't get here. Dialogs ignore the key, but must not be left with it.
+   */
+  protected onEscape(event: Event) {
     if (
-      event.key !== 'Escape' ||
-      event.repeat ||
-      this.dialogService.openDialogs.length > 0 ||
-      this.document.querySelector(OPEN_POPUP)
+      event.defaultPrevented ||
+      (event as KeyboardEvent).repeat ||
+      this.dialogService.openDialogs.length > 0
     ) {
       return;
     }

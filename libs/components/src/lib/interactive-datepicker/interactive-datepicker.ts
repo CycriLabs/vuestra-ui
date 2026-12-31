@@ -114,7 +114,7 @@ export const interactiveDatepickerTriggerVariants = cva(
         [attr.aria-label]="placeholder()"
         [class]="popupClass"
         [id]="popupId"
-        (keydown.escape)="close(true)"
+        (keydown.escape)="$event.stopPropagation(); close(true)"
       >
         <vx-date-picker-calendar
           [max]="max() ?? null"

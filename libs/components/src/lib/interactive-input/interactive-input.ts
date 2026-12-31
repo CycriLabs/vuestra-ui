@@ -42,7 +42,7 @@ let nextId = 0;
         [value]="value() ?? ''"
         (clickOutside)="resetSelectMode()"
         (keydown.enter)="onSubmit($event)"
-        (keydown.escape)="resetSelectMode(true)"
+        (keydown.escape)="$event.stopPropagation(); resetSelectMode(true)"
       />
     } @else {
       <span

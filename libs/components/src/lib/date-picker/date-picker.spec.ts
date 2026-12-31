@@ -160,10 +160,14 @@ describe('DatePicker', () => {
     await fixture.whenStable();
     expect(popup()).not.toBeNull();
 
+    const onWindow = vi.fn();
+    window.addEventListener('keydown', onWindow);
     cell('2026-10-15').dispatchEvent(
       new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })
     );
     await fixture.whenStable();
+    window.removeEventListener('keydown', onWindow);
+    expect(onWindow).not.toHaveBeenCalled();
     expect(popup()).toBeNull();
     expect(document.activeElement).toBe(picker('toggle'));
   });

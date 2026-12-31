@@ -88,7 +88,7 @@ let nextId = 0;
         role="dialog"
         [attr.aria-label]="'table.columns' | transloco"
         [id]="popupId"
-        (keydown.escape)="close(true)"
+        (keydown.escape)="$event.stopPropagation(); close(true)"
       >
         <ul
           cdkDropList

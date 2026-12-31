@@ -61,7 +61,7 @@
     [attr.aria-label]="ariaLabel() || shownPlaceholder()"
     [class]="popupClass"
     [id]="popupId"
-    (keydown.escape)="close(true)"
+    (keydown.escape)="$event.stopPropagation(); close(true)"
   >
     @if (hasDate()) {
     <vx-date-picker-calendar
