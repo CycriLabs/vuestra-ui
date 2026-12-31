@@ -44,9 +44,8 @@ import { DemoComponents } from '../../../../components/demo-components';
 
       <demo-section id="client" title="Client">
         <p class="mb-3 text-sm">
-          The client gets the trimmed query after typing pauses
-          (<code>COMMAND_SEARCH_DEBOUNCE_MS</code>, 150 ms) and returns the
-          results in the order to show them. Results are grouped by
+          The client gets the trimmed query after typing pauses (150 ms) and
+          returns the results in the order to show them. Results are grouped by
           <code>group</code>; a result either navigates to its
           <code>url</code> or calls <code>run</code>.
         </p>

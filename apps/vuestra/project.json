@@ -46,8 +46,8 @@
             {
               "type": "bundle",
               "name": "main",
-              "maximumWarning": "900kb",
-              "maximumError": "1000kb"
+              "maximumWarning": "800kb",
+              "maximumError": "900kb"
             }
           ],
           "outputHashing": "all"
