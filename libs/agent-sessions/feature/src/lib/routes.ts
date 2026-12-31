@@ -18,11 +18,25 @@ export const routes = [
     children: [
       {
         path: `:${PATH_PARAM_SESSION_ID}`,
-        loadComponent: () =>
-          import('./session-details/session-details').then(
-            m => m.SessionDetails
-          ),
         title: 'agentSessions.session',
+        children: [
+          {
+            path: 'transcript',
+            loadComponent: () =>
+              import('./transcript/session-transcript').then(
+                m => m.SessionTranscript
+              ),
+            title: 'agentSessions.transcript.title',
+          },
+          {
+            path: '',
+            pathMatch: 'full',
+            loadComponent: () =>
+              import('./session-details/session-details').then(
+                m => m.SessionDetails
+              ),
+          },
+        ],
       },
       {
         path: '',
