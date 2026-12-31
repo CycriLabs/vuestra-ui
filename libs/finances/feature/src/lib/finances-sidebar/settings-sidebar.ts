@@ -1,10 +1,17 @@
-import { Component, inject } from '@angular/core';
+import { Component, DestroyRef, DOCUMENT, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { Dialog } from '@vuestra/components/dialog';
 import { Icon } from '@vuestra/components/icon';
 import { KbdComponent } from '@vuestra/components/kbd';
 import { ListImports } from '@vuestra/components/list';
 import { TranslocoDirective } from '@vuestra/core/i18n';
+
+/**
+ * What closes on Escape: popups and the app sidebar as an off-canvas panel.
+ * Tooltips and toasts don't count.
+ */
+const OPEN_POPUP =
+  '.cdk-overlay-pane :is([role="dialog"], [role="menu"], [role="listbox"], [role="grid"]), [aria-modal="true"]';
 
 @Component({
   selector: 'settings-sidebar',
@@ -84,18 +91,30 @@ import { TranslocoDirective } from '@vuestra/core/i18n';
       </section>
     </ng-container>
   `,
-  host: {
-    '(window:keyup.esc)': 'handleKeyEvent()',
-  },
 })
 export class SettingsSidebar {
   private readonly router = inject(Router);
   private readonly dialogService = inject(Dialog);
+  private readonly document = inject(DOCUMENT);
 
-  handleKeyEvent() {
-    // the settings view heavily works with dialogs; if a dialog is open,
-    // we do not want to leave via ESC key
-    if (this.dialogService.openDialogs.length > 0) {
+  constructor() {
+    // Runs in the capture phase, before a popup closes on the same key. Menu
+    // triggers also stop the event, even while their menu is closed.
+    const onKeydown = (event: KeyboardEvent) => this.onKeydown(event);
+    this.document.addEventListener('keydown', onKeydown, { capture: true });
+    inject(DestroyRef).onDestroy(() =>
+      this.document.removeEventListener('keydown', onKeydown, { capture: true })
+    );
+  }
+
+  /** Leaves the settings on Escape, unless the key closes something. */
+  private onKeydown(event: KeyboardEvent) {
+    if (
+      event.key !== 'Escape' ||
+      event.repeat ||
+      this.dialogService.openDialogs.length > 0 ||
+      this.document.querySelector(OPEN_POPUP)
+    ) {
       return;
     }
     this.router.navigate(['finances']);
