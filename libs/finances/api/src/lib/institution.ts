@@ -4,7 +4,7 @@ export interface InstitutionDto {
   id: string;
   name: string;
   color: string;
-  iconUrl: string;
+  iconUrl?: string | null;
   type: InstitutionType;
   creator: string;
   created: string;
