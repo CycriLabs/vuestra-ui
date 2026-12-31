@@ -29,6 +29,8 @@
     "keepOwner": "Eigentümer beibehalten",
     "newOwner": "Neuer Eigentümer",
     "previousOwner": "{{name}} kann es danach weiterhin verwalten.",
+    "youManage": "Sie können es danach weiterhin verwalten.",
+    "ownEntryChanged": "Die Änderung an Ihrer eigenen Berechtigung bleibt erhalten. Dadurch können Sie es danach möglicherweise nicht mehr verwalten.",
     "sharedWith": "Geteilt mit",
     "notShared": "Noch mit niemandem geteilt.",
     "add": "Person oder Organisation hinzufügen",

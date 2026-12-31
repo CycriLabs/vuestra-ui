@@ -44,6 +44,76 @@ export function withEntry(
     : [...entries, { principal, permission }];
 }
 
+function permissionOf(
+  entries: readonly AclEntryDto[],
+  principal: PrincipalDto
+): Permission | undefined {
+  return entries.find(entry => isSamePrincipal(entry.principal, principal))
+    ?.permission;
+}
+
+/** Whether the user added, changed or removed the entry of the principal. */
+function entryChanged(
+  access: AccessDto,
+  draft: ShareDraft,
+  principal: PrincipalDto
+): boolean {
+  return (
+    permissionOf(access.entries, principal) !==
+    permissionOf(draft.entries, principal)
+  );
+}
+
+/**
+ * Whether the draft lets the principal manage the entity if the backend adds a
+ * `MANAGE` entry for them: a change of the user wins over that entry.
+ */
+export function keepsManage(
+  access: AccessDto,
+  draft: ShareDraft,
+  principal: PrincipalDto
+): boolean {
+  return (
+    !entryChanged(access, draft, principal) ||
+    permissionOf(draft.entries, principal) === 'MANAGE'
+  );
+}
+
+/**
+ * Applies the changes the draft makes to `access` to the `latest` access, e.g.
+ * the one after a transfer: what the user changed wins, anything else is taken
+ * from `latest`.
+ */
+export function rebase(
+  access: AccessDto,
+  latest: AccessDto,
+  draft: ShareDraft
+): ShareDraft {
+  const kept = draft.entries.flatMap(entry => {
+    if (entryChanged(access, draft, entry.principal)) {
+      return [entry];
+    }
+    return latest.entries.filter(other =>
+      isSamePrincipal(other.principal, entry.principal)
+    );
+  });
+  const added = latest.entries.filter(
+    ({ principal }) =>
+      !permissionOf(draft.entries, principal) &&
+      !entryChanged(access, draft, principal)
+  );
+  return {
+    owner: isSamePrincipal(access.owner, draft.owner)
+      ? (latest.owner ?? null)
+      : draft.owner,
+    visibility:
+      access.visibility === draft.visibility
+        ? latest.visibility
+        : draft.visibility,
+    entries: [...kept, ...added],
+  };
+}
+
 /** Whether the owner is to be transferred. */
 export function ownerChanged(access: AccessDto, draft: ShareDraft): boolean {
   return !!draft.owner && !isSamePrincipal(access.owner, draft.owner);
