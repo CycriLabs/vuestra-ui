@@ -15,6 +15,7 @@ import {
   DiscardDraftTransactionDto,
   TransactionDto,
   TransactionReceiptDto,
+  UpdateDraftTransactionDto,
   UpdateTransactionDto,
 } from '@vuestra/finances/api';
 import { map, Observable } from 'rxjs';
@@ -104,6 +105,18 @@ export class AccountTransactionsApiService {
         ProcessResponseDto<TransactionDto>,
         ProcessRequestDto<ApplyDraftTransactionDto>
       >(AccountsApi.COMMAND_ACCOUNT_APPLY_DRAFT_TRANSACTION, { value: payload }, { path: { id: accountId } })
+      .pipe(map(response => response.data));
+  }
+
+  updateDraftTransaction(
+    accountId: string,
+    payload: ProcessRequestDto<UpdateDraftTransactionDto>
+  ): Observable<TransactionDto> {
+    return this.rb
+      .post<
+        ProcessResponseDto<TransactionDto>,
+        ProcessRequestDto<UpdateDraftTransactionDto>
+      >(AccountsApi.COMMAND_ACCOUNT_UPDATE_DRAFT_TRANSACTION, { value: payload }, { path: { id: accountId } })
       .pipe(map(response => response.data));
   }
 

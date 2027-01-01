@@ -1,20 +1,29 @@
 import {
+  afterNextRender,
   Component,
   computed,
   inject,
+  Injector,
   input,
   output,
   signal,
 } from '@angular/core';
+import { FormField, submit } from '@angular/forms/signals';
 import { includesPermission } from '@vuestra/access/api';
 import { createPayload } from '@vuestra/backend/api';
 import { Tag } from '@vuestra/components/tag';
 import { Button } from '@vuestra/components/button';
 import { DatePicker } from '@vuestra/components/date-picker';
-import { FormFieldImports } from '@vuestra/components/form-field';
+import {
+  focusFirstInvalidField,
+  FormFieldImports,
+} from '@vuestra/components/form-field';
 import { Icon } from '@vuestra/components/icon';
 import { Input } from '@vuestra/components/input';
+import { LoadingButtonDirective } from '@vuestra/components/loading-button';
+import { NotificationBox } from '@vuestra/components/notification';
 import { Select, SelectLabelDef } from '@vuestra/components/select';
+import { SelectButtonImports } from '@vuestra/components/select-button';
 import { TabImports } from '@vuestra/components/tabs';
 import { ToastService } from '@vuestra/components/toast';
 import { ApiError } from '@vuestra/core/http';
@@ -35,8 +44,11 @@ import {
 import { EntityNotes } from '@vuestra/notes/shared';
 import { TranslocoCurrencyPipe } from '@vuestra/core/l10n';
 import { parseISO } from 'date-fns';
+import { lastValueFrom } from 'rxjs';
 import { CategoriesStore } from '../categories.store';
+import { injectTransactionsReload } from '../transactions-reload';
 import { injectTranslatedOptions } from '../utils';
+import { injectDraftTransactionForm } from './draft-transaction-form';
 import { TransactionAttachments } from './transaction-attachments';
 import { TransactionTags } from './transaction-tags';
 import { TransactionTransfer } from './transaction-transfer';
@@ -50,8 +62,12 @@ import { TransactionTransfer } from './transaction-transfer';
     Tag,
     Button,
     TransactionDate,
+    FormField,
     FormFieldImports,
     Input,
+    LoadingButtonDirective,
+    NotificationBox,
+    SelectButtonImports,
     Icon,
     Select,
     SelectLabelDef,
@@ -96,7 +112,7 @@ import { TransactionTransfer } from './transaction-transfer';
 
           <div class="grow"></div>
 
-          @if (canEdit() && transaction().status === 'DRAFT') {
+          @if (editable()) {
             <button
               variant="none"
               vxButton
@@ -109,6 +125,7 @@ import { TransactionTransfer } from './transaction-transfer';
               variant="none"
               vxButton
               [attr.aria-label]="t('actions.apply-draft')"
+              [disabled]="hasChanges()"
               (click)="apply()"
             >
               <vx-icon>check</vx-icon>
@@ -197,39 +214,88 @@ import { TransactionTransfer } from './transaction-transfer';
                 <label for="description" vxLabel>
                   {{ t('sec-transactions.description') }}
                 </label>
-                <input
-                  disabled
-                  id="description"
-                  type="text"
-                  vxInput
-                  [value]="transaction().description"
-                />
+                @if (editable()) {
+                  <input
+                    form="draft-transaction"
+                    id="description"
+                    type="text"
+                    vxInput
+                    [formField]="draft.fields.description"
+                  />
+                } @else {
+                  <input
+                    disabled
+                    id="description"
+                    type="text"
+                    vxInput
+                    [value]="transaction().description"
+                  />
+                }
               </vx-form-field>
 
-              <vx-form-field class="w-full">
+              @if (editable()) {
+                <vx-select-button
+                  class="self-start"
+                  [attr.aria-label]="t('sec-transaction-dialog.direction')"
+                  [formField]="draft.fields.direction"
+                >
+                  <vx-select-button-option value="EXPENSE">
+                    {{ t('sec-transaction-dialog.expense') }}
+                  </vx-select-button-option>
+                  <vx-select-button-option value="INCOME">
+                    {{ t('sec-transaction-dialog.income') }}
+                  </vx-select-button-option>
+                </vx-select-button>
+              }
+
+              <!-- the event bubbles, so the form has the new amount already -->
+              <vx-form-field class="w-full" (input)="draft.onAmountInput()">
                 <label for="amount" vxLabel>
                   {{ t('sec-transactions.amount') }}
                 </label>
-                <input
-                  disabled
-                  id="amount"
-                  type="text"
-                  vxInput
-                  [value]="
-                    transaction().amount
-                      | translocoCurrency
-                        : 'symbol'
-                        : {}
-                        : transaction().currency
-                  "
-                />
+                @if (editable()) {
+                  <input
+                    form="draft-transaction"
+                    id="amount"
+                    step=".01"
+                    type="number"
+                    vxInput
+                    [formField]="draft.fields.amount"
+                  />
+                } @else {
+                  <input
+                    disabled
+                    id="amount"
+                    type="text"
+                    vxInput
+                    [value]="
+                      transaction().amount
+                        | translocoCurrency
+                          : 'symbol'
+                          : {}
+                          : transaction().currency
+                    "
+                  />
+                }
+                @if (editable()) {
+                  <vx-hint>
+                    {{ t('sec-transaction-dialog.amount-hint') }}
+                  </vx-hint>
+                }
               </vx-form-field>
 
               <vx-form-field class="w-full">
                 <label for="issue-date" vxLabel>
                   {{ t('sec-transactions.issue-date') }}
                 </label>
-                <vx-date-picker disabled id="issue-date" [value]="date()" />
+                @if (editable()) {
+                  <vx-date-picker
+                    id="issue-date"
+                    [formField]="draft.fields.date"
+                  />
+                } @else {
+                  <vx-date-picker disabled id="issue-date" [value]="date()" />
+                }
               </vx-form-field>
 
               <div class="flex flex-col gap-1.5">
@@ -247,6 +313,33 @@ import { TransactionTransfer } from './transaction-transfer';
 
                 <div class="divider h-px grow"></div>
               </div>
+
+              @if (editable() && draft.imbalance(); as imbalance) {
+                <vx-notification-box type="warning">
+                  {{
+                    t('sec-transactions.items-unbalanced', {
+                      sum:
+                        imbalance.sum
+                        | translocoCurrency
+                          : 'symbol'
+                          : {}
+                          : transaction().currency,
+                      amount:
+                        imbalance.amount
+                        | translocoCurrency
+                          : 'symbol'
+                          : {}
+                          : transaction().currency,
+                      difference:
+                        imbalance.difference
+                        | translocoCurrency
+                          : 'symbol'
+                          : {}
+                          : transaction().currency,
+                    })
+                  }}
+                </vx-notification-box>
+              }
 
               @for (item of transactionItems(); track item.id) {
                 <vx-form-field class="w-full">
@@ -284,19 +377,31 @@ import { TransactionTransfer } from './transaction-transfer';
                   <label for="amount-{{ item.id }}" vxLabel>
                     {{ t('sec-transactions.amount') }}
                   </label>
-                  <input
-                    disabled
-                    id="amount-{{ item.id }}"
-                    type="text"
-                    vxInput
-                    [value]="
-                      item.amount
-                        | translocoCurrency
-                          : 'symbol'
-                          : {}
-                          : transaction().currency
-                    "
-                  />
+                  @if (editable() && draft.amountField(item.id); as field) {
+                    <input
+                      form="draft-transaction"
+                      id="amount-{{ item.id }}"
+                      step=".01"
+                      type="number"
+                      vxInput
+                      [formField]="field"
+                      (input)="draft.onItemInput()"
+                    />
+                  } @else {
+                    <input
+                      disabled
+                      id="amount-{{ item.id }}"
+                      type="text"
+                      vxInput
+                      [value]="
+                        item.amount
+                          | translocoCurrency
+                            : 'symbol'
+                            : {}
+                            : transaction().currency
+                      "
+                    />
+                  }
                 </vx-form-field>
               }
 
@@ -326,6 +431,34 @@ import { TransactionTransfer } from './transaction-transfer';
             </ng-template>
           </vx-tab>
         </vx-tab-group>
+
+        @if (hasChanges()) {
+          <!-- the fields above belong to this form by its id -->
+          <form
+            class="sticky bottom-0 flex justify-end gap-2 border-t bg-(--side-panel-background) py-3"
+            id="draft-transaction"
+            novalidate
+            (submit)="save($event)"
+          >
+            <button
+              type="button"
+              variant="outline"
+              vx-button
+              [disabled]="saving()"
+              (click)="draft.reset()"
+            >
+              {{ t('dialog.cancel') }}
+            </button>
+            <button
+              type="submit"
+              vx-button
+              [disabled]="saving()"
+              [loading]="saving()"
+            >
+              {{ t('dialog.update') }}
+            </button>
+          </form>
+        }
       </div>
     </ng-container>
   `,
@@ -342,6 +475,8 @@ export class TransactionDetailsComponent {
   private readonly transloco = inject(TranslocoService);
   private readonly categoriesStore = inject(CategoriesStore);
   private readonly service = inject(AccountTransactionsApiService);
+  private readonly injector = inject(Injector);
+  private readonly reloadTransactions = injectTransactionsReload();
 
   protected readonly categories = this.categoriesStore.entities;
   protected readonly date = computed(() => parseISO(this.transaction().date));
@@ -352,6 +487,15 @@ export class TransactionDetailsComponent {
   protected readonly canEdit = computed(() =>
     includesPermission(this.selectedAccount()?.myPermission, 'WRITE')
   );
+  /** Only drafts do not count for the balance yet and can be corrected. */
+  protected readonly editable = computed(
+    () => this.canEdit() && this.transaction().status === 'DRAFT'
+  );
+  protected readonly draft = injectDraftTransactionForm(this.transaction);
+  protected readonly hasChanges = computed(
+    () => this.editable() && this.draft.hasChanges()
+  );
+  protected readonly saving = computed(() => this.draft.fields().submitting());
   protected readonly transactionItems = computed(
     () => this.transaction().items || []
   );
@@ -360,6 +504,39 @@ export class TransactionDetailsComponent {
     'finances.transaction-kinds'
   );
   protected readonly selectedTab = signal('details');
+
+  save(event: Event) {
+    event.preventDefault();
+
+    submit(this.draft.fields, {
+      action: async () => {
+        try {
+          const transaction = await lastValueFrom(
+            this.service.updateDraftTransaction(
+              this.transaction().accountId,
+              createPayload(this.draft.request())
+            )
+          );
+          this.draft.onSaved(transaction);
+          this.reloadTransactions();
+        } catch (error) {
+          this.toastService.error({
+            title: this.transloco.translate(
+              'finances.errors.update-transaction'
+            ),
+            message: (error as ApiError).message,
+          });
+        }
+      },
+      onInvalid: field => {
+        // the field can only be focused once its tab is shown
+        this.selectedTab.set('details');
+        afterNextRender(() => focusFirstInvalidField(field), {
+          injector: this.injector,
+        });
+      },
+    });
+  }
 
   apply() {
     const account = this.selectedAccount();
