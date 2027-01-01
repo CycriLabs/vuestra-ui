@@ -77,6 +77,7 @@
       "@vuestra/dashboard/feature-shell": [
         "./libs/dashboard/feature-shell/src/index.ts"
       ],
+      "@vuestra/dashboard/widgets": ["./libs/dashboard/widgets/src/index.ts"],
       "@vuestra/documents/api": ["./libs/documents/api/src/index.ts"],
       "@vuestra/documents/data-access": [
         "./libs/documents/data-access/src/index.ts"

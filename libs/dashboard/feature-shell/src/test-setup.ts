@@ -24,3 +24,21 @@ window.ResizeObserver ??= class {
   unobserve = () => undefined;
   disconnect = () => undefined;
 };
+
+// jsdom does not implement IntersectionObserver, with which gridstack creates
+// the items once they are visible; here, all of them are
+window.IntersectionObserver ??= class {
+  constructor(private readonly callback: IntersectionObserverCallback) {}
+  readonly root = null;
+  readonly rootMargin = '';
+  readonly scrollMargin = '';
+  readonly thresholds = [];
+  observe = (target: Element) =>
+    this.callback(
+      [{ isIntersecting: true, target } as IntersectionObserverEntry],
+      this
+    );
+  unobserve = () => undefined;
+  disconnect = () => undefined;
+  takeRecords = () => [];
+};

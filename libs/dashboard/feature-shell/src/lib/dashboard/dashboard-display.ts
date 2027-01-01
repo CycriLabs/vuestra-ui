@@ -11,13 +11,24 @@ import { EmptyState } from '@vuestra/components/empty-state';
 import { Label } from '@vuestra/components/form-field';
 import { HeadingModule } from '@vuestra/components/heading';
 import { Icon } from '@vuestra/components/icon';
+import { MenuImports } from '@vuestra/components/menu';
 import { ApiErrorBox } from '@vuestra/components/notification';
 import { Select } from '@vuestra/components/select';
 import { Switch } from '@vuestra/components/switch';
 import { TranslocoDirective } from '@vuestra/core/i18n';
-import { DashboardDto, UpdateWidgetDto } from '@vuestra/dashboard/api';
-import { GridstackComponent, nodesCB } from 'gridstack/dist/angular';
-import { DashboardStore } from './dashboard.store';
+import { DashboardDto } from '@vuestra/dashboard/api';
+import { WIDGET_DEFINITIONS } from '@vuestra/dashboard/widgets';
+import {
+  GridstackComponent,
+  NgGridStackWidget,
+  nodesCB,
+} from 'gridstack/dist/angular';
+import { DashboardStore, DraftWidget } from './dashboard.store';
+import { WidgetHost } from './widget-host';
+import { WidgetTitle } from './widget-title';
+
+// the grid creates its items by selector from this static list
+GridstackComponent.registerComponents([WidgetHost]);
 
 @Component({
   selector: 'dashboard-display',
@@ -29,9 +40,11 @@ import { DashboardStore } from './dashboard.store';
     HeadingModule,
     Icon,
     Label,
+    MenuImports,
     Select,
     Switch,
     GridstackComponent,
+    WidgetTitle,
   ],
   template: `
     <ng-container *transloco="let t">
@@ -43,7 +56,7 @@ import { DashboardStore } from './dashboard.store';
             <button
               variant="outline"
               vxButton
-              [disabled]="!dirty()"
+              [disabled]="!dirty() || saving()"
               (click)="onSave()"
             >
               {{ t('dashboards.actions.save') }}
@@ -51,14 +64,29 @@ import { DashboardStore } from './dashboard.store';
             <button
               variant="outline"
               vxButton
-              [disabled]="!dirty()"
+              [disabled]="!dirty() || saving()"
               (click)="onDiscard()"
             >
               {{ t('dashboards.actions.discard') }}
             </button>
-            <button variant="outline" vxButton (click)="onAddWidget()">
+            <button
+              variant="outline"
+              vxButton
+              [vxMenuTrigger]="widgetMenu"
+              [vxMenuTriggerDisabled]="!dashboardQuery.isSuccess()"
+            >
               {{ t('dashboards.actions.addWidget') }}
             </button>
+            <vx-menu #widgetMenu="ngMenu" (itemSelected)="onAddWidget($event)">
+              @for (definition of definitions; track definition.type) {
+                <div vxMenuItem [value]="definition.type">
+                  <vx-icon aria-hidden="true" size="s">
+                    {{ definition.icon }}
+                  </vx-icon>
+                  <widget-title [definition]="definition" />
+                </div>
+              }
+            </vx-menu>
           } @else {
             <button variant="outline" vxButton (click)="onCreateDashboard()">
               {{ t('dashboards.actions.create') }}
@@ -131,8 +159,10 @@ export class DashboardDisplay {
   protected readonly dashboardsQuery = this.store.dashboardsQuery;
   protected readonly dashboardQuery = this.store.dashboardQuery;
 
+  protected readonly definitions = inject(WIDGET_DEFINITIONS);
   protected readonly gridOptions = this.store.gridOptions;
   protected readonly editMode = this.store.editMode;
+  protected readonly saving = this.store.saving;
   protected readonly dirty = computed(() => this.store.workingDraft().dirty);
 
   constructor() {
@@ -141,41 +171,28 @@ export class DashboardDisplay {
       const gridComponent = this.gridComponent();
       if (dashboard && gridComponent) {
         gridComponent.grid?.removeAll();
-        // gridstack attaches its elements to the given nodes, so hand it
-        // copies to keep the cached dashboard serializable
         gridComponent.grid?.load(
-          dashboard.widgets.map(widget => ({ ...widget }))
+          dashboard.widgets.map(widget => this.toGridItem(widget))
         );
       }
     });
   }
 
   onChange(data: nodesCB) {
-    this.store.updateWorkingDraft({
-      type: 'change',
-      items: data.nodes as UpdateWidgetDto[],
-    });
+    this.store.moveWidgets(data.nodes);
   }
 
-  onAddWidget() {
-    const gridComponent = this.gridComponent();
-    if (!gridComponent) {
+  onAddWidget(type: string) {
+    const definition = this.definitions.find(widget => widget.type === type);
+    const grid = this.gridComponent()?.grid;
+    if (!definition || !grid) {
       return;
     }
 
-    const node = {
-      id: String(Math.random()),
-      x: Math.round(12 * Math.random()),
-      y: Math.round(5 * Math.random()),
-      w: Math.round(1 + 3 * Math.random()),
-      h: Math.round(1 + 3 * Math.random()),
-      type: 'unknown',
-    } satisfies UpdateWidgetDto;
-    this.store.updateWorkingDraft({
-      type: 'add',
-      items: [node],
-    });
-    gridComponent.grid?.addWidget(node);
+    const widget = this.store.createWidget(definition);
+    // without a place, the grid looks for the first free one
+    const node = grid.addWidget(this.toGridItem(widget))?.gridstackNode;
+    this.store.addWidget({ ...widget, x: node?.x ?? 0, y: node?.y ?? 0 });
   }
 
   onCreateDashboard() {
@@ -194,5 +211,32 @@ export class DashboardDisplay {
 
   onDiscard() {
     this.store.discardChanges();
+  }
+
+  /**
+   * The item for the grid. Gridstack attaches its elements to it, so it is a
+   * new object, which keeps the cached dashboard serializable.
+   */
+  private toGridItem({
+    id,
+    type,
+    config,
+    ...place
+  }: Omit<DraftWidget, 'x' | 'y'> & { x?: number; y?: number }) {
+    const minSize = this.definitions.find(
+      definition => definition.type === type
+    )?.minSize;
+
+    return {
+      id,
+      x: place.x,
+      y: place.y,
+      w: place.w,
+      h: place.h,
+      minW: minSize?.w,
+      minH: minSize?.h,
+      component: GridstackComponent.getSelector(WidgetHost),
+      props: { widgetId: id, type, config: config ?? {} },
+    } satisfies NgGridStackWidget;
   }
 }
