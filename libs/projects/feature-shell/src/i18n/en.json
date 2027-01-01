@@ -38,6 +38,9 @@
       "title": "Issue created",
       "message": "The issue '{{issue.title}}' was created successfully."
     },
+    "issueUpdated": {
+      "errorTitle": "Issue not updated"
+    },
     "milestoneCreated": {
       "title": "Milestone created",
       "message": "The milestone '{{milestone.version}}' was created successfully.",

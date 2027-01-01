@@ -31,10 +31,6 @@ import { IssueTypeMapping, UpdateIssueDto } from '@vuestra/projects/api';
 import { truthy } from '@vuestra/utilities/rxjs';
 import { ProjectAttachmentsAdapters } from '../attachments/project-attachments-adapters';
 import {
-  CreateTimeLogDialog,
-  CreateTimeLogDialogData,
-} from '../dialogs/create-time-log-dialog';
-import {
   EditIssueDialog,
   EditIssueDialogData,
 } from '../dialogs/edit-issue-dialog';
@@ -173,7 +169,7 @@ import { ViewIssueStore } from './view-issue-store';
             <issue-description
               [issue]="issue"
               [readonly]="!canEdit()"
-              (updateDescription)="onUpdateDescription($event)"
+              (updateDescription)="store.update({ description: $event })"
             />
 
             <issue-children />
@@ -220,9 +216,9 @@ import { ViewIssueStore } from './view-issue-store';
               [readonly]="!canEdit()"
               [sprintName]="sprintQuery.data()?.name"
               [workflow]="workflowQuery.data()"
-              (addTimeLog)="onAddTimeLog()"
-              (update)="onIssueUpdate($event)"
-              (updateAssignee)="onUpdateAssignee($event)"
+              (addTimeLog)="store.openTimeLogDialog()"
+              (update)="store.update($event)"
+              (updateAssignee)="store.update({ assignee: $event })"
             />
 
             <issue-time-logs
@@ -276,12 +272,7 @@ export class ViewIssue {
     const parent = this.issueParentQuery.data();
     return ['/projects', parent?.project?.slug, 'issues', parent?.businessId];
   });
-  protected readonly loggedMinutes = computed(() =>
-    (this.timeLogsSummaryQuery.data()?.data ?? []).reduce(
-      (sum, log) => sum + log.totalDurationMinutes,
-      0
-    )
-  );
+  protected readonly loggedMinutes = this.store.loggedMinutes;
 
   constructor() {
     injectBreadcrumbLabel(() => this.issueQuery.data()?.businessId);
@@ -296,18 +287,6 @@ export class ViewIssue {
       ? this.attachmentsAdapters.issue(issue.project.slug, issue.businessId)
       : null;
   });
-
-  onUpdateAssignee(id: string) {
-    this.store.updateIssueMutation.mutate({ payload: { assignee: id } });
-  }
-
-  onUpdateDescription(description: string) {
-    this.store.updateIssueMutation.mutate({ payload: { description } });
-  }
-
-  onIssueUpdate(update: UpdateIssueDto) {
-    this.store.updateIssueMutation.mutate({ payload: update });
-  }
 
   protected date(value: string): string {
     return new Intl.DateTimeFormat(this.locale(), {
@@ -333,25 +312,7 @@ export class ViewIssue {
         data: { issue },
       })
       .closed.pipe(truthy())
-      .subscribe(payload => this.store.updateIssueMutation.mutate({ payload }));
-  }
-
-  onAddTimeLog() {
-    if (!this.issueQuery.isSuccess()) {
-      return;
-    }
-
-    this.dialogService
-      .open<boolean, CreateTimeLogDialogData>(CreateTimeLogDialog, {
-        data: {
-          issue: this.issueQuery.data(),
-        },
-      })
-      .closed.subscribe(result => {
-        if (result) {
-          this.store.timeLogsSummaryQuery.refetch();
-        }
-      });
+      .subscribe(payload => this.store.update(payload));
   }
 
   onDeleteIssue($event: Event): boolean {

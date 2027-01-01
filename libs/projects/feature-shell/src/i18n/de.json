@@ -38,6 +38,9 @@
       "title": "Aufgabe erstellt",
       "message": "Die Aufgabe '{{issue.title}}' wurde erfolgreich erstellt."
     },
+    "issueUpdated": {
+      "errorTitle": "Aufgabe nicht aktualisiert"
+    },
     "milestoneCreated": {
       "title": "Meilenstein erstellt",
       "message": "Der Meilenstein '{{milestone.version}}' wurde erfolgreich erstellt.",
