@@ -1,4 +1,4 @@
-import { computed, inject } from '@angular/core';
+import { computed, inject, linkedSignal } from '@angular/core';
 import {
   composeMixins,
   DateRange,
@@ -47,9 +47,24 @@ export class AccountDetailsStore extends composeMixins(Pagination, DateRange) {
   }));
 
   readonly entities = computed(() => this.transactions.data()?.data || []);
-  readonly totalCount = computed(
-    () => this.transactions.data()?.meta.totalCount || 0
-  );
+  /**
+   * The number of transactions of the account in the range, `null` until it is
+   * known. It does not depend on the page, so it stays while another page loads.
+   */
+  readonly totalCount = linkedSignal<
+    { filters: string; count: number | undefined },
+    number | null
+  >({
+    source: () => ({
+      filters: JSON.stringify({
+        accountId: this.accountsStore.selectedEntityId(),
+        ...this.range(),
+      }),
+      count: this.transactions.data()?.meta.totalCount,
+    }),
+    computation: ({ filters, count }, previous) =>
+      count ?? (previous?.source.filters === filters ? previous.value : null),
+  }).asReadonly();
   readonly error = computed(() => this.transactions.error()?.message || null);
   readonly loading = computed(() => this.transactions.isLoading());
   readonly selectedEntity = computed(() => {

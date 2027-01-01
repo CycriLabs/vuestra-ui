@@ -1,5 +1,8 @@
 import { HttpRequest } from '@angular/common/http';
-import { HttpTestingController } from '@angular/common/http/testing';
+import {
+  HttpTestingController,
+  TestRequest,
+} from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
@@ -12,7 +15,11 @@ import {
   EnvironmentConfig,
   provideEnvironmentConfig,
 } from '@vuestra/core/environment-config';
-import { provideHttpTesting, settleFixture } from '@vuestra/core/http/testing';
+import {
+  expectRequest,
+  provideHttpTesting,
+  settleFixture,
+} from '@vuestra/core/http/testing';
 import {
   provideI18nFeatureScope,
   TranslocoService,
@@ -36,23 +43,21 @@ const ACCOUNT = {
   myPermission: 'MANAGE',
 } as unknown as AccountDto;
 
+const OTHER_ACCOUNT = { ...ACCOUNT, id: 'account-2', name: 'Holidays' };
+
 const VALUATIONS = [
   { id: 'v-1', kind: 'OPENING_ANCHOR', date: '2026-03-01', amount: 50 },
   { id: 'v-2', kind: 'RECONCILIATION', date: '2026-03-05', amount: 100 },
 ] as unknown as ValuationDto[];
 
-const collection = (data: unknown[]) => ({
+const collection = (data: unknown[], totalCount = data.length) => ({
   data,
-  meta: {
-    count: data.length,
-    filterCount: data.length,
-    totalCount: data.length,
-  },
+  meta: { count: data.length, filterCount: totalCount, totalCount },
 });
 
 /** Answers by the end of their path, empty for all others. */
 const DATA: Record<string, unknown[]> = {
-  '/accounts': [ACCOUNT],
+  '/accounts': [ACCOUNT, OTHER_ACCOUNT],
   '/valuations': VALUATIONS,
 };
 
@@ -64,12 +69,20 @@ describe('AccountDetails', () => {
   let element: HTMLElement;
   let slots: Record<'title' | 'description' | 'actions', HTMLElement>;
   let failures: Failures;
+  let harness: RouterTestingHarness;
+  /** Whether the test answers the requests of the transactions itself. */
+  let holdTransactions: boolean;
 
-  /** Answers everything that is requested until the page is idle. */
-  async function settle() {
+  const isTransactions = ({ url }: HttpRequest<unknown>) =>
+    url.endsWith('/transactions');
+
+  /** Answers everything that is requested while the function runs. */
+  async function answering<T>(run: () => Promise<T>): Promise<T> {
     const http = TestBed.inject(HttpTestingController);
     const answer = setInterval(() => {
-      const open = http.match((r: HttpRequest<unknown>) => !!r.url);
+      const open = http.match(
+        (r: HttpRequest<unknown>) => !(holdTransactions && isTransactions(r))
+      );
       for (const request of open.filter(({ cancelled }) => !cancelled)) {
         const path = new URL(request.request.url).pathname;
         const failure = Object.keys(failures).find(end => path.endsWith(end));
@@ -85,15 +98,23 @@ describe('AccountDetails', () => {
       }
     });
     try {
-      await settleFixture(fixture);
+      return await run();
     } finally {
       clearInterval(answer);
     }
   }
 
+  /** Answers everything that is requested until the page is idle. */
+  const settle = () => answering(() => settleFixture(fixture));
+
   async function open(id: string, failing: Failures = {}) {
+    await navigate(id, failing);
+    await settle();
+  }
+
+  async function navigate(id: string, failing: Failures = {}) {
     failures = failing;
-    const harness = await RouterTestingHarness.create();
+    harness = await RouterTestingHarness.create();
     await harness.navigateByUrl(`/finances/accounts/${id}`, AccountDetails);
     fixture = harness.fixture;
     element = harness.routeNativeElement as HTMLElement;
@@ -103,7 +124,6 @@ describe('AccountDetails', () => {
       actions: renderFeatureShellSlot('actions'),
     };
     fixture.detectChanges();
-    await settle();
   }
 
   const retry = () =>
@@ -123,6 +143,7 @@ describe('AccountDetails', () => {
   }
 
   beforeEach(() => {
+    holdTransactions = false;
     // jsdom has none, the chart observes its width
     vi.stubGlobal(
       'ResizeObserver',
@@ -271,4 +292,96 @@ describe('AccountDetails', () => {
       expect(element.querySelector('transaction-list')).not.toBeNull();
     }
   );
+
+  describe('paginator', () => {
+    const paginator = () => element.querySelector('vx-paginator');
+    const skeleton = () => element.querySelector('transaction-list-skeleton');
+
+    /** Waits for the next request of the transactions, without an answer. */
+    const loading = () =>
+      answering(async () => {
+        const request = await expectRequest(isTransactions);
+        await vi.waitFor(() => {
+          fixture.detectChanges();
+          expect(skeleton()).not.toBeNull();
+        });
+        return request;
+      });
+
+    async function answer(request: TestRequest, totalCount: number) {
+      request.flush(collection([], totalCount));
+      await settle();
+      expect(skeleton()).toBeNull();
+    }
+
+    beforeEach(() => {
+      holdTransactions = true;
+    });
+
+    it('is hidden until the number of transactions is known', async () => {
+      await navigate('account-1');
+      const request = await loading();
+      expect(paginator()).toBeNull();
+
+      await answer(request, 42);
+      expect(paginator()?.textContent).toMatch(/1 [-–] 10 of 42/);
+    });
+
+    it('shows 0 for an account without transactions', async () => {
+      await navigate('account-1');
+      await answer(await loading(), 0);
+
+      expect(element.querySelector('vx-empty-state')).not.toBeNull();
+      expect(paginator()?.textContent).toContain('0 of 0');
+    });
+
+    it('keeps the number while another page loads', async () => {
+      await navigate('account-1');
+      await answer(await loading(), 42);
+
+      element
+        .querySelector<HTMLButtonElement>('button[aria-label="Next page"]')
+        ?.click();
+      const next = await loading();
+      expect(next.request.urlWithParams).not.toContain('skip=0');
+      expect(paginator()?.textContent).toContain('of 42');
+
+      await answer(next, 42);
+      expect(paginator()?.textContent).toMatch(/11 [-–] 20 of 42/);
+    });
+
+    it.each([
+      [
+        'date range',
+        '/finances/accounts/account-1?startDate=2026-01-01&endDate=2026-01-31',
+      ],
+      ['account', '/finances/accounts/account-2'],
+    ])('is hidden while another %s loads', async (_, url) => {
+      await navigate('account-1');
+      await answer(await loading(), 42);
+
+      await harness.navigateByUrl(url, AccountDetails);
+      const request = await loading();
+      expect(paginator()).toBeNull();
+
+      await answer(request, 7);
+      expect(paginator()?.textContent).toContain('of 7');
+    });
+
+    it('is shown after a successful retry', async () => {
+      await navigate('account-1');
+      const request = await loading();
+      request.flush(null, { status: 500, statusText: 'Failed' });
+      await settle();
+      expect(element.querySelector('vx-api-error-box')).not.toBeNull();
+      expect(paginator()).toBeNull();
+
+      retry()?.click();
+      const again = await loading();
+      expect(paginator()).toBeNull();
+
+      await answer(again, 42);
+      expect(paginator()?.textContent).toContain('of 42');
+    });
+  });
 });
