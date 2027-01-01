@@ -29,6 +29,8 @@ export class AccountsApi {
     '{api}/business/command/accounting/accounts/{id}/transactions/discard-draft-transaction';
   static readonly COMMAND_ACCOUNT_APPLY_DRAFT_TRANSACTION =
     '{api}/business/command/accounting/accounts/{id}/transactions/apply-draft-transaction';
+  static readonly COMMAND_ACCOUNT_UPDATE_DRAFT_TRANSACTION =
+    '{api}/business/command/accounting/accounts/{id}/transactions/update-draft-transaction';
   static readonly COMMAND_ACCOUNT_RECEIPT_TRANSACTIONS =
     '{api}/business/command/accounting/accounts/{id}/transactions/receipt-transaction';
   static readonly COMMAND_ACCOUNT_ATTACH_RECEIPT =
