@@ -90,7 +90,11 @@ describe('BatchScheduleForm', () => {
     await settleFixture(harness.fixture);
   }
 
-  /** Answers the debounced preview of the next executions. */
+  /**
+   * Answers the debounced preview of the next executions. Call it before
+   * `settle()` once the expression changed: settling waits for all requests, so
+   * it never ends if the preview is asked for in the meantime.
+   */
   async function flushPreview(
     cronExpression: string,
     body: Parameters<typeof flush>[1] = {
@@ -143,7 +147,7 @@ describe('BatchScheduleForm', () => {
   it('creates a schedule of the job given in the URL from a preset', async () => {
     await open('/batches/schedules/new?job=exchange-rate-sync');
     await flush(JOBS_URL, list([JOB]));
-    await settle();
+    await flushPreview('0 0 6 * * ?');
 
     // a new schedule is named like its job and runs daily in the user's zone
     expect(input('batch-schedule-name').value).toBe(
@@ -155,7 +159,6 @@ describe('BatchScheduleForm', () => {
     expect(input('batch-schedule-days').value).toBe('7');
     expect(input('batch-schedule-dryRun')).toBeNull();
     expect(text()).toContain('1 more parameters always use their default.');
-    await flushPreview('0 0 6 * * ?');
     expect(text()).toContain('Next executions');
     expect(text()).toContain(`Shown in your time zone (${BROWSER_ZONE}).`);
 
@@ -163,10 +166,9 @@ describe('BatchScheduleForm', () => {
     form['preset']().value.set('weekly');
     form['weekday']().value.set('FRI');
     form['time']().value.set('17:30');
-    await settle();
+    await flushPreview('0 30 17 ? * FRI');
     expect(input('batch-schedule-cron').value).toBe('0 30 17 ? * FRI');
     expect(text()).toContain('Every Friday at 05:30 PM');
-    await flushPreview('0 30 17 ? * FRI');
 
     await submit();
     const request = httpController.expectOne(SCHEDULES_URL);
@@ -195,7 +197,6 @@ describe('BatchScheduleForm', () => {
   it('validates a custom cron expression with the backend', async () => {
     await open('/batches/schedules/new?job=exchange-rate-sync');
     await flush(JOBS_URL, list([JOB]));
-    await settle();
     await flushPreview('0 0 6 * * ?');
 
     scheduleForm().form['preset']().value.set('custom');
@@ -218,7 +219,6 @@ describe('BatchScheduleForm', () => {
 
     cron.value = '0 0 6 31 2 ?';
     cron.dispatchEvent(new Event('input'));
-    await settle();
     await flushPreview(
       '0 0 6 31 2 ?',
       invalidRequest('Invalid cron expression "0 0 6 31 2 ?": never fires.'),
@@ -243,7 +243,7 @@ describe('BatchScheduleForm', () => {
       schedule({ parameters: { days: 3, dryRun: true } })
     );
     await flush(`${API}/query/batches/jobs/exchange-rate-sync`, JOB);
-    await settle();
+    await flushPreview('0 0 17 ? * MON-FRI');
 
     expect(input('batch-schedule-name').value).toBe('Workdays');
     // no preset builds the expression
@@ -251,7 +251,6 @@ describe('BatchScheduleForm', () => {
     expect(input('batch-schedule-cron').value).toBe('0 0 17 ? * MON-FRI');
     expect(text()).toContain('Quartz syntax');
     expect(input('batch-schedule-days').value).toBe('3');
-    await flushPreview('0 0 17 ? * MON-FRI');
 
     const name = input('batch-schedule-name');
     name.value = 'Weekdays';
