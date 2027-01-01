@@ -108,6 +108,31 @@ describe('AccountTransactionsApiService', () => {
     expect(await result).toEqual(response.data);
   });
 
+  it('should update a draft transaction', async () => {
+    const response = { data: {} };
+    const payload = {
+      metadata: {},
+      data: {
+        transactionId: '456',
+        date: '2026-12-30',
+        items: [{ id: '789', amount: -12.5 }],
+      },
+    };
+
+    const result = firstValueFrom(
+      service.updateDraftTransaction('123', payload)
+    );
+
+    const request = httpController.expectOne({
+      method: 'POST',
+      url: `https://api.cycrilabs.com/api/business/command/accounting/accounts/123/transactions/update-draft-transaction`,
+    });
+    expect(request.request.body).toEqual(payload);
+    request.flush(response);
+
+    expect(await result).toEqual(response.data);
+  });
+
   it('should create a receipt transaction', async () => {
     const response = { data: {} };
     const formData = new FormData();

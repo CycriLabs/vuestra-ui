@@ -188,6 +188,7 @@
     "amount": "Betrag",
     "issue-date": "Ausgabedatum",
     "items": "Transaktionspositionen",
+    "items-unbalanced": "Die Positionen ergeben {{sum}}, der Betrag der Transaktion ist aber {{amount}}. Differenz: {{difference}}.",
     "attachments": "Anhänge",
     "filter": "Transaktionen filtern",
     "list-label": "Transaktionen",
