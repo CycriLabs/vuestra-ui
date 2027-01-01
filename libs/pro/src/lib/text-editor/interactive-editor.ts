@@ -6,6 +6,7 @@ import {
   linkedSignal,
   output,
   signal,
+  viewChild,
 } from '@angular/core';
 import { form, FormField, required, submit } from '@angular/forms/signals';
 import { Button } from '@vuestra/components/button';
@@ -55,6 +56,8 @@ export class VpInteractiveEditor {
 
   readonly edited = output<string>();
 
+  private readonly editor = viewChild(VpTextEditor);
+
   protected readonly model = linkedSignal({
     source: this.content,
     computation: content => ({
@@ -70,6 +73,14 @@ export class VpInteractiveEditor {
   private readonly changed = computed(
     () => (this.model().content || '') !== (this.content() || '')
   );
+
+  /** Whether the editor is open with a text that is not saved. */
+  readonly hasUnsavedText = computed(() => this.isEditing() && this.changed());
+
+  /** Moves the focus into the text while the editor is open. */
+  focus() {
+    this.editor()?.focus();
+  }
 
   onEdit() {
     if (!this.readonly()) {
@@ -103,7 +114,9 @@ export class VpInteractiveEditor {
     }
   }
 
+  /** Closes the editor and discards the typed text. */
   onCancel() {
+    this.model.set({ content: this.content() });
     this.isEditing.set(false);
   }
 }
