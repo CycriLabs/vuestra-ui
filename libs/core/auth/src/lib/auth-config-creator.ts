@@ -48,9 +48,10 @@ export function createAuthConfig(options: AuthConfigOptions): AuthConfig {
     responseType: 'code',
 
     // set the scope for the permissions the client should request
-    // The first four are defined by OIDC.
-    // Important: Request offline_access to get a refresh token
-    scope: 'openid profile email offline_access',
+    // These are defined by OIDC. Don't request offline_access: Keycloak would
+    // then keep no session in the browser, and every new tab would ask for the
+    // login. The code flow returns a refresh token without it.
+    scope: 'openid profile email',
 
     showDebugInformation: options.showDebugInformation || false,
 

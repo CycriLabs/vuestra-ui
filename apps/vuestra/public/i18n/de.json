@@ -71,6 +71,10 @@
     "message": "Die Anmeldung ist fehlgeschlagen.",
     "retry": "Erneut versuchen"
   },
+  "sessionEnded": {
+    "message": "Ihre Sitzung ist beendet. Kopieren Sie nicht gespeicherten Text, bevor Sie sich wieder anmelden.",
+    "signIn": "Anmelden"
+  },
   "confirmationService": {
     "confirm": "Bestätigen",
     "cancel": "Abbrechen"

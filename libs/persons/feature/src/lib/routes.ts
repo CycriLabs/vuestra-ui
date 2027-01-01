@@ -1,4 +1,6 @@
+import { inject } from '@angular/core';
 import { DEFAULT_DIALOG_CONFIG_PROVIDER } from '@vuestra/components/dialog';
+import { AuthService } from '@vuestra/core/auth';
 import { DataRoutes } from '@vuestra/core/common';
 import { provideI18nFeatureScope } from '@vuestra/core/i18n';
 import {
@@ -113,7 +115,9 @@ export const routes = [
             m => m.FloorPlanEditor
           ),
         canDeactivate: [
-          (component: FloorPlanEditor) => component.confirmLeave(),
+          // after a sign-out in another tab, nothing can be saved any more
+          (component: FloorPlanEditor) =>
+            !inject(AuthService).isAuthenticated() || component.confirmLeave(),
         ],
         title: 'persons.floor-plan-editor',
       },

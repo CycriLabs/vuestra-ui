@@ -34,7 +34,9 @@ import { CustomCommandClient } from './command-client';
 import { CommandsMode } from './commands-mode';
 import { PeopleMode } from './people-mode';
 import { SearchMode } from './search-mode';
+import { SessionEnded } from './session-ended';
 import { SignInFailed } from './sign-in-failed';
+import { leaveOnSignOut } from './leave-on-sign-out';
 import { CustomNavigationClient } from './navigation-client';
 
 export const IS_SIDENAV_OPEN = new InjectionToken('[@vuestra] Sidenav Open', {
@@ -63,6 +65,7 @@ const mobileBreakpoint = 993;
     SkeletonComponent,
     SkipLinks,
     AppCommandBarLinks,
+    SessionEnded,
     SignInFailed,
   ],
   template: `
@@ -143,6 +146,8 @@ const mobileBreakpoint = 993;
 
           @if (signInFailed()) {
             <sign-in-failed class="shrink-0 p-4" />
+          } @else if (sessionEnded()) {
+            <session-ended class="shrink-0 p-4" />
           }
 
           <main class="min-h-0 flex-1" id="main-content" tabindex="-1">
@@ -220,6 +225,7 @@ export class AppShell {
   protected readonly mobileBreakpoint = mobileBreakpoint;
   protected readonly isAuthenticated = this.authService.isAuthenticated;
   protected readonly signInFailed = this.authService.signInFailed;
+  protected readonly sessionEnded = this.authService.sessionEnded;
   protected readonly isSidenavOpen = inject(IS_SIDENAV_OPEN);
   protected readonly skipLinks = computed<SkipLink[]>(() => [
     { target: 'main-content', label: 'Skip to main content' },
@@ -231,5 +237,6 @@ export class AppShell {
 
   constructor() {
     registerAppCommands();
+    leaveOnSignOut();
   }
 }
