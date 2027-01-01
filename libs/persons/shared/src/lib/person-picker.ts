@@ -8,15 +8,14 @@ import {
   signal,
 } from '@angular/core';
 import { ClickOutside } from '@vuestra/components/click-outside';
-import {
-  CollectionSelectComponent,
-  DataLoader,
-} from '@vuestra/components/collection-select';
+import { CollectionSelectComponent } from '@vuestra/components/collection-select';
+import { SelectLabelDef, SelectOptionDef } from '@vuestra/components/select';
 import { injectQuery } from '@vuestra/core/http';
-import { PersonDto } from '@vuestra/persons/api';
+import { personName, PersonSummaryDto } from '@vuestra/persons/api';
 import { PersonsClient, PersonsRepository } from '@vuestra/persons/data-access';
 import { PersonAvatar, PersonAvatarModel } from './person-avatar';
 import { PersonAvatarLazy } from './person-avatar-lazy';
+import { personLoader } from './person-loader';
 
 /**
  * A person that a click turns into a search to pick another one. Without a
@@ -24,7 +23,7 @@ import { PersonAvatarLazy } from './person-avatar-lazy';
  * "Unassigned" placeholder.
  *
  * @example
- * <person-picker showName [personId]="assignee" (selected)="assign($event)">
+ * <person-picker showName placeholder="Pick a person" [personId]="assignee" (selected)="assign($event)">
  *   <span personPickerEmpty>Unassigned</span>
  * </person-picker>
  */
@@ -35,19 +34,29 @@ import { PersonAvatarLazy } from './person-avatar-lazy';
     CollectionSelectComponent,
     PersonAvatarLazy,
     PersonAvatar,
+    SelectLabelDef,
+    SelectOptionDef,
   ],
   template: `
     @if (selectMode()) {
       <vx-collection-select
-        bindLabel="email"
-        filterProperty="email"
-        orderByProperty="email"
-        placeholder="Pick a person"
+        bindLabel="firstName"
         [dataLoader]="personLoader"
+        [placeholder]="placeholder()"
         [value]="personQuery.data()"
         (clickOutside)="selectMode.set(false)"
         (selectedItems)="onSelect($event)"
-      />
+      >
+        <ng-template let-person vxSelectLabel>{{ name(person) }}</ng-template>
+        <ng-template let-person vxSelectOption>
+          <span class="block truncate">{{ name(person) }}</span>
+          @if (person.email) {
+            <span class="text-muted-foreground block truncate text-xs">
+              {{ person.email }}
+            </span>
+          }
+        </ng-template>
+      </vx-collection-select>
     } @else if (personId(); as personId) {
       <person-avatar-lazy
         cardTrigger="hover"
@@ -77,15 +86,17 @@ import { PersonAvatarLazy } from './person-avatar-lazy';
 })
 export class PersonPicker {
   readonly personId = input<string>();
-  /** Shows name and email next to the avatar. */
+  /** Shown while picking, as long as there is no person. */
+  readonly placeholder = input('');
+  /** Shows the name, and the email if there is one, next to the avatar. */
   readonly showInfo = input(false, { transform: booleanAttribute });
-  /** Shows the name next to the avatar, with the email as tooltip. */
+  /** Shows the name next to the avatar, with the email, if there is one, as tooltip. */
   readonly showName = input(false, { transform: booleanAttribute });
 
   /** Shows the person without the possibility to pick another one. */
   readonly readonly = input(false, { transform: booleanAttribute });
 
-  readonly selected = output<PersonDto | undefined>();
+  readonly selected = output<PersonSummaryDto | undefined>();
 
   private readonly client = inject(PersonsClient);
   private readonly repository = inject(PersonsRepository);
@@ -103,8 +114,8 @@ export class PersonPicker {
   }));
 
   protected readonly selectMode = signal(false);
-  protected readonly personLoader: DataLoader<PersonDto> = params =>
-    this.client.read({ ...params });
+  protected readonly name = personName;
+  protected readonly personLoader = personLoader(this.client);
 
   onSelectMode() {
     if (!this.readonly()) {
@@ -112,7 +123,7 @@ export class PersonPicker {
     }
   }
 
-  onSelect(selectedItems: PersonDto | undefined) {
+  onSelect(selectedItems: PersonSummaryDto | undefined) {
     this.selected.emit(selectedItems);
     this.selectMode.set(false);
   }

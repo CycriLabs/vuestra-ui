@@ -70,9 +70,9 @@ import { PersonCard } from './person-card';
 export class PersonAvatarLazy {
   readonly personId = input.required<string>();
   readonly cardTrigger = input<'hover' | 'click'>('click');
-  /** Shows name and email next to the avatar. */
+  /** Shows the name, and the email if there is one, next to the avatar. */
   readonly showInfo = input(false, { transform: booleanAttribute });
-  /** Shows the name next to the avatar, with the email as tooltip. */
+  /** Shows the name next to the avatar, with the email, if there is one, as tooltip. */
   readonly showName = input(false, { transform: booleanAttribute });
 
   private readonly repository = inject(PersonsRepository);

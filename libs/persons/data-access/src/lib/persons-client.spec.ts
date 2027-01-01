@@ -53,6 +53,19 @@ describe('PersonsClient', () => {
     expect(await result).toBe(response);
   });
 
+  it('should find persons by name and ID', () => {
+    service
+      .read({ $top: 10, $skip: 0, search: 'alice ex', id: ['1', '2'] })
+      .subscribe();
+
+    const { request } = httpController.expectOne(r =>
+      r.url.endsWith('/business/query/persons')
+    );
+    const params = new URL(request.urlWithParams).searchParams;
+    expect(params.get('search')).toBe('alice ex');
+    expect(params.getAll('id')).toEqual(['1', '2']);
+  });
+
   it('should fetch a person', async () => {
     const response = {};
 

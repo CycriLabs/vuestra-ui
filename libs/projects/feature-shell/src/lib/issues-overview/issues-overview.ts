@@ -11,8 +11,9 @@ import { MenuImports } from '@vuestra/components/menu';
 import { Tooltip } from '@vuestra/components/tooltip';
 import { QueryClient } from '@vuestra/core/http';
 import { TranslocoDirective } from '@vuestra/core/i18n';
+import { personName } from '@vuestra/persons/api';
 import { ISSUES_KEYS } from '@vuestra/projects/data-access';
-import { IssueTable, personName } from '@vuestra/projects/shared';
+import { IssueTable } from '@vuestra/projects/shared';
 import { WorkflowStateLabel } from '@vuestra/projects/ui';
 import { defined } from '@vuestra/utilities/rxjs';
 import { IssuesOverviewStore } from './issues-overview-store';
@@ -103,7 +104,14 @@ const UNASSIGN = { unassign: true } as const;
             (itemSelected)="onAssign($event)"
           >
             @for (person of assignees(); track person.id) {
-              <div vxMenuItem [value]="person.id">{{ person.name }}</div>
+              <div vxMenuItem [value]="person.id">
+                {{ person.name }}
+                @if (person.email) {
+                  <span class="text-muted-foreground text-xs">
+                    {{ person.email }}
+                  </span>
+                }
+              </div>
             }
             <vx-menu-separator />
             <div vxMenuItem [value]="unassign">
@@ -172,6 +180,7 @@ export class IssuesOverview {
     (this.store.selectionAssigneesQuery.data()?.data ?? []).map(person => ({
       id: person.id,
       name: personName(person),
+      email: person.email,
     }))
   );
 

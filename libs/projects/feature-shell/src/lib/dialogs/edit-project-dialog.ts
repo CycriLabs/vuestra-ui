@@ -1,10 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { form, FormField, FormRoot, required } from '@angular/forms/signals';
 import { Button } from '@vuestra/components/button';
-import {
-  CollectionSelectComponent,
-  DataLoader,
-} from '@vuestra/components/collection-select';
+import { CollectionSelectComponent } from '@vuestra/components/collection-select';
 import { DatePicker } from '@vuestra/components/date-picker';
 import {
   DIALOG_DATA,
@@ -26,8 +23,9 @@ import {
 } from '@vuestra/components/select';
 import { injectMutation, QueryClient } from '@vuestra/core/http';
 import { translate, TranslocoDirective } from '@vuestra/core/i18n';
-import { PersonDto } from '@vuestra/persons/api';
+import { personName, PersonSummaryDto } from '@vuestra/persons/api';
 import { PersonsClient, PersonsRepository } from '@vuestra/persons/data-access';
+import { personLoader } from '@vuestra/persons/shared';
 import {
   ProjectDto,
   ProjectState,
@@ -37,7 +35,6 @@ import {
   UpdateProjectDto,
 } from '@vuestra/projects/api';
 import { ProjectsRepository } from '@vuestra/projects/data-access';
-import { personName } from '@vuestra/projects/shared';
 import { parseISO } from 'date-fns';
 import { formatLocalDate } from './sprint-dialogs/sprint-dialogs-model';
 
@@ -118,10 +115,8 @@ function fromLocalDate(date: string | null | undefined): Date | null {
         <vx-form-field>
           <label for="manager" vxLabel>{{ t('manager') }}</label>
           <vx-collection-select
-            bindLabel="email"
-            filterProperty="email"
+            bindLabel="firstName"
             id="manager"
-            orderByProperty="email"
             [dataLoader]="personLoader"
             [formField]="form.manager"
             [placeholder]="t('managerPlaceholder')"
@@ -130,12 +125,13 @@ function fromLocalDate(date: string | null | undefined): Date | null {
             <ng-template let-person vxSelectLabel>
               {{ name(person) }}
             </ng-template>
-            <!-- with the email, which is what the search looks for -->
             <ng-template let-person vxSelectOption>
-              {{ name(person) }}
-              <span class="text-muted-foreground text-xs">
-                {{ person.email }}
-              </span>
+              <span class="block truncate">{{ name(person) }}</span>
+              @if (person.email) {
+                <span class="text-muted-foreground block truncate text-xs">
+                  {{ person.email }}
+                </span>
+              }
             </ng-template>
           </vx-collection-select>
         </vx-form-field>
@@ -188,7 +184,7 @@ export class EditProjectDialog {
     title: this.data.project.title,
     type: this.data.project.type as ProjectType,
     state: this.data.project.state as ProjectState,
-    manager: null as PersonDto | null,
+    manager: null as PersonSummaryDto | null,
     startDate: fromLocalDate(this.data.project.startDate),
     dueDate: fromLocalDate(this.data.project.dueDate),
   });
@@ -236,8 +232,7 @@ export class EditProjectDialog {
     .map(([value, label]) => ({ value, label: translate(label) }));
 
   protected readonly name = personName;
-  protected readonly personLoader: DataLoader<PersonDto> = params =>
-    this.personsClient.read({ ...params });
+  protected readonly personLoader = personLoader(this.personsClient);
 
   constructor() {
     const managerId = this.data.project.manager;

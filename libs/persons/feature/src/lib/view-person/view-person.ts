@@ -12,6 +12,9 @@ import { ViewPersonStore } from './view-person-store';
       </vx-notification-box>
     } @else if (personQuery.isSuccess()) {
       {{ personQuery.data().firstName }} {{ personQuery.data().lastName }}
+      @if (personQuery.data().email; as email) {
+        <span class="text-muted-foreground text-sm">{{ email }}</span>
+      }
     }
   `,
   providers: [ViewPersonStore],

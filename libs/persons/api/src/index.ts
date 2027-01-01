@@ -99,10 +99,13 @@ export {
   PersonTypeMapping,
   type AddressDto,
   type PersonDto,
+  type PersonsRequestParamDto,
   type PersonStatus,
+  type PersonSummaryDto,
   type PersonType,
   type SettingsDto,
 } from './lib/person';
+export { personName } from './lib/person-name';
 export { PersonsApi } from './lib/persons-api';
 export { minutesOf, timeOf, timeOptions, toHourMinute } from './lib/room-times';
 export {
