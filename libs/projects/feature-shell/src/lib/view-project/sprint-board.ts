@@ -130,7 +130,7 @@ import {
       </vx-filter-bar>
 
       <vp-board
-        class="min-h-0 flex-1"
+        class="min-h-80 grow basis-0"
         [canDrop]="canDrop"
         [columnOf]="stateOf"
         [columns]="columns()"
@@ -147,7 +147,7 @@ import {
     </ng-container>
   `,
   host: {
-    class: 'flex flex-col h-full',
+    class: 'flex grow flex-col',
   },
 })
 export class SprintBoard {

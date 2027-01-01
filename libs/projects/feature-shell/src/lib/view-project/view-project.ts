@@ -38,6 +38,14 @@ import { ViewProjectStore } from './view-project-store';
  */
 const TABS_WITH_PRIMARY = ['backlog', 'sprint', 'milestones'];
 
+/**
+ * Tabs that fill the height of the page with content that scrolls itself. This
+ * content needs a zero flex basis and a minimum height: the basis keeps its
+ * full height from growing the page, and the page scrolls only when the
+ * minimum does not fit. All other tabs grow with their content.
+ */
+const TABS_FILLING_PAGE = ['boards', 'sprint'];
+
 @Component({
   selector: 'view-project',
   imports: [
@@ -213,7 +221,7 @@ const TABS_WITH_PRIMARY = ['backlog', 'sprint', 'milestones'];
   `,
   providers: [ViewProjectStore],
   host: {
-    class: 'block',
+    '[class]': "fillsPage() ? 'flex h-full flex-col' : 'block'",
     '(document:keydown.c)': 'onCreateIssue($event)',
     '(document:keydown.d)': 'onDeleteProject($event)',
   },
@@ -254,6 +262,9 @@ export class ViewProject {
   });
   protected readonly newIssueVariant = computed(() =>
     TABS_WITH_PRIMARY.includes(this.activeTab()) ? 'outline' : 'default'
+  );
+  protected readonly fillsPage = computed(() =>
+    TABS_FILLING_PAGE.includes(this.activeTab())
   );
 
   protected readonly issueCount = computed(
