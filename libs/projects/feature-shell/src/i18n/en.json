@@ -504,7 +504,13 @@
     "openPage": "Open issue page",
     "close": "Close",
     "retry": "Try again",
-    "notFound": "The issue {{ key }} does not exist, or you may not view it."
+    "notFound": "The issue {{ key }} does not exist, or you may not view it.",
+    "discard": {
+      "title": "Discard changes?",
+      "message": "The description of {{ key }} has changes that are not saved.",
+      "confirm": "Discard",
+      "cancel": "Keep editing"
+    }
   },
   "board": {
     "filterCards": "Filter cards",

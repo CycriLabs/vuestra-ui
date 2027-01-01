@@ -1,8 +1,9 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, viewChild } from '@angular/core';
 import { BoardMove } from '@vuestra/pro/board';
 import { ApiErrorBox, NotificationBox } from '@vuestra/components/notification';
 import { SkeletonDirective } from '@vuestra/components/skeleton';
 import { TranslocoDirective } from '@vuestra/core/i18n';
+import { Observable, of } from 'rxjs';
 import { ProjectScrumStore } from './project-scrum-store';
 import { ProjectSprintActions } from './project-sprint-actions';
 import { ViewProjectStore } from './view-project-store';
@@ -72,8 +73,14 @@ export class ProjectSprintBoard {
   protected readonly store = inject(ProjectScrumStore);
   protected readonly actions = inject(ProjectSprintActions);
   protected readonly canEdit = inject(ViewProjectStore).canEdit;
+  private readonly board = viewChild(SprintBoard);
   protected readonly projectQuery = this.store.projectQuery;
   protected readonly workflowQuery = this.store.workflowQuery;
+
+  /** Asks before an unsaved text of the open issue gets lost. */
+  confirmLeave(): Observable<boolean> {
+    return this.board()?.confirmLeave() ?? of(true);
+  }
 
   protected onMoved(move: BoardMove<ScrumIssue>) {
     // Cards are ordered by the board; only the workflow state is saved.

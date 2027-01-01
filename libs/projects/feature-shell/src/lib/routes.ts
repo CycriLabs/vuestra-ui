@@ -2,6 +2,7 @@ import { DEFAULT_DIALOG_CONFIG_PROVIDER } from '@vuestra/components/dialog';
 import { DataRoutes } from '@vuestra/core/common';
 import { provideProjectsI18nScope } from './i18n';
 import { ProjectsShell } from './projects-shell';
+import { issueBoardGuard } from './view-project/board-issue';
 
 export const PATH_PARAM_PROJECT_SLUG = 'projectSlug';
 export const PATH_PARAM_BUSINESS_ID = 'businessId';
@@ -74,6 +75,7 @@ export const routes = [
               },
               {
                 path: 'sprint',
+                ...issueBoardGuard,
                 loadComponent: () =>
                   import('./view-project/project-sprint-board').then(
                     m => m.ProjectSprintBoard
@@ -81,6 +83,7 @@ export const routes = [
               },
               {
                 path: 'boards',
+                ...issueBoardGuard,
                 loadComponent: () =>
                   import('./view-project/project-boards').then(
                     m => m.ProjectBoards

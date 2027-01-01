@@ -22,6 +22,14 @@ import { DemoComponents } from '../../../../components/demo-components';
           prompt you to confirm or cancel the action.
         </p>
       </demo-section>
+
+      <demo-section id="discard-changes" title="Discard Changes">
+        <button vxButton (click)="onDiscard()">Open Question</button>
+        <p>
+          The labels of both buttons can be set. With <code>dismissible</code>,
+          Escape and a click outside of the dialog cancel as well.
+        </p>
+      </demo-section>
     </demo-container>
   `,
 })
@@ -38,5 +46,17 @@ export class ConfirmationDialogDocs {
       .subscribe(() => {
         alert('Confirmed!');
       });
+  }
+
+  onDiscard() {
+    this.confirmationSvc
+      .open({
+        title: 'Discard changes?',
+        message: 'The text has changes that are not saved.',
+        confirmLabel: 'Discard',
+        cancelLabel: 'Keep editing',
+        dismissible: true,
+      })
+      .subscribe();
   }
 }
