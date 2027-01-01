@@ -9,6 +9,7 @@ export type RolePermission =
   | 'ai-nexus.chat.create'
   | 'ai-nexus.receipts.parse'
   | 'issues.create'
+  | 'persons.create'
   | 'posts.create'
   | 'projects.create'
   | 'workflows.manage';

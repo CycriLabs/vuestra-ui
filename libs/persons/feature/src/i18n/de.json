@@ -14,7 +14,6 @@
   "createPersonDialog": {
     "createTitle": "Neue Person erstellen",
     "editTitle": "Person bearbeiten",
-    "personType": "Personenart",
     "firstName": "Vorname",
     "firstNameHint": "Geben Sie den Vornamen ein",
     "firstNameError": "Bitte geben Sie einen gültigen Vornamen ein.",
@@ -23,6 +22,7 @@
     "email": "E-Mail",
     "emailHint": "Geben Sie die E-Mail-Adresse ein",
     "emailError": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+    "emailTaken": "Es gibt bereits eine Person mit dieser E-Mail-Adresse.",
     "create": "Erstellen",
     "update": "Aktualisieren",
     "cancel": "Abbrechen"

@@ -96,7 +96,6 @@ export {
 export { FloorPlansApi } from './lib/floor-plans-api';
 export { OrganizationsApi } from './lib/organizations-api';
 export {
-  PersonTypeMapping,
   type AddressDto,
   type PersonDto,
   type PersonsRequestParamDto,

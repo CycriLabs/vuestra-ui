@@ -54,6 +54,19 @@ describe('groupPermissions', () => {
     }
   });
 
+  it('should label the permission to create persons', () => {
+    const [group] = groupPermissions([
+      { key: 'persons.create', module: 'persons', description: '' },
+    ]);
+
+    expect(group.label).toBe('module.persons');
+    expect(group.permissions[0].label).toBe('permission.personsCreate');
+    for (const texts of [de, en]) {
+      expect(texts.module.persons).toBeTruthy();
+      expect(texts.permission.personsCreate).toBeTruthy();
+    }
+  });
+
   it('should label the permission to manage workflows', () => {
     const [group] = groupPermissions([
       { key: 'workflows.manage', module: 'projects', description: '' },

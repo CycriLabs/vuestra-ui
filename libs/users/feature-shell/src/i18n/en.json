@@ -1,8 +1,7 @@
 {
   "profile": {
     "viewProfile": "Profile",
-    "userError": "There is no person profile available for the given user.",
-    "createPerson": "Create Person Profile"
+    "userError": "Your profile could not be loaded. Please reload the page. If that does not help, contact an administrator."
   },
   "label": "Settings",
   "goToYourPersonalProfile": "Go to your personal profile",

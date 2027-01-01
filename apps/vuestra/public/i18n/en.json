@@ -227,10 +227,6 @@
     "archived": "Archived",
     "unknown": "Unknown"
   },
-  "personType": {
-    "natural": "Natural Person",
-    "juristic": "Juristic Person"
-  },
   "organizationRole": {
     "owner": "Owner",
     "admin": "Admin",

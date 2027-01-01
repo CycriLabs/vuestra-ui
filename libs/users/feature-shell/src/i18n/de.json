@@ -1,8 +1,7 @@
 {
   "profile": {
     "viewProfile": "Profil",
-    "userError": "Für den angegebenen Benutzer ist kein Personenprofil verfügbar.",
-    "createPerson": "Personenprofil erstellen"
+    "userError": "Ihr Profil konnte nicht geladen werden. Bitte laden Sie die Seite neu. Wenn das nicht hilft, wenden Sie sich an einen Administrator."
   },
   "label": "Einstellungen",
   "goToYourPersonalProfile": "Zu Ihrem persönlichen Profil wechseln",

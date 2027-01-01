@@ -33,6 +33,8 @@ export class PersonsOverviewStore extends composeMixins(Pagination) {
       return;
     }
 
+    // the dialog starts without the error of an earlier attempt
+    this.createPersonMutation.reset();
     this.dialogService.open(CreatePersonDialog, {
       injector: this.injector,
     });
