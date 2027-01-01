@@ -8,8 +8,13 @@ import { AuthService } from './auth.service';
 class Page {}
 
 describe('AuthGuard', () => {
-  function setup(isAuthenticated: boolean, login: () => Promise<boolean>) {
+  function setup(
+    isAuthenticated: boolean,
+    login: () => Promise<boolean>,
+    sessionEnded = false
+  ) {
     const auth = {
+      sessionEnded: () => sessionEnded,
       canActivateProtectedRoutes: () => isAuthenticated,
       runInitialLoginSequence: vi.fn(login),
     };
@@ -42,7 +47,7 @@ describe('AuthGuard', () => {
     router.navigateByUrl('/issues').then(settled, settled);
     await new Promise(resolve => setTimeout(resolve, 20));
 
-    expect(auth.runInitialLoginSequence).toHaveBeenCalledWith(true);
+    expect(auth.runInitialLoginSequence).toHaveBeenCalledWith(true, undefined);
     expect(settled).not.toHaveBeenCalled();
     expect(router.getCurrentNavigation()?.initialUrl.toString()).toBe(
       '/issues'
@@ -63,5 +68,26 @@ describe('AuthGuard', () => {
     await router.navigateByUrl('/issues');
 
     expect(router.url).toBe('/');
+  });
+
+  it('returns to the clicked page, not to the current one', async () => {
+    const { auth, router } = setup(false, () => Promise.resolve(true));
+    await router.navigateByUrl('/');
+
+    await router.navigateByUrl('/issues?state=s1');
+
+    expect(auth.runInitialLoginSequence).toHaveBeenCalledWith(
+      true,
+      '/issues?state=s1'
+    );
+  });
+
+  it('keeps the page of an ended session if the login cannot be started', async () => {
+    const { router } = setup(false, () => Promise.resolve(false), true);
+    await router.navigateByUrl('/?page=2');
+
+    expect(await router.navigateByUrl('/issues')).toBe(false);
+
+    expect(router.url).toBe('/?page=2');
   });
 });

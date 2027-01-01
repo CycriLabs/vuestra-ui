@@ -1,7 +1,7 @@
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
-import { AuthService } from '@vuestra/core/auth';
+import { AuthGuard, AuthService, checkSession } from '@vuestra/core/auth';
 import { appRoutes } from './app.routes';
 
 describe('appRoutes', () => {
@@ -14,6 +14,7 @@ describe('appRoutes', () => {
           useValue: {
             isAuthenticated: signal(isAuthenticated),
             canActivateProtectedRoutes: signal(isAuthenticated),
+            checkSession: () => Promise.resolve(),
             runInitialLoginSequence: vi.fn(),
           },
         },
@@ -32,5 +33,17 @@ describe('appRoutes', () => {
 
   it('should start with the dashboard for authenticated users', async () => {
     expect(await navigateToRoot(true)).toBe('/dashboard');
+  });
+
+  it('should ask for the login or check for a session on every page', () => {
+    const unguarded = appRoutes
+      .filter(({ redirectTo }) => redirectTo === undefined)
+      .filter(
+        ({ canActivate }) =>
+          !canActivate?.includes(AuthGuard) &&
+          !canActivate?.includes(checkSession)
+      );
+
+    expect(unguarded).toEqual([]);
   });
 });

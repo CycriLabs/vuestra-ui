@@ -1,12 +1,40 @@
 import { computed, inject, Service, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Logger } from '@vuestra/core/logging';
 import {
-  OAuthErrorEvent,
+  OAuthInfoEvent,
   OAuthService,
   OAuthStorage,
 } from 'angular-oauth2-oidc';
-import { filter } from 'rxjs';
-import { loginOptions, urlAfterFailedLogin } from './login-options';
+import { filter, fromEvent, merge, Subject } from 'rxjs';
+import {
+  LoginAnswer,
+  loginOptions,
+  QUIET_CHECK,
+  readLoginAnswer,
+  urlAfterFailedLogin,
+} from './login-options';
+import { SignedInMarker } from './signed-in-marker';
+
+/** Session storage entry of a tab that has done its quiet check. */
+const SESSION_CHECKED = 'session_checked';
+const REQUESTED_ROUTE = 'requested_route';
+
+/** Waiting times before a failed renewal is tried again, at most ten times. */
+const RETRY_DELAYS_MS = [5, 10, 20, 40, 60, 60, 60, 60, 60, 60].map(
+  seconds => seconds * 1000
+);
+/** A token that expires within this time may not reach the backend in time. */
+const EXPIRY_MARGIN_MS = 5000;
+
+/**
+ * Whether the identity provider refused a renewal, so that the session has
+ * ended. Timeouts and rate limits say nothing about the session.
+ */
+function isRefusal(error: unknown): boolean {
+  const status = (error as { status?: number } | null)?.status ?? 0;
+  return status >= 400 && status < 500 && status !== 408 && status !== 429;
+}
 
 /**
  * TODO(Marc): what to do with this?!
@@ -30,86 +58,321 @@ export class AuthService {
   private readonly logger = inject(Logger);
   private readonly oAuthService = inject(OAuthService);
   private readonly storage = inject(OAuthStorage);
+  private readonly marker = inject(SignedInMarker);
 
   private readonly _isAuthenticated = signal(false);
   private readonly _signInFailed = signal(false);
+  private readonly _sessionEnded = signal(false);
+  private readonly _signedOut = new Subject<void>();
 
+  /** Whether the first page opens; the user sees nothing before that. */
+  private started = false;
+  private renewal?: Promise<void>;
+  private retries = 0;
+  private retryTimer?: ReturnType<typeof setTimeout>;
+
+  /** Stays `true` after the session has ended, so that the page stays open. */
   readonly isAuthenticated = this._isAuthenticated.asReadonly();
   /** Whether the sign-in that led to this page failed. */
   readonly signInFailed = this._signInFailed.asReadonly();
+  /** Whether the session ended while the page was open. */
+  readonly sessionEnded = this._sessionEnded.asReadonly();
+  /**
+   * The tokens of this tab are gone without a redirect, mostly because the user
+   * signed out in another tab. The app has to remove the data of the user.
+   */
+  readonly signedOut = this._signedOut.asObservable();
   readonly user = computed(() =>
     this.isAuthenticated() ? this.createUser() : null
   );
-  readonly canActivateProtectedRoutes = computed(() => this.isAuthenticated());
+  readonly canActivateProtectedRoutes = computed(
+    () => this.isAuthenticated() && !this.sessionEnded()
+  );
 
   constructor() {
-    this.oAuthService.events.subscribe(() =>
-      this._isAuthenticated.set(this.oAuthService.hasValidAccessToken())
-    );
+    this.oAuthService.events.subscribe(() => this.updateAuthenticated());
 
     this.oAuthService.events
       .pipe(filter(e => ['token_received'].includes(e.type)))
       .subscribe(() => this.oAuthService.loadUserProfile());
 
+    // The library has its own renewal, but it does not try again
     this.oAuthService.events
       .pipe(
-        filter(e => e instanceof OAuthErrorEvent),
-        filter(e => e.type === 'code_error')
+        filter(e => e.type === 'token_expires'),
+        filter(e => (e as OAuthInfoEvent).info === 'access_token'),
+        filter(() => this.started)
       )
-      .subscribe(e => this.onLoginError(e));
+      .subscribe(() => void this.renewToken());
 
-    this.oAuthService.setupAutomaticSilentRefresh();
-    this._isAuthenticated.set(this.oAuthService.hasValidAccessToken());
+    this.followOtherTabs();
+    this.updateAuthenticated();
   }
 
   /**
    * Signs in with the answer of the identity provider, or starts a login with
    * `forceLogin`. After a failed login it does nothing: a login that is refused
    * at once would otherwise repeat forever, so the next one waits for the user.
+   *
+   * @param requestedUrl The page to open after the login, if it is not the
+   * current one
    */
-  async runInitialLoginSequence(forceLogin = false): Promise<boolean> {
+  async runInitialLoginSequence(
+    forceLogin = false,
+    requestedUrl?: string
+  ): Promise<boolean> {
     if (this.signInFailed()) {
       return false;
     }
 
+    const answer = this.readOwnAnswer();
+    if (!answer && !this.marker.isSet()) {
+      // signed out in another tab while this one was closed or discarded
+      this.discardTokens();
+    }
+
     try {
-      const options = loginOptions(window.location.search);
-      const result = forceLogin
-        ? await this.oAuthService.loadDiscoveryDocumentAndLogin(options)
-        : await this.oAuthService.loadDiscoveryDocumentAndTryLogin(options);
-
-      if (forceLogin && !result) {
-        // A redirect to the identity provider was initiated. Return a
-        // never-resolving promise to keep APP_INITIALIZER pending until the
-        // browser navigates away, preventing a flash of the app shell.
-        // eslint-disable-next-line @typescript-eslint/no-empty-function
-        return new Promise<boolean>(() => {});
+      await this.oAuthService.loadDiscoveryDocumentAndTryLogin(
+        loginOptions(window.location.search)
+      );
+      if (answer) {
+        this.marker.set();
+      } else if (this.isTokenDue()) {
+        await this.renewToken();
       }
-
-      return result;
     } catch (e) {
-      this.logger.error('Error during authentication', e);
+      if (answer) {
+        this.onLoginFailed(answer);
+      }
+      if (!answer?.quiet) {
+        this.logger.error('Error during authentication', e);
+      }
+      this.start();
       return false;
+    }
+
+    if (forceLogin && !this.hasValidTokens()) {
+      if (requestedUrl) {
+        this.storage.setItem(REQUESTED_ROUTE, requestedUrl);
+      }
+      this.oAuthService.initLoginFlow();
+      return this.untilRedirect();
+    }
+    this.start();
+    return true;
+  }
+
+  /**
+   * Asks the identity provider without a form whether there is a session, with
+   * a redirect of the whole page. It does so only once per tab, and only if
+   * somebody has signed in in this browser before.
+   */
+  async checkSession(): Promise<void> {
+    if (
+      this.isAuthenticated() ||
+      this.signInFailed() ||
+      !this.marker.isSet() ||
+      this.storage.getItem(SESSION_CHECKED) ||
+      !this.oAuthService.discoveryDocumentLoaded
+    ) {
+      return;
+    }
+    // before the redirect, so that no answer can lead to a second check
+    this.storage.setItem(SESSION_CHECKED, 'true');
+    this.rememberCurrentPage();
+    this.oAuthService.initLoginFlow(QUIET_CHECK, { prompt: 'none' });
+    return this.untilRedirect();
+  }
+
+  /** Whether the access token is too old for a request to the backend. */
+  isTokenExpired(): boolean {
+    return (
+      this.canRenew() &&
+      Date.now() >
+        this.oAuthService.getAccessTokenExpiration() - EXPIRY_MARGIN_MS
+    );
+  }
+
+  isIdentityProvider(url: string): boolean {
+    return url.startsWith(this.oAuthService.issuer ?? '');
+  }
+
+  /**
+   * Gets a new access token. Never rejects: if the identity provider refuses
+   * it, the session has ended; if it does not answer, it is asked again.
+   */
+  renewToken(): Promise<void> {
+    return (this.renewal ??= this.requestToken().finally(
+      () => (this.renewal = undefined)
+    ));
+  }
+
+  private async requestToken(): Promise<void> {
+    clearTimeout(this.retryTimer);
+    try {
+      if (!this.oAuthService.discoveryDocumentLoaded) {
+        await this.oAuthService.loadDiscoveryDocument();
+      }
+    } catch {
+      this.retryLater();
+      return;
+    }
+    if (!this.canRenew()) {
+      return;
+    }
+    try {
+      await this.oAuthService.refreshToken();
+      this.retries = 0;
+      // the answer may arrive after the user signed out in another tab
+      this.leaveIfSignedOut();
+    } catch (e) {
+      if (!this.canRenew()) {
+        return;
+      }
+      if (isRefusal(e)) {
+        this.endSession();
+      } else {
+        this.retryLater();
+      }
     }
   }
 
-  /** Only the answer to the login started last in this browser counts. */
-  private onLoginError({ params }: OAuthErrorEvent) {
-    const state = (params as { state?: string }).state;
-    const nonce = state?.split(this.oAuthService.nonceStateSeparator ?? ';')[0];
-    if (!nonce || nonce !== this.storage.getItem('nonce')) {
-      return;
+  /** Later occasions, e.g. the next request, renew the token as well. */
+  private retryLater() {
+    clearTimeout(this.retryTimer);
+    const delay = RETRY_DELAYS_MS[this.retries];
+    if (delay && this.canRenew()) {
+      this.retries++;
+      this.retryTimer = setTimeout(() => void this.renewToken(), delay);
     }
+  }
 
+  private endSession() {
+    if (this.started && this.isAuthenticated()) {
+      // the page keeps its user, whose claims go away with the tokens
+      this.user();
+      this._sessionEnded.set(true);
+    }
+    this.discardTokens();
+  }
+
+  private canRenew(): boolean {
+    return !!this.oAuthService.getRefreshToken();
+  }
+
+  /** Whether the access token has expired or is about to. */
+  private isTokenDue(): boolean {
+    const storedAt = Number(this.storage.getItem('access_token_stored_at'));
+    const lifetime = this.oAuthService.getAccessTokenExpiration() - storedAt;
+    return (
+      this.canRenew() &&
+      Date.now() >=
+        storedAt + lifetime * (this.oAuthService.timeoutFactor ?? 0.75)
+    );
+  }
+
+  private hasValidTokens(): boolean {
+    return (
+      this.oAuthService.hasValidIdToken() &&
+      this.oAuthService.hasValidAccessToken()
+    );
+  }
+
+  /** An open page keeps its user until the session is known to have ended. */
+  private updateAuthenticated() {
+    this._isAuthenticated.update(
+      current =>
+        this.sessionEnded() ||
+        this.oAuthService.hasValidAccessToken() ||
+        (current && this.canRenew())
+    );
+  }
+
+  private start() {
+    if (!this.started) {
+      this.started = true;
+      if (this.isTokenDue()) {
+        void this.renewToken();
+      }
+    }
+  }
+
+  /** Browsers report a sign-out to all other tabs, but not to frozen ones. */
+  private followOtherTabs() {
+    fromEvent(window, 'storage')
+      .pipe(takeUntilDestroyed())
+      .subscribe(() => this.leaveIfSignedOut());
+
+    merge(
+      fromEvent(document, 'visibilitychange').pipe(
+        filter(() => document.visibilityState === 'visible')
+      ),
+      fromEvent(window, 'pageshow'),
+      fromEvent(window, 'online')
+    )
+      .pipe(
+        takeUntilDestroyed(),
+        filter(() => this.started)
+      )
+      .subscribe(() => {
+        this.leaveIfSignedOut();
+        this.retries = 0;
+        if (this.isTokenDue()) {
+          void this.renewToken();
+        }
+      });
+  }
+
+  private leaveIfSignedOut() {
+    if (this.started && this.isAuthenticated() && !this.marker.isSet()) {
+      this._sessionEnded.set(false);
+      this.discardTokens();
+      this._signedOut.next();
+    }
+  }
+
+  /** Removes the tokens of this tab and keeps the session. */
+  private discardTokens() {
+    clearTimeout(this.retryTimer);
+    this.oAuthService.logOut(true);
+  }
+
+  /** Only the answer to the login started last in this tab counts. */
+  private readOwnAnswer(): LoginAnswer | null {
+    const answer = readLoginAnswer(
+      window.location.search,
+      this.oAuthService.nonceStateSeparator
+    );
+    return answer?.nonce && answer.nonce === this.storage.getItem('nonce')
+      ? answer
+      : null;
+  }
+
+  private onLoginFailed({ quiet }: LoginAnswer) {
     window.history.replaceState(
       null,
       '',
       urlAfterFailedLogin(
         window.location,
-        this.storage.getItem('requested_route')
+        this.storage.getItem(REQUESTED_ROUTE)
       )
     );
-    this._signInFailed.set(!this.oAuthService.hasValidAccessToken());
+    // without a session, the answer to a quiet check is always an error
+    this._signInFailed.set(!quiet && !this.oAuthService.hasValidAccessToken());
+  }
+
+  private rememberCurrentPage() {
+    const { pathname, search, hash } = window.location;
+    this.storage.setItem(REQUESTED_ROUTE, pathname + search + hash);
+  }
+
+  /**
+   * Never resolves. It keeps the initializer or the navigation pending until
+   * the browser leaves the page, and prevents a flash of the app shell.
+   */
+  private untilRedirect(): Promise<never> {
+    // eslint-disable-next-line @typescript-eslint/no-empty-function
+    return new Promise<never>(() => {});
   }
 
   private createUser(): UserDto | null {
@@ -129,11 +392,34 @@ export class AuthService {
   }
 
   signIn() {
+    if (this.sessionEnded()) {
+      this.rememberCurrentPage();
+    }
     this.oAuthService.initLoginFlow();
   }
 
-  signOut(redirectToSignIn = false) {
-    this.oAuthService.logOut();
+  /** Ends the session and signs out all tabs. */
+  async signOut(redirectToSignIn = false): Promise<void> {
+    this.marker.remove();
+    this._sessionEnded.set(false);
+
+    if (!this.oAuthService.discoveryDocumentLoaded) {
+      try {
+        await this.oAuthService.loadDiscoveryDocument();
+      } catch (e) {
+        // leaves the page at least; the session stays until its idle time ends
+        this.logger.error('Could not end the session', e);
+        this.discardTokens();
+        this._signedOut.next();
+        return;
+      }
+    }
+    this.oAuthService.logOut(
+      // the identity provider needs one of both to return to the app
+      this.oAuthService.getIdToken()
+        ? {}
+        : { client_id: this.oAuthService.clientId }
+    );
     if (redirectToSignIn) {
       this.runInitialLoginSequence(true);
     }

@@ -1,12 +1,29 @@
 import { LoginOptions } from 'angular-oauth2-oidc';
 
+/** Marks the login of a quiet check in its `state`. */
+export const QUIET_CHECK = 'quiet';
+
+export interface LoginAnswer {
+  nonce: string;
+  /** Whether it answers a quiet check, which the user knows nothing about. */
+  quiet: boolean;
+}
+
 /**
- * Whether the query string is the answer of the identity provider to a login:
+ * Reads the answer of the identity provider to a login from the query string:
  * `state` together with a `code`, or with an `error` if the login failed.
  */
-function isLoginResponse(search: string): boolean {
+export function readLoginAnswer(
+  search: string,
+  separator = ';'
+): LoginAnswer | null {
   const params = new URLSearchParams(search);
-  return params.has('state') && (params.has('code') || params.has('error'));
+  const state = params.get('state');
+  if (state === null || !(params.has('code') || params.has('error'))) {
+    return null;
+  }
+  const [nonce, appState] = state.split(separator);
+  return { nonce, quiet: appState === QUIET_CHECK };
 }
 
 /**
@@ -15,7 +32,7 @@ function isLoginResponse(search: string): boolean {
  * its own: it removes them from the URL and rejects the unknown `state`.
  */
 export function loginOptions(search: string): LoginOptions {
-  return isLoginResponse(search)
+  return readLoginAnswer(search)
     ? {}
     : {
         // read instead of the URL; without the question mark the library
@@ -35,12 +52,18 @@ export function urlAfterFailedLogin(
   { origin, pathname, search, hash }: Location,
   requestedRoute: string | null
 ): string {
-  if (requestedRoute?.split('?')[0] === pathname) {
+  if (requestedRoute?.split(/[?#]/)[0] === pathname) {
     return origin + requestedRoute;
   }
   const params = new URLSearchParams(search);
-  ['error', 'error_description', 'error_uri', 'iss'].forEach(name =>
-    params.delete(name)
-  );
+  [
+    'state',
+    'session_state',
+    'code',
+    'error',
+    'error_description',
+    'error_uri',
+    'iss',
+  ].forEach(name => params.delete(name));
   return origin + pathname + (params.size ? `?${params}` : '') + hash;
 }

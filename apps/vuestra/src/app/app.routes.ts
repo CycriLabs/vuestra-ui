@@ -1,6 +1,6 @@
 import { inject } from '@angular/core';
 import { Router } from '@angular/router';
-import { AuthGuard, AuthService } from '@vuestra/core/auth';
+import { AuthGuard, AuthService, checkSession } from '@vuestra/core/auth';
 import { DataRoutes } from '@vuestra/core/common';
 
 export const appRoutes: DataRoutes = [
@@ -20,6 +20,7 @@ export const appRoutes: DataRoutes = [
     path: 'blog',
     loadChildren: () => import('@vuestra/blog/feature-shell'),
     title: 'blog',
+    canActivate: [checkSession],
   },
   {
     path: 'dashboard',
@@ -34,8 +35,9 @@ export const appRoutes: DataRoutes = [
     // The landing page is only meant for anonymous users, authenticated users
     // start with their dashboard instead.
     canActivate: [
+      checkSession,
       () =>
-        !inject(AuthService).isAuthenticated() ||
+        !inject(AuthService).canActivateProtectedRoutes() ||
         inject(Router).createUrlTree(['/dashboard']),
     ],
   },
@@ -85,6 +87,7 @@ export const appRoutes: DataRoutes = [
     path: 'error',
     loadChildren: () => import('./error.routes'),
     title: 'error',
+    canActivate: [checkSession],
   },
   {
     path: '',
@@ -95,5 +98,6 @@ export const appRoutes: DataRoutes = [
     path: '**',
     loadComponent: () => import('./not-found-view/not-found-view'),
     title: 'not-found',
+    canActivate: [checkSession],
   },
 ];

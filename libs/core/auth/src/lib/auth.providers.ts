@@ -1,3 +1,4 @@
+import { HTTP_INTERCEPTORS } from '@angular/common/http';
 import {
   EnvironmentProviders,
   inject,
@@ -7,6 +8,7 @@ import {
 import { AuthConfig, provideOAuthClient } from 'angular-oauth2-oidc';
 import { AuthConfigOptions, createAuthConfig } from './auth-config-creator';
 import { AuthService } from './auth.service';
+import { TokenRenewalInterceptor } from './token-renewal.interceptor';
 
 export function authAppInitializerFactory(
   authService: AuthService,
@@ -27,6 +29,12 @@ export function provideAuth(config: AuthConfigOptions): EnvironmentProviders {
     {
       provide: AuthConfig,
       useFactory: () => createAuthConfig(Object.assign({}, config)),
+    },
+    // before the interceptor of the library, which adds the token
+    {
+      provide: HTTP_INTERCEPTORS,
+      useClass: TokenRenewalInterceptor,
+      multi: true,
     },
     provideOAuthClient({
       resourceServer: {
