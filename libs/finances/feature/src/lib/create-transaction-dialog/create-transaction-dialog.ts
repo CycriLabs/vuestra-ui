@@ -153,7 +153,7 @@ export interface CreateTransactionDialogData {
             </vx-collection-select>
           </vx-form-field>
 
-          <vx-form-field class="-mb-7 w-full">
+          <vx-form-field class="w-full">
             <label for="description" vxLabel>
               {{ t('sec-transaction-dialog.description') }}
             </label>
