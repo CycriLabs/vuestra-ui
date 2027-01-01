@@ -10,7 +10,8 @@ export type RolePermission =
   | 'ai-nexus.receipts.parse'
   | 'issues.create'
   | 'posts.create'
-  | 'projects.create';
+  | 'projects.create'
+  | 'workflows.manage';
 
 export interface ProfilePermissionsDto {
   /** Keys of the permissions; may contain ones the UI does not know. */

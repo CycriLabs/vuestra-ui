@@ -10,6 +10,7 @@ const PERMISSION_LABELS: Record<RolePermission, string> = {
   'issues.create': 'permission.issuesCreate',
   'posts.create': 'permission.postsCreate',
   'projects.create': 'permission.projectsCreate',
+  'workflows.manage': 'permission.workflowsManage',
 };
 
 const MODULE_LABELS: Record<string, string> = {
