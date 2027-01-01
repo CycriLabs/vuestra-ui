@@ -1,4 +1,10 @@
-import { Component, computed, inject, Signal } from '@angular/core';
+import {
+  Component,
+  computed,
+  inject,
+  Signal,
+  viewChildren,
+} from '@angular/core';
 import {
   VpBoard,
   VpBoardCardDef,
@@ -15,6 +21,8 @@ import { SkeletonDirective } from '@vuestra/components/skeleton';
 import { translateSignal, TranslocoDirective } from '@vuestra/core/i18n';
 import { IssueCard, IssueCardModel } from '@vuestra/projects/ui';
 import { assigneeOptions, boardFilters, issueFilter } from './board-filters';
+import { boardIssue } from './board-issue';
+import { IssueSidebar } from './issue-sidebar';
 import {
   isKanbanTransition,
   kanbanColumnOf,
@@ -52,6 +60,7 @@ interface KanbanCard {
     NotificationBox,
     SkeletonDirective,
     IssueCard,
+    IssueSidebar,
     FilterBar,
   ],
   template: `
@@ -130,36 +139,52 @@ interface KanbanCard {
           }
         </div>
 
-        @if (boards().length === 0) {
-          <vx-notification-box type="info">
-            {{ t('noBoards') }}
-          </vx-notification-box>
-        } @else if (issuesQuery.isError()) {
-          <vx-api-error-box [query]="issuesQuery" />
-        } @else if (issuesQuery.isLoading()) {
-          <div *vxSkeleton="true; height: '300px'"></div>
-        } @else if (board()) {
-          <vp-board
-            class="min-h-80 grow basis-0"
-            [addLabel]="newIssue()"
-            [canAdd]="canAdd"
-            [canDrop]="canDrop"
-            [columnOf]="stateOf"
-            [columns]="columns()"
-            [disabled]="moving() || !canEdit()"
-            [emptyLabel]="noIssues()"
-            [items]="filteredCards()"
-            [swimlaneOf]="swimlaneOf"
-            [swimlanes]="swimlanes()"
-            [trackBy]="idOf"
-            (add)="createIssue()"
-            (moved)="onMoved($event)"
-          >
-            <ng-template let-card vpBoardCard>
-              <issue-card [issue]="card.issue" />
-            </ng-template>
-          </vp-board>
-        }
+        <div class="flex min-h-80 grow basis-0 gap-4">
+          <div class="flex min-w-0 flex-1 flex-col">
+            @if (boards().length === 0) {
+              <vx-notification-box type="info">
+                {{ t('noBoards') }}
+              </vx-notification-box>
+            } @else if (issuesQuery.isError()) {
+              <vx-api-error-box [query]="issuesQuery" />
+            } @else if (issuesQuery.isLoading()) {
+              <div *vxSkeleton="true; height: '300px'"></div>
+            } @else if (board()) {
+              <vp-board
+                class="min-h-0 flex-1"
+                [addLabel]="newIssue()"
+                [canAdd]="canAdd"
+                [canDrop]="canDrop"
+                [columnOf]="stateOf"
+                [columns]="columns()"
+                [disabled]="moving() || !canEdit()"
+                [emptyLabel]="noIssues()"
+                [items]="filteredCards()"
+                [swimlaneOf]="swimlaneOf"
+                [swimlanes]="swimlanes()"
+                [trackBy]="idOf"
+                (add)="createIssue()"
+                (moved)="onMoved($event)"
+              >
+                <ng-template let-card vpBoardCard>
+                  <issue-card
+                    [active]="card.issue.businessId === openIssue.key()"
+                    [issue]="card.issue"
+                    (opened)="openIssue.open(card.issue.businessId)"
+                  />
+                </ng-template>
+              </vp-board>
+            }
+          </div>
+
+          @if (openIssue.key(); as key) {
+            <issue-sidebar
+              [businessId]="key"
+              [projectSlug]="projectQuery.data()?.slug ?? ''"
+              (closed)="openIssue.close()"
+            />
+          }
+        </div>
       } @else {
         <div *vxSkeleton="true; height: '300px'"></div>
       }
@@ -181,12 +206,14 @@ export class ProjectBoards {
   protected readonly issuesQuery = this.store.issuesQuery;
 
   protected readonly boards = this.store.boards;
-  protected readonly selectedBoardId = this.store.selectedBoardId;
   protected readonly board = this.store.board;
 
   /** Disables moving cards while a move is saved. */
   protected readonly moving: Signal<boolean> =
     this.store.moveIssueMutation.isPending;
+
+  private readonly issueCards = viewChildren(IssueCard);
+  protected readonly openIssue = boardIssue(this.issueCards);
 
   protected readonly filters = boardFilters(() => this.assigneeOptions());
 
@@ -290,7 +317,7 @@ export class ProjectBoards {
 
   protected selectBoard(id: unknown) {
     if (typeof id === 'string') {
-      this.selectedBoardId.set(id);
+      this.store.selectBoard(id);
     }
   }
 

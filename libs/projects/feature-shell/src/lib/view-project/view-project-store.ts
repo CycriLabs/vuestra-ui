@@ -1,4 +1,4 @@
-import { computed, inject, Injector } from '@angular/core';
+import { computed, inject, Injector, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { AccessDto, includesPermission } from '@vuestra/access/api';
 import { PermissionsService } from '@vuestra/access/data-access';
@@ -52,6 +52,9 @@ export class ViewProjectStore {
   private readonly projectSlug = injectParams<string>(PATH_PARAM_PROJECT_SLUG, {
     required: true,
   });
+
+  /** Whether an issue is open in the sidebar of a board. */
+  readonly issueSidebarOpen = signal(false);
 
   readonly projectQuery = injectQuery(() =>
     this.projectsRepository.project(this.projectSlug())

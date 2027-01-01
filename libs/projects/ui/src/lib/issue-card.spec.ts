@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideRouter, Router } from '@angular/router';
+import { provideRouter } from '@angular/router';
 import { formatEstimation, IssueCard, IssueCardModel } from './issue-card';
 import { provideUiTesting } from './testing';
 
@@ -17,10 +17,11 @@ const ISSUE: IssueCardModel = {
 @Component({
   selector: 'test-host',
   imports: [IssueCard],
-  template: ` <issue-card [issue]="issue()" /> `,
+  template: ` <issue-card [issue]="issue()" (opened)="opened()" /> `,
 })
 class TestHost {
   readonly issue = signal<IssueCardModel>(ISSUE);
+  readonly opened = vi.fn();
 }
 
 describe('formatEstimation', () => {
@@ -98,15 +99,22 @@ describe('IssueCard', () => {
     expect(links[0].getAttribute('href')).toBe('/projects/eam/issues/EAM-42');
   });
 
-  it('opens the issue on click', async () => {
-    const router = TestBed.inject(Router);
-    const navigate = vi.spyOn(router, 'navigateByUrl').mockResolvedValue(true);
+  it('reports a plain click instead of navigating', () => {
+    const event = new MouseEvent('click', { bubbles: true, cancelable: true });
+    element.querySelector('a')?.dispatchEvent(event);
 
-    element.querySelector('a')?.click();
-
-    expect(navigate).toHaveBeenCalledWith(
-      router.createUrlTree(['/projects', 'eam', 'issues', 'EAM-42']),
-      expect.anything()
-    );
+    expect(fixture.componentInstance.opened).toHaveBeenCalledTimes(1);
+    expect(event.defaultPrevented).toBe(true);
   });
+
+  it.each(['ctrlKey', 'metaKey', 'shiftKey'])(
+    'leaves a click with %s to the browser',
+    key => {
+      const event = new MouseEvent('click', { cancelable: true, [key]: true });
+      element.querySelector('a')?.dispatchEvent(event);
+
+      expect(fixture.componentInstance.opened).not.toHaveBeenCalled();
+      expect(event.defaultPrevented).toBe(false);
+    }
+  );
 });

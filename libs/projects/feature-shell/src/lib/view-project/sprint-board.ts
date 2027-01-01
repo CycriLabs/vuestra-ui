@@ -4,6 +4,7 @@ import {
   computed,
   input,
   output,
+  viewChildren,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Button } from '@vuestra/components/button';
@@ -29,6 +30,8 @@ import {
 } from '@vuestra/projects/ui';
 import { parseISO } from 'date-fns';
 import { assigneeOptions, boardFilters, issueFilter } from './board-filters';
+import { boardIssue } from './board-issue';
+import { IssueSidebar } from './issue-sidebar';
 import {
   isKanbanTransition,
   kanbanColumnOf,
@@ -61,6 +64,7 @@ import {
     Card,
     Icon,
     IssueCard,
+    IssueSidebar,
     Progress,
     SprintEndTag,
     Tag,
@@ -129,21 +133,35 @@ import {
         </a>
       </vx-filter-bar>
 
-      <vp-board
-        class="min-h-80 grow basis-0"
-        [canDrop]="canDrop"
-        [columnOf]="stateOf"
-        [columns]="columns()"
-        [disabled]="disabled() || readonly()"
-        [emptyLabel]="noIssues()"
-        [items]="filteredIssues()"
-        [trackBy]="idOf"
-        (moved)="moved.emit($event)"
-      >
-        <ng-template let-issue vpBoardCard>
-          <issue-card [issue]="card(issue)" />
-        </ng-template>
-      </vp-board>
+      <div class="flex min-h-80 grow basis-0 gap-4">
+        <vp-board
+          class="min-w-0 flex-1"
+          [canDrop]="canDrop"
+          [columnOf]="stateOf"
+          [columns]="columns()"
+          [disabled]="disabled() || readonly()"
+          [emptyLabel]="noIssues()"
+          [items]="filteredIssues()"
+          [trackBy]="idOf"
+          (moved)="moved.emit($event)"
+        >
+          <ng-template let-issue vpBoardCard>
+            <issue-card
+              [active]="issue.businessId === openIssue.key()"
+              [issue]="card(issue)"
+              (opened)="openIssue.open(issue.businessId)"
+            />
+          </ng-template>
+        </vp-board>
+
+        @if (openIssue.key(); as key) {
+          <issue-sidebar
+            [businessId]="key"
+            [projectSlug]="projectSlug()"
+            (closed)="openIssue.close()"
+          />
+        }
+      </div>
     </ng-container>
   `,
   host: {
@@ -169,6 +187,9 @@ export class SprintBoard {
   readonly completeSprint = output<SprintDto>();
 
   protected readonly dateFormat = { dateStyle: 'medium' } as const;
+
+  private readonly issueCards = viewChildren(IssueCard);
+  protected readonly openIssue = boardIssue(this.issueCards);
 
   protected readonly filters = boardFilters(() => this.assigneeOptions());
 

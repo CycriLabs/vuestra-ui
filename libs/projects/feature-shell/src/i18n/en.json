@@ -498,6 +498,13 @@
     "remaining": "Remaining",
     "selectDate": "Select date"
   },
+  "issueSidebar": {
+    "label": "Issue {{ key }}",
+    "openPage": "Open issue page",
+    "close": "Close",
+    "retry": "Try again",
+    "notFound": "The issue {{ key }} does not exist, or you may not view it."
+  },
   "board": {
     "filterCards": "Filter cards",
     "assignee": "Assignee",

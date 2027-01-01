@@ -1,5 +1,15 @@
-import { Component, computed, input } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Location } from '@angular/common';
+import {
+  booleanAttribute,
+  Component,
+  computed,
+  ElementRef,
+  inject,
+  input,
+  output,
+  viewChild,
+} from '@angular/core';
+import { Router } from '@angular/router';
 import { Avatar } from '@vuestra/components/avatar';
 import { Icon } from '@vuestra/components/icon';
 import { IssueDto, ProjectDto } from '@vuestra/projects/api';
@@ -37,16 +47,21 @@ export function formatEstimation(minutes: number): string {
 /**
  * Compact issue card for boards: the title first, then the type, key,
  * estimate, the priority unless it's Normal and the assignee if there is one.
- * Clicking the card opens the issue. The assignee has to be resolved by the
+ * The card is a link to the page of the issue, e.g. for a new tab; a plain
+ * click or Enter emits `opened` instead. The assignee has to be resolved by the
  * consumer.
  */
 @Component({
   selector: 'issue-card',
-  imports: [RouterLink, Avatar, Icon, IssueKey, IssuePriorityLabel],
+  imports: [Avatar, Icon, IssueKey, IssuePriorityLabel],
   template: `
     <a
+      #link
       class="bg-card text-card-foreground hover:border-ring/50 flex flex-col gap-2 rounded-lg border px-3 py-2.5 shadow-xs"
-      [routerLink]="link()"
+      [attr.aria-current]="active() || null"
+      [class.border-ring]="active()"
+      [href]="href()"
+      (click)="onClick($event)"
     >
       <span class="line-clamp-2 text-sm font-medium break-words">
         {{ issue().title }}
@@ -89,15 +104,45 @@ export function formatEstimation(minutes: number): string {
 })
 export class IssueCard {
   readonly issue = input.required<IssueCardModel>();
+  /** Marks the card of the issue that is open beside the board. */
+  readonly active = input(false, { transform: booleanAttribute });
 
-  protected readonly link = computed(() => [
-    '/projects',
-    this.issue().project.slug,
-    'issues',
-    this.issue().businessId,
-  ]);
+  readonly opened = output<void>();
+
+  private readonly router = inject(Router);
+  private readonly location = inject(Location);
+  private readonly link =
+    viewChild.required<ElementRef<HTMLAnchorElement>>('link');
+
+  // not a `routerLink`, which would navigate on a plain click
+  protected readonly href = computed(() => {
+    const { project, businessId } = this.issue();
+    return this.location.prepareExternalUrl(
+      this.router.serializeUrl(
+        this.router.createUrlTree([
+          '/projects',
+          project.slug,
+          'issues',
+          businessId,
+        ])
+      )
+    );
+  });
   protected readonly estimation = computed(() => {
     const estimation = this.issue().estimation;
     return estimation == null ? undefined : formatEstimation(estimation);
   });
+
+  focus() {
+    this.link().nativeElement.focus();
+  }
+
+  /** Leaves clicks for a new tab, a new window or a download to the browser. */
+  protected onClick(event: MouseEvent) {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
+      return;
+    }
+    event.preventDefault();
+    this.opened.emit();
+  }
 }
