@@ -2,6 +2,7 @@ import { computed, inject, Service, signal } from '@angular/core';
 import { Logger } from '@vuestra/core/logging';
 import { OAuthService } from 'angular-oauth2-oidc';
 import { filter } from 'rxjs';
+import { loginOptions } from './login-options';
 
 /**
  * TODO(Marc): what to do with this?!
@@ -52,9 +53,10 @@ export class AuthService {
 
   async runInitialLoginSequence(forceLogin = false): Promise<boolean> {
     try {
+      const options = loginOptions(window.location.search);
       const result = forceLogin
-        ? await this.oAuthService.loadDiscoveryDocumentAndLogin()
-        : await this.oAuthService.loadDiscoveryDocumentAndTryLogin();
+        ? await this.oAuthService.loadDiscoveryDocumentAndLogin(options)
+        : await this.oAuthService.loadDiscoveryDocumentAndTryLogin(options);
 
       if (forceLogin && !result) {
         // A redirect to the identity provider was initiated. Return a
