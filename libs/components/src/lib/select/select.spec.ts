@@ -1,5 +1,6 @@
 import { Component, signal, viewChild } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { TranslocoService, TranslocoTestingModule } from '@vuestra/core/i18n';
 import { Label } from '../form-field/label';
 import { Select } from './select';
 import { SelectLabelDef } from './select-templates';
@@ -28,6 +29,7 @@ const FRUITS: Fruit[] = [
       [disabled]="disabled()"
       [items]="items()"
       [multiple]="multiple()"
+      [searchPlaceholder]="searchPlaceholder()"
       [searchable]="searchable()"
       [size]="size()"
       [(expanded)]="expanded"
@@ -48,6 +50,7 @@ class TestHostComponent {
   readonly bindValue = signal('');
   readonly multiple = signal(false);
   readonly searchable = signal(true);
+  readonly searchPlaceholder = signal<string | undefined>(undefined);
   readonly disabled = signal(false);
   readonly size = signal<'sm' | 'default' | 'lg'>('default');
   readonly customLabel = signal(false);
@@ -75,6 +78,22 @@ describe('Select', () => {
   }
 
   beforeEach(async () => {
+    TestBed.configureTestingModule({
+      imports: [
+        TranslocoTestingModule.forRoot({
+          langs: {
+            en: { select: { search: 'Search…' } },
+            de: { select: { search: 'Suchen…' } },
+          },
+          translocoConfig: {
+            availableLangs: ['en', 'de'],
+            defaultLang: 'en',
+            reRenderOnLangChange: true,
+          },
+          preloadLangs: true,
+        }),
+      ],
+    });
     fixture = TestBed.createComponent(TestHostComponent);
     host = fixture.componentInstance;
     await fixture.whenStable();
@@ -85,6 +104,23 @@ describe('Select', () => {
   it('shows the placeholder when empty', () => {
     expect(trigger().textContent).toContain('Pick a fruit');
     expect(trigger().getAttribute('aria-expanded')).toBe('false');
+  });
+
+  it('shows the search placeholder in the language of the UI', async () => {
+    await open();
+    expect(searchInput()?.placeholder).toBe('Search…');
+
+    TestBed.inject(TranslocoService).setActiveLang('de');
+    await fixture.whenStable();
+    expect(searchInput()?.placeholder).toBe('Suchen…');
+  });
+
+  it('shows an own search placeholder unchanged', async () => {
+    // also a key: the text is not translated again
+    host.searchPlaceholder.set('select.search');
+    await open();
+
+    expect(searchInput()?.placeholder).toBe('select.search');
   });
 
   it('opens the popup with all options on click', async () => {
