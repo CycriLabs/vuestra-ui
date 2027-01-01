@@ -189,6 +189,31 @@ describe('TableColumns', () => {
     expect(storage.settings).toBeNull();
   });
 
+  it('keeps the focus in the popup after a reset, so that Escape closes it', async () => {
+    storage.settings = { order: ['note', 'amount'], visible: ['note'] };
+    const { fixture, element } = await create();
+    // only an attached element can have the focus
+    document.body.append(element);
+
+    button(element, 'Columns').click();
+    await fixture.whenStable();
+    const reset = button(panel(), 'Show the default columns');
+    reset.focus();
+    reset.click();
+    await fixture.whenStable();
+
+    expect(reset.isConnected).toBe(false);
+    expect(panel().contains(document.activeElement)).toBe(true);
+
+    document.activeElement?.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })
+    );
+    await fixture.whenStable();
+
+    expect(document.querySelector('[data-test="columns"]')).toBeNull();
+    expect(document.activeElement).toBe(button(element, 'Columns'));
+  });
+
   it('takes page and sort from the store', async () => {
     const { fixture, element, table } = await create();
 
