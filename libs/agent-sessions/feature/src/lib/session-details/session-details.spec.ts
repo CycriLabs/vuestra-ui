@@ -9,6 +9,10 @@ import { ConfirmationService } from '@vuestra/components/confirmation-dialog';
 import { Dialog } from '@vuestra/components/dialog';
 import { FeatureShellContainer } from '@vuestra/components/feature-shell-container';
 import { ToastService } from '@vuestra/components/toast';
+import {
+  EnvironmentConfig,
+  provideEnvironmentConfig,
+} from '@vuestra/core/environment-config';
 import { ApiError } from '@vuestra/core/http';
 import { provideHttpTesting, settleFixture } from '@vuestra/core/http/testing';
 import { TranslocoTestingModule } from '@vuestra/core/i18n';
@@ -71,6 +75,11 @@ describe('SessionDetails', () => {
         }),
       ],
       providers: [
+        // the i18n scopes of shared components read the languages
+        provideEnvironmentConfig({
+          languages: ['en'],
+          defaultLanguage: 'en',
+        } as EnvironmentConfig),
         provideHttpTesting(),
         provideL10n({ langToLocaleMapping: { en: 'en-US' } }),
         provideRouter([

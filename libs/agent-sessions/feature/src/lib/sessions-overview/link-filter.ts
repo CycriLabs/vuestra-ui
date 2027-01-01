@@ -1,11 +1,11 @@
 import { Component, computed, inject, model, signal } from '@angular/core';
+import { parseGitHubLink } from '@vuestra/agent-sessions/shared';
 import { Select, SelectLabelDef } from '@vuestra/components/select';
 import { injectQuery } from '@vuestra/core/http';
 import { TranslocoDirective } from '@vuestra/core/i18n';
 import { IssueDto } from '@vuestra/projects/api';
 import { ISSUES_KEYS, IssuesApiService } from '@vuestra/projects/data-access';
 import { lastValueFrom } from 'rxjs';
-import { parseGitHubLink } from '../model/github-link';
 
 /** Most issues offered for a search. */
 const MAX_ISSUES = 10;

@@ -36,6 +36,9 @@
       "@vuestra/agent-sessions/feature": [
         "./libs/agent-sessions/feature/src/index.ts"
       ],
+      "@vuestra/agent-sessions/shared": [
+        "./libs/agent-sessions/shared/src/index.ts"
+      ],
       "@vuestra/attachments/api": ["./libs/attachments/api/src/index.ts"],
       "@vuestra/attachments/shared": ["./libs/attachments/shared/src/index.ts"],
       "@vuestra/backend/api": ["./libs/backend/api/src/index.ts"],

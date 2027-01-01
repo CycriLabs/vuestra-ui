@@ -1,5 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { SessionStatusTag } from '@vuestra/agent-sessions/shared';
 import { injectBreadcrumbLabel } from '@vuestra/components/breadcrumb';
 import { Button } from '@vuestra/components/button';
 import { CardImports } from '@vuestra/components/card';
@@ -9,7 +10,6 @@ import { Icon } from '@vuestra/components/icon';
 import { ApiErrorBox } from '@vuestra/components/notification';
 import { SkeletonDirective } from '@vuestra/components/skeleton';
 import { TranslocoDirective } from '@vuestra/core/i18n';
-import { SessionStatusTag } from '../shared/session-status-tag';
 import { UntrustedMarkdown } from '../shared/untrusted-markdown';
 import { SessionChildren } from './session-children';
 import { SessionDetailsStore } from './session-details-store';

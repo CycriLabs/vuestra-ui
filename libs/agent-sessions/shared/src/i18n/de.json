@@ -1,0 +1,46 @@
+{
+  "status": {
+    "RUNNING": "Läuft",
+    "COMPLETED": "Abgeschlossen",
+    "FAILED": "Fehlgeschlagen",
+    "CANCELLED": "Abgebrochen"
+  },
+  "links": {
+    "GITHUB_ISSUE": "GitHub-Issue",
+    "GITHUB_PULL_REQUEST": "GitHub-Pull-Request",
+    "unavailable": "Aufgabe nicht verfügbar"
+  },
+  "issueSessions": {
+    "title": "Agent-Sessions",
+    "none": "Noch keine Agent-Sessions",
+    "showAll": "Alle anzeigen",
+    "linkSession": "Session verknüpfen",
+    "columns": {
+      "title": "Titel",
+      "role": "Rolle",
+      "status": "Status",
+      "start": "Start",
+      "pullRequests": "Pull Requests"
+    },
+    "rowActions": "Aktionen für „{{title}}“",
+    "removeLink": "Verknüpfung entfernen",
+    "form": {
+      "session": "Session",
+      "placeholder": "Session auswählen",
+      "search": "Titel oder Übergabe",
+      "loading": "Suche läuft…",
+      "notFound": "Keine Session gefunden.",
+      "error": "Die Suche ist fehlgeschlagen.",
+      "cancel": "Abbrechen",
+      "link": "Verknüpfen"
+    },
+    "notify": {
+      "linkedTitle": "Session verknüpft",
+      "linked": "„{{title}}“ wurde mit der Aufgabe verknüpft.",
+      "linkErrorTitle": "Die Session konnte nicht verknüpft werden",
+      "unlinkedTitle": "Verknüpfung entfernt",
+      "unlinked": "„{{title}}“ ist nicht mehr mit der Aufgabe verknüpft.",
+      "unlinkErrorTitle": "Die Verknüpfung konnte nicht entfernt werden"
+    }
+  }
+}

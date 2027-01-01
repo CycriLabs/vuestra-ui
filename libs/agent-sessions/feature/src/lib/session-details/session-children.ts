@@ -1,13 +1,13 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AgentSessionsRepository } from '@vuestra/agent-sessions/data-access';
+import { SessionStatusTag } from '@vuestra/agent-sessions/shared';
 import { CardImports } from '@vuestra/components/card';
 import { ApiErrorBox } from '@vuestra/components/notification';
 import { SkeletonDirective } from '@vuestra/components/skeleton';
 import { injectQuery } from '@vuestra/core/http';
 import { TranslocoDirective } from '@vuestra/core/i18n';
 import { sessionDuration } from '../model/duration';
-import { SessionStatusTag } from '../shared/session-status-tag';
 
 /** The sessions a session has started. */
 @Component({

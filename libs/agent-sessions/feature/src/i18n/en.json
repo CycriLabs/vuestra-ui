@@ -6,12 +6,6 @@
   "image": "Image",
   "count": "{{count}} sessions",
   "countOne": "1 session",
-  "status": {
-    "RUNNING": "Running",
-    "COMPLETED": "Completed",
-    "FAILED": "Failed",
-    "CANCELLED": "Cancelled"
-  },
   "columns": {
     "title": "Title",
     "role": "Role",
@@ -40,9 +34,6 @@
     "linkError": "The search failed."
   },
   "links": {
-    "GITHUB_ISSUE": "GitHub issue",
-    "GITHUB_PULL_REQUEST": "GitHub pull request",
-    "unavailable": "Issue not available",
     "more": "Show {{count}} more links"
   },
   "empty": {

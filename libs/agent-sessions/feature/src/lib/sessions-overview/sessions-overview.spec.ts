@@ -2,6 +2,10 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { AgentSessionsApiService } from '@vuestra/agent-sessions/data-access';
+import {
+  EnvironmentConfig,
+  provideEnvironmentConfig,
+} from '@vuestra/core/environment-config';
 import { ApiError } from '@vuestra/core/http';
 import { provideHttpTesting, settleFixture } from '@vuestra/core/http/testing';
 import { TranslocoTestingModule } from '@vuestra/core/i18n';
@@ -52,6 +56,11 @@ describe('SessionsOverview', () => {
         }),
       ],
       providers: [
+        // the i18n scopes of shared components read the languages
+        provideEnvironmentConfig({
+          languages: ['en'],
+          defaultLanguage: 'en',
+        } as EnvironmentConfig),
         provideHttpTesting(),
         provideL10n({ langToLocaleMapping: { en: 'en-US' } }),
         provideRouter([

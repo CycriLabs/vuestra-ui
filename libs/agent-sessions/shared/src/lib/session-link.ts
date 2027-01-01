@@ -13,7 +13,8 @@ import { injectQuery } from '@vuestra/core/http';
 import { TranslocoDirective } from '@vuestra/core/i18n';
 import { ISSUES_KEYS, IssuesApiService } from '@vuestra/projects/data-access';
 import { lastValueFrom } from 'rxjs';
-import { parseGitHubLink } from '../model/github-link';
+import { parseGitHubLink } from './github-link';
+import { provideAgentSessionsSharedI18nScope } from './i18n';
 
 /** Keys and projects of issues hardly change, and lists show many of them. */
 const ISSUE_STALE_TIME = 5 * 60 * 1000;
@@ -26,7 +27,7 @@ const ISSUE_STALE_TIME = 5 * 60 * 1000;
   selector: 'session-link',
   imports: [RouterLink, SkeletonDirective, Tag, TranslocoDirective],
   template: `
-    <ng-container *transloco="let t; prefix: 'agentSessions.links'">
+    <ng-container *transloco="let t; prefix: 'agentSessionsShared.links'">
       @if (github(); as github) {
         @let type = t(github.type);
         <a
@@ -67,6 +68,7 @@ const ISSUE_STALE_TIME = 5 * 60 * 1000;
       }
     </ng-container>
   `,
+  providers: [provideAgentSessionsSharedI18nScope()],
   host: { class: 'inline-flex max-w-full' },
 })
 export class SessionLink {

@@ -99,6 +99,8 @@ export interface AgentSessionsRequestParamDto extends CollectionRequestDto {
   startedTo?: string;
   /** URL of a GitHub issue or pull request, or ID of a Vuestra issue. */
   link?: string;
+  /** Sessions the user has at least this permission on. */
+  permission?: Permission;
   /** Child sessions of the session with this ID. */
   parentId?: string;
 }

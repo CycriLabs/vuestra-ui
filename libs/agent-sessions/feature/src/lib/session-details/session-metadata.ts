@@ -1,12 +1,12 @@
 import { Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AgentSessionDto, TokenUsageDto } from '@vuestra/agent-sessions/api';
+import { SessionLink } from '@vuestra/agent-sessions/shared';
 import { CardImports } from '@vuestra/components/card';
 import { DateTimeDisplayComponent } from '@vuestra/components/date-time-display';
 import { TranslocoDirective } from '@vuestra/core/i18n';
 import { TranslocoDecimalPipe } from '@vuestra/core/l10n';
 import { sessionDuration } from '../model/duration';
-import { SessionLink } from '../shared/session-link';
 
 const TOKEN_KINDS: readonly (keyof TokenUsageDto)[] = [
   'input',
