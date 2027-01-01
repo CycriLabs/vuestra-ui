@@ -403,6 +403,26 @@ describe('TransactionDetailsComponent', () => {
     });
   });
 
+  it('should keep what was typed if discarding fails', async () => {
+    await render(DRAFT);
+    await type('description', 'Bakery');
+    button('Discard draft').click();
+    (
+      await expectRequest(UPDATE_URL.replace('update-draft', 'discard-draft'))
+    ).flush(
+      {
+        data: { code: 'VALIDATION_ERROR', message: 'Not a draft' },
+        metadata: {},
+      },
+      { status: 400, statusText: 'Bad Request' }
+    );
+    await settleFixture(fixture);
+
+    expect(toastError).toHaveBeenCalled();
+    expect(field('description').value).toBe('Bakery');
+    expect(button('Save').disabled).toBe(false);
+  });
+
   describe('a single item', () => {
     it('should follow the amount and be sent with it', async () => {
       await render(SINGLE);
