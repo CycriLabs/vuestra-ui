@@ -35,6 +35,16 @@ describe('LastCreatedIssues', () => {
   let fixture: ComponentFixture<unknown>;
   let httpController: HttpTestingController;
 
+  // loaded on demand, which takes longer than a test waits on a busy machine
+  beforeAll(
+    () =>
+      Promise.all([
+        lastCreatedIssuesWidget.load(),
+        lastCreatedIssuesWidget.i18n.load('en'),
+      ]),
+    60_000
+  );
+
   beforeEach(() => {
     openSettings.mockReset();
     TestBed.configureTestingModule({
@@ -72,6 +82,10 @@ describe('LastCreatedIssues', () => {
     fixture = TestBed.createComponent(await lastCreatedIssuesWidget.load());
     fixture.componentRef.setInput('config', config);
     fixture.detectChanges();
+    // nothing is rendered until the translations are there
+    await vi.waitFor(() =>
+      expect(element().childElementCount).toBeGreaterThan(0)
+    );
   }
 
   async function respondProject(slug = 'rocket', title = 'Rocket Garden') {
