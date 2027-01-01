@@ -25,6 +25,16 @@ export class SidePanelHeadless {
   readonly templateRef = inject(TemplateRef);
 }
 
+/**
+ * A resizable panel at an edge of the page. By default, it slides over the
+ * page; with `docked`, it takes its own space beside the content.
+ *
+ * @example
+ * <div class="flex">
+ *   <div class="min-w-0 flex-1">Content</div>
+ *   <vx-side-panel docked opened position="right">Details</vx-side-panel>
+ * </div>
+ */
 @Component({
   selector: 'vx-side-panel',
   imports: [DragDropModule, NgTemplateOutlet],
@@ -94,6 +104,26 @@ export class SidePanelHeadless {
         right: 0;
         box-shadow: 2px -2px 4px var(--side-panel-shadow-color);
         min-height: 400px;
+      }
+
+      .side-panel-container.docked {
+        position: relative;
+        z-index: auto;
+        flex-shrink: 0;
+        background-color: transparent;
+        color: inherit;
+        box-shadow: none;
+        min-width: min(320px, 100%);
+        /* leaves the content the width of a column of a board */
+        max-width: max(320px, calc(100% - 340px));
+      }
+
+      .side-panel-container.docked.left {
+        border-right: 1px solid var(--border);
+      }
+
+      .side-panel-container.docked.right {
+        border-left: 1px solid var(--border);
       }
 
       .resizer {
@@ -188,12 +218,21 @@ export class SidePanelHeadless {
     `,
   ],
   // carries the component tokens for the panel
-  host: { class: 'vx-side-panel' },
+  host: {
+    class: 'vx-side-panel',
+    // makes the panel an item of the flex row around it
+    '[style.display]': "docked() ? 'contents' : null",
+  },
 })
 export class SidePanel {
   readonly appendTo = input<string>('body');
   readonly position = input<SidePanelPosition>('left');
   readonly opened = input(false, { transform: booleanAttribute });
+  /**
+   * Places the panel beside the content instead of over it. The parent has to
+   * be a flex row; only for the positions `left` and `right`.
+   */
+  readonly docked = input(false, { transform: booleanAttribute });
   readonly height = input<number>(defaultHeight);
   readonly width = input<number>(defaultWidth);
 
@@ -203,11 +242,12 @@ export class SidePanel {
 
   protected readonly headlessTemplate = contentChild(SidePanelHeadless);
 
-  protected readonly enterAnimation = computed(
-    () => `side-panel-enter-${this.position()}`
+  // a docked panel moves the content, so it doesn't slide over it
+  protected readonly enterAnimation = computed(() =>
+    this.docked() ? '' : `side-panel-enter-${this.position()}`
   );
-  protected readonly leaveAnimation = computed(
-    () => `side-panel-leave-${this.position()}`
+  protected readonly leaveAnimation = computed(() =>
+    this.docked() ? '' : `side-panel-leave-${this.position()}`
   );
 
   protected readonly locationClass = computed(() => ({
@@ -220,6 +260,7 @@ export class SidePanel {
   /** Places the resizer, the first flex item, at the edge facing the page. */
   protected readonly containerClass = computed(() => ({
     ...this.locationClass(),
+    docked: this.docked(),
     'flex-row-reverse': this.position() === 'left',
     'flex-row': this.position() === 'right',
     'flex-col-reverse': this.position() === 'top',
@@ -248,10 +289,20 @@ export class SidePanel {
     const window = this.injector.get(WINDOW);
     if (this.position() === 'right' || this.position() === 'left') {
       const innerWidth = window.innerWidth;
+      // only a docked panel can be away from the edge of the window
+      const panel = this.docked()
+        ? event.source.element.nativeElement.parentElement?.getBoundingClientRect()
+        : undefined;
       const width =
         this.position() === 'right'
-          ? Math.max(innerWidth - event.pointerPosition.x, defaultWidth)
-          : Math.max(event.pointerPosition.x, defaultWidth);
+          ? Math.max(
+              (panel?.right ?? innerWidth) - event.pointerPosition.x,
+              defaultWidth
+            )
+          : Math.max(
+              event.pointerPosition.x - (panel?.left ?? 0),
+              defaultWidth
+            );
       this.currentWidth.set(Math.min(width, innerWidth));
     } else if (this.position() === 'bottom' || this.position() === 'top') {
       const innerHeight = window.innerHeight;
