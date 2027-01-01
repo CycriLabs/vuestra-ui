@@ -92,6 +92,7 @@ import { ViewProjectStore } from './view-project-store';
                         [ariaLabel]="w('changeWorkflow')"
                         [clearable]="false"
                         [items]="workflows()"
+                        [notFoundText]="w('noWorkflows')"
                         [placeholder]="t('select-workflow')"
                         [(value)]="selectedWorkflowId"
                       />
@@ -169,15 +170,27 @@ export class ProjectWorkflows {
     this.repository.workflow(this.selectedWorkflowId() ?? '')
   );
 
+  private readonly attachedWorkflowQuery = injectQuery(() =>
+    this.repository.workflow(this.attachedWorkflowId() ?? '')
+  );
+
   /** Warns when the shown workflow has no state in the category Done. */
   protected readonly showDoneWarning = computed(() => {
     const workflow = this.workflowQuery.data();
     return !!workflow && workflow.states.length > 0 && !hasDoneState(workflow);
   });
 
-  protected readonly workflows = computed(
-    () => this.workflowsQuery.data()?.data ?? []
-  );
+  /** The workflows the user can attach, and always the attached one. */
+  protected readonly workflows = computed(() => {
+    const attachedId = this.attachedWorkflowId();
+    const workflows = (this.workflowsQuery.data()?.data ?? []).filter(
+      workflow => workflow.attachable || workflow.id === attachedId
+    );
+    const attached = this.attachedWorkflowQuery.data();
+    return !attached || workflows.some(({ id }) => id === attached.id)
+      ? workflows
+      : [attached, ...workflows];
+  });
 
   protected readonly pending = computed(
     () =>
