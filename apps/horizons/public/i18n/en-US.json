@@ -48,6 +48,7 @@
     "retry": "Try again",
     "unsupported-title": "This browser is too old to show PDFs",
     "unsupported-text": "Update your browser, then open the PDF again.",
+    "page-error": "This page could not be displayed.",
     "selection-actions": "Selection actions",
     "highlight": "Highlight",
     "quote": "Quote",
