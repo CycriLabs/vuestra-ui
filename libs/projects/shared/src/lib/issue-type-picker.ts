@@ -2,9 +2,11 @@ import {
   booleanAttribute,
   Component,
   computed,
+  ElementRef,
   input,
   output,
   signal,
+  viewChild,
 } from '@angular/core';
 import { ClickOutside } from '@vuestra/components/click-outside';
 import { translate } from '@vuestra/core/i18n';
@@ -17,6 +19,7 @@ import { IssueTypeIcon } from '@vuestra/projects/ui';
   template: `
     <div class="relative">
       <button
+        #trigger
         class="flex cursor-pointer items-center gap-1 disabled:cursor-default"
         role="button"
         tabindex="0"
@@ -62,6 +65,7 @@ import { IssueTypeIcon } from '@vuestra/projects/ui';
       }
     </div>
   `,
+  host: { '(document:keydown.escape)': 'onEscape($event)' },
 })
 export class IssueTypePicker {
   readonly type = input.required<IssueType>();
@@ -69,6 +73,9 @@ export class IssueTypePicker {
   readonly readonly = input(false, { transform: booleanAttribute });
 
   readonly selected = output<IssueType>();
+
+  private readonly trigger =
+    viewChild.required<ElementRef<HTMLButtonElement>>('trigger');
 
   protected readonly selectMode = signal(false);
   protected readonly issueTypes = Object.keys(IssueTypeMapping) as IssueType[];
@@ -84,6 +91,15 @@ export class IssueTypePicker {
 
   protected getTypeLabel(type: IssueType): string {
     return translate(IssueTypeMapping[type]);
+  }
+
+  /** Closes the options; the prevented default tells others to ignore it. */
+  protected onEscape(event: Event) {
+    if (this.selectMode() && !event.defaultPrevented) {
+      event.preventDefault();
+      this.selectMode.set(false);
+      this.trigger().nativeElement.focus();
+    }
   }
 
   onSelectMode() {

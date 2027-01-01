@@ -1,6 +1,7 @@
 import {
   booleanAttribute,
   Component,
+  computed,
   input,
   linkedSignal,
   output,
@@ -16,11 +17,7 @@ import { VpTextEditor } from './text-editor';
   imports: [FormField, Button, VpEditorView, VpTextEditor],
   template: `
     @if (isEditing()) {
-      <form
-        (keydown.control.enter)="onSave($event)"
-        (keydown.escape)="onCancel()"
-        (submit)="onSave($event)"
-      >
+      <form (keydown.control.enter)="onSave($event)" (submit)="onSave($event)">
         <vp-text-editor [formField]="form.content" [height]="height()" />
         <span class="text-muted-foreground text-xs"
           >Press Ctrl + Enter for saving</span
@@ -47,6 +44,7 @@ import { VpTextEditor } from './text-editor';
       />
     }
   `,
+  host: { '(document:keydown.escape)': 'onEscape($event)' },
 })
 export class VpInteractiveEditor {
   readonly content = input<string>('');
@@ -68,6 +66,10 @@ export class VpInteractiveEditor {
   });
 
   protected readonly isEditing = signal(false);
+  // the editor gives `null` for an empty text
+  private readonly changed = computed(
+    () => (this.model().content || '') !== (this.content() || '')
+  );
 
   onEdit() {
     if (!this.readonly()) {
@@ -84,6 +86,21 @@ export class VpInteractiveEditor {
       this.isEditing.set(false);
       this.edited.emit(formValue.content);
     });
+  }
+
+  /**
+   * Cancels editing, also with the focus outside of the editor. A changed text
+   * keeps the editor open, so that the key never discards it. The prevented
+   * default tells others to ignore the key in both cases.
+   */
+  protected onEscape(event: Event) {
+    if (!this.isEditing() || event.defaultPrevented) {
+      return;
+    }
+    event.preventDefault();
+    if (!this.changed()) {
+      this.onCancel();
+    }
   }
 
   onCancel() {

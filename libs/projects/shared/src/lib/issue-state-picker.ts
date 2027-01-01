@@ -2,9 +2,11 @@ import {
   booleanAttribute,
   Component,
   computed,
+  ElementRef,
   input,
   output,
   signal,
+  viewChild,
 } from '@angular/core';
 import { Tag } from '@vuestra/components/tag';
 import { ClickOutside } from '@vuestra/components/click-outside';
@@ -26,6 +28,7 @@ export interface IssueStateTransitionOption {
   template: `
     <div class="relative inline-block">
       <button
+        #trigger
         class="inline-block cursor-pointer disabled:cursor-default"
         role="button"
         tabindex="0"
@@ -81,6 +84,7 @@ export interface IssueStateTransitionOption {
       }
     </div>
   `,
+  host: { '(document:keydown.escape)': 'onEscape($event)' },
 })
 export class IssueStatePicker {
   readonly stateId = input<string>();
@@ -93,6 +97,9 @@ export class IssueStatePicker {
    * Emits the id of the selected target state.
    */
   readonly selected = output<string>();
+
+  private readonly trigger =
+    viewChild.required<ElementRef<HTMLButtonElement>>('trigger');
 
   protected readonly selectMode = signal(false);
 
@@ -120,6 +127,15 @@ export class IssueStatePicker {
         }));
     }
   );
+
+  /** Closes the options; the prevented default tells others to ignore it. */
+  protected onEscape(event: Event) {
+    if (this.selectMode() && !event.defaultPrevented) {
+      event.preventDefault();
+      this.selectMode.set(false);
+      this.trigger().nativeElement.focus();
+    }
+  }
 
   onSelectMode() {
     if (this.transitionOptions().length) {

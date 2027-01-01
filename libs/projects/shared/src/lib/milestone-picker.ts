@@ -55,6 +55,7 @@ import { ProjectMilestonesApiService } from '@vuestra/projects/data-access';
       />
     }
   `,
+  host: { '(document:keydown.escape)': 'onEscape($event)' },
 })
 export class MilestonePicker {
   readonly milestone = input<MilestoneDto | undefined>();
@@ -72,6 +73,14 @@ export class MilestonePicker {
 
   protected readonly milestoneLoader: DataLoader<MilestoneDto> = params =>
     this.milestonesApiService.read(this.projectSlug(), params);
+
+  /** Cancels picking; the prevented default tells others to ignore it. */
+  protected onEscape(event: Event) {
+    if (this.selectMode() && !event.defaultPrevented) {
+      event.preventDefault();
+      this.selectMode.set(false);
+    }
+  }
 
   onSelectMode() {
     if (!this.readonly()) {

@@ -73,7 +73,10 @@ import { PersonAvatarLazy } from './person-avatar-lazy';
       </button>
     }
   `,
-  host: { class: 'block min-w-0' },
+  host: {
+    class: 'block min-w-0',
+    '(document:keydown.escape)': 'onEscape($event)',
+  },
 })
 export class PersonPicker {
   readonly personId = input<string>();
@@ -105,6 +108,14 @@ export class PersonPicker {
   protected readonly selectMode = signal(false);
   protected readonly personLoader: DataLoader<PersonDto> = params =>
     this.client.read({ ...params });
+
+  /** Cancels picking; the prevented default tells others to ignore it. */
+  protected onEscape(event: Event) {
+    if (this.selectMode() && !event.defaultPrevented) {
+      event.preventDefault();
+      this.selectMode.set(false);
+    }
+  }
 
   onSelectMode() {
     if (!this.readonly()) {
