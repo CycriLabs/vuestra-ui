@@ -267,11 +267,16 @@ describe('IssueSessions', () => {
     expect(options[0].textContent).toContain('docs');
     expect(options[0].textContent).toContain('Nov 2, 2026');
 
-    form()!['search'].set('login');
-    await settle();
-    expect(service.read).toHaveBeenLastCalledWith(
-      expect.objectContaining({ search: 'login', permission: 'WRITE' })
+    const input = element().querySelector<HTMLInputElement>('form input');
+    input!.value = 'login';
+    input!.dispatchEvent(new Event('input', { bubbles: true }));
+    // the select waits until the user stops typing
+    await vi.waitFor(() =>
+      expect(service.read).toHaveBeenLastCalledWith(
+        expect.objectContaining({ search: 'login', permission: 'WRITE' })
+      )
     );
+    await settle();
   });
 
   it('should link a session and show it', async () => {
