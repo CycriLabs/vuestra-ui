@@ -8,6 +8,10 @@ export class AccountsApi {
     '{api}/business/query/accounting/accounts/{id}/transactions';
   static readonly QUERY_ACCOUNT_TRANSACTION_DATA =
     '{api}/business/query/accounting/accounts/{id}/transactions/data';
+  static readonly QUERY_ACCOUNT_TRANSACTION_RECEIPTS =
+    '{api}/business/query/accounting/accounts/{id}/transactions/{transactionId}/receipts';
+  static readonly QUERY_ACCOUNT_TRANSACTION_RECEIPT_DOWNLOAD =
+    '{api}/business/query/accounting/accounts/{id}/transactions/{transactionId}/receipts/{attachmentId}/download';
 
   static readonly COMMAND_ACCOUNTS =
     '{api}/business/command/accounting/accounts';

@@ -309,7 +309,6 @@ import { TransactionTransfer } from './transaction-transfer';
               </div>
 
               <transaction-attachments
-                [account]="selectedAccount()"
                 [readonly]="!canEdit()"
                 [transaction]="transaction()"
               />
