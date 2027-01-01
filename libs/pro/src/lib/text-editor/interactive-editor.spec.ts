@@ -5,6 +5,9 @@ import { VpInteractiveEditor } from './interactive-editor';
 import { VpTextEditor } from './text-editor';
 
 describe('VpInteractiveEditor', () => {
+  // the editor loads it on demand, which can take longer than a test waits
+  beforeAll(() => import('quill'), 30_000);
+
   function press() {
     const event = new KeyboardEvent('keydown', {
       key: 'Escape',

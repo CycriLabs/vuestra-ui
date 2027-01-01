@@ -257,6 +257,7 @@ describe.each<[string, Type<unknown>]>([
     element.remove();
   });
 
+  // longer limit: the first test also pays for the first rendering of the board
   it('opens an issue, switches to another one and closes', async () => {
     await open();
     expect(sidebar()).toBeNull();
