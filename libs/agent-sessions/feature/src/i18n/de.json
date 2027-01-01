@@ -118,7 +118,8 @@
     "more": "Mehr anzeigen (noch {{count}} Zeichen)",
     "none": {
       "title": "Kein Transkript",
-      "text": "Für diese Session hat kein Tool ein Transkript hochgeladen."
+      "text": "Für diese Session hat kein Tool ein Transkript hochgeladen.",
+      "onlySubagents": "Diese Session hat kein Haupttranskript. Sie können oben das Transkript eines Subagents auswählen."
     },
     "unknownFile": "Die Session hat kein Transkript mit diesem Namen.",
     "noEntries": "Nichts zu lesen",

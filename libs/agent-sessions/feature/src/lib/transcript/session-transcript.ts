@@ -98,7 +98,7 @@ const TRANSCRIPT_GC_TIME = 60 * 1000;
       } @else if (filesQuery.isSuccess() && !file()) {
         <vx-empty-state
           icon="speaker_notes_off"
-          [text]="t(fileName() ? 'unknownFile' : 'none.text')"
+          [text]="t(noFileText())"
           [title]="t('none.title')"
         >
           <a
@@ -164,6 +164,15 @@ export class SessionTranscript {
     return this.transcripts().find(file =>
       name ? file.name === name : transcriptKind(file.name) === 'main'
     );
+  });
+
+  /** Why no transcript is shown, as a translation key. */
+  protected readonly noFileText = computed(() => {
+    if (this.fileName()) {
+      return 'unknownFile';
+    }
+    // a main transcript would have been opened
+    return this.transcripts().length > 0 ? 'none.onlySubagents' : 'none.text';
   });
 
   private readonly transcriptQuery = injectQuery(() => {
