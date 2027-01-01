@@ -29,8 +29,8 @@ export interface WidgetI18n {
 }
 
 /**
- * Describes a widget a dashboard can show. Definitions are loaded with the
- * app, so they must not import the component except in `load`.
+ * Describes a widget a dashboard can show. All definitions are loaded with the
+ * dashboard, so they must not import the component except in `load`.
  */
 export interface WidgetDefinition {
   /** Stored with each widget, so it is unique and never changes. */

@@ -28,7 +28,6 @@ import { provideL10n } from '@vuestra/core/l10n';
 import { LoggingLevel, provideLogging } from '@vuestra/core/logging';
 import { BUILT_IN_THEMES, provideTheme } from '@vuestra/styles';
 import { appRoutes } from './app.routes';
-import { provideAppWidgets } from './widgets';
 
 export function provideApp(config: EnvironmentConfig): EnvironmentProviders {
   return makeEnvironmentProviders([
@@ -81,7 +80,6 @@ export function provideApp(config: EnvironmentConfig): EnvironmentProviders {
     provideToast(),
     provideMutationNotifier(ToastService),
     provideRouter(appRoutes),
-    provideAppWidgets(),
     { provide: TitleStrategy, useExisting: AppTitleStrategy },
     {
       provide: OVERLAY_DEFAULT_CONFIG,

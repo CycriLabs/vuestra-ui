@@ -23,7 +23,7 @@ export const appRoutes: DataRoutes = [
   },
   {
     path: 'dashboard',
-    loadChildren: () => import('@vuestra/dashboard/feature-shell'),
+    loadChildren: () => import('./dashboard.routes'),
     title: 'dashboard',
     canActivate: [AuthGuard],
   },
