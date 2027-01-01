@@ -140,7 +140,7 @@ interface KanbanCard {
           <div *vxSkeleton="true; height: '300px'"></div>
         } @else if (board()) {
           <vp-board
-            class="min-h-0 flex-1"
+            class="min-h-80 grow basis-0"
             [addLabel]="newIssue()"
             [canAdd]="canAdd"
             [canDrop]="canDrop"
@@ -167,7 +167,7 @@ interface KanbanCard {
   `,
   providers: [ProjectBoardsStore],
   host: {
-    class: 'flex flex-col h-full',
+    class: 'flex grow flex-col',
   },
 })
 export class ProjectBoards {

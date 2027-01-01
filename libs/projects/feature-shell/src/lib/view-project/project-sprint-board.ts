@@ -45,7 +45,7 @@ import { SprintBoard } from './sprint-board';
         <div *vxSkeleton="true; height: '300px'"></div>
       } @else if (store.activeSprint(); as sprint) {
         <sprint-board
-          class="min-h-0 flex-1"
+          class="grow"
           [assigneeNames]="store.assigneeNames()"
           [disabled]="store.moving()"
           [issues]="store.activeSprintIssues()"
@@ -65,7 +65,7 @@ import { SprintBoard } from './sprint-board';
   `,
   providers: [ProjectScrumStore, ProjectSprintActions],
   host: {
-    class: 'flex flex-col h-full',
+    class: 'flex grow flex-col',
   },
 })
 export class ProjectSprintBoard {
