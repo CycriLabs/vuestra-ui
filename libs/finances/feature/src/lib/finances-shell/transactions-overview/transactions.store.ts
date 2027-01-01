@@ -1,4 +1,4 @@
-import { computed, inject } from '@angular/core';
+import { computed, inject, linkedSignal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { DateRange } from '@vuestra/components/date-picker';
 import {
@@ -115,10 +115,23 @@ export class TransactionsStore extends composeMixins(Pagination) {
   });
 
   readonly entities = computed(() => this.transactions.data()?.data || []);
-  readonly totalCount = computed(
-    () => this.transactions.data()?.meta.totalCount || 0
-  );
+  /**
+   * The number of transactions matching the filters, `null` until it is known.
+   * It does not depend on the page, so it stays while another page loads.
+   */
+  readonly totalCount = linkedSignal<
+    { filters: string; count: number | undefined },
+    number | null
+  >({
+    source: () => ({
+      filters: JSON.stringify(this.filterParams()),
+      count: this.transactions.data()?.meta.totalCount,
+    }),
+    computation: ({ filters, count }, previous) =>
+      count ?? (previous?.source.filters === filters ? previous.value : null),
+  }).asReadonly();
   readonly totalsData = computed(() => this.totals.data() ?? null);
+  readonly totalsLoading = computed(() => this.totals.isLoading());
   readonly error = computed(() => this.transactions.error()?.message || null);
   readonly loading = computed(() => this.transactions.isLoading());
   readonly selectedEntity = computed(() => {

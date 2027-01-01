@@ -93,8 +93,10 @@ import { TransactionsStore } from './transactions.store';
 
       <transaction-stats
         class="mb-4 block"
+        [countLoading]="transactionsLoading()"
         [totalCount]="totalCount()"
         [totals]="totals()"
+        [totalsLoading]="totalsLoading()"
       />
 
       <vx-card>
@@ -123,8 +125,9 @@ import { TransactionsStore } from './transactions.store';
               [loading]="transactionsLoading()"
               [pageIndex]="pageIndex()"
               [pageSize]="pageSize()"
+              [paginated]="totalCount() !== null"
               [selectedId]="selectedTransaction()?.id"
-              [total]="totalCount()"
+              [total]="totalCount() ?? 0"
               [transactions]="transactions()"
               [updatingId]="categoryUpdate.updatingId()"
               [writableAccountIds]="writableIds()"
@@ -164,6 +167,7 @@ export class TransactionsOverview {
   protected readonly canAdd = computed(() => this.writableIds().size > 0);
   protected readonly totalCount = this.store.totalCount;
   protected readonly totals = this.store.totalsData;
+  protected readonly totalsLoading = this.store.totalsLoading;
   protected readonly pageIndex = this.store.pageIndex;
   protected readonly pageSize = this.store.pageSize;
   protected readonly transactions = this.store.entities;
