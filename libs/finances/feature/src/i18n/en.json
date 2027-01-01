@@ -842,7 +842,7 @@
     "merchant": "Merchant",
     "no-merchant": "No merchant",
     "description": "Description",
-    "description-hint": "Optional, e.g. the name of the shop.",
+    "description-hint": "E.g. the name of the shop.",
     "direction": "Direction",
     "expense": "Expense",
     "income": "Income",
