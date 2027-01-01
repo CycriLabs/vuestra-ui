@@ -308,6 +308,7 @@ export class CreateTransactionDialog {
             this.transactionCreated = true;
             if (this.checked()) {
               this.initFormGroup();
+              this.error.set('');
               // the next form starts without the errors of the empty fields
               this.form().reset();
               this.form.description().focusBoundControl();

@@ -85,6 +85,34 @@ describe('CreateTransactionDialog', () => {
     expect(dialog['form'].description().touched()).toBe(false);
   });
 
+  it('should start the next transaction without the message of an earlier failed save', async () => {
+    const fixture = TestBed.createComponent(CreateTransactionDialog);
+    const dialog = fixture.componentInstance;
+    fixture.detectChanges();
+    dialog['checked'].set(true);
+    dialog['model'].update(model => ({
+      ...model,
+      description: 'Groceries',
+      amount: 20,
+    }));
+    const http = TestBed.inject(HttpTestingController);
+
+    dialog.onCreate(new Event('submit'));
+    const failed = await vi.waitFor(() =>
+      http.expectOne(({ method }) => method === 'POST')
+    );
+    failed.flush(null, { status: 500, statusText: 'Internal Server Error' });
+    expect(dialog.error()).not.toBe('');
+
+    dialog.onCreate(new Event('submit'));
+    const saved = await vi.waitFor(() =>
+      http.expectOne(({ method }) => method === 'POST')
+    );
+    saved.flush({ data: {} });
+
+    expect(dialog.error()).toBe('');
+  });
+
   it('should connect the description with its label', () => {
     const fixture = TestBed.createComponent(CreateTransactionDialog);
     fixture.detectChanges();
