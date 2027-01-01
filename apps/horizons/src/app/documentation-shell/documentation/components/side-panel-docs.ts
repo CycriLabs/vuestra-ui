@@ -21,10 +21,19 @@ interface SidePanelOptions {
     <time>{{
       time | translocoDate: { dateStyle: 'long', timeStyle: 'long' }
     }}</time>
+    @for (paragraph of paragraphs; track paragraph) {
+      <p>
+        Paragraph {{ paragraph }}: the content is longer than the panel, so it
+        scrolls while the resizer stays at its edge.
+      </p>
+    }
+    <p>End of the content</p>
   `,
+  host: { class: 'flex flex-col gap-4 p-4' },
 })
 export class DummySidePanelContent {
   protected readonly time = new Date();
+  protected readonly paragraphs = Array.from({ length: 20 }, (_, i) => i + 1);
 }
 
 @Component({
@@ -55,7 +64,10 @@ export class DummySidePanelContent {
       </demo-section>
 
       <demo-section id="position" title="Position">
-        <p>Positions can be set to left, right, top, or bottom.</p>
+        <p>
+          Positions can be set to left, right, top, or bottom. The resizer is at
+          the edge facing the page and stays there while the content scrolls.
+        </p>
 
         <ng-template demo-controls>
           <form>

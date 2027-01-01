@@ -31,21 +31,21 @@ export class SidePanelHeadless {
   template: `
     @if (opened()) {
       <div
-        class="side-panel-container"
+        class="side-panel-container flex"
         [animate.enter]="enterAnimation()"
         [animate.leave]="leaveAnimation()"
-        [class]="locationClass()"
+        [class]="containerClass()"
         [style]="panelStyle()"
       >
         <div
           cdkDrag
-          class="resizer"
+          class="resizer shrink-0"
           [class]="locationClass()"
-          [style]="resizerStyle()"
           (cdkDragMoved)="onDragMoved($event)"
         ></div>
 
-        <div class="grow">
+        <!-- relative, so that absolutely positioned content scrolls along -->
+        <div class="relative min-h-0 min-w-0 flex-1 overflow-auto">
           @if (headlessTemplate(); as headlessTemplate) {
             <ng-container [ngTemplateOutlet]="headlessTemplate.templateRef" />
           } @else {
@@ -60,8 +60,6 @@ export class SidePanelHeadless {
       .side-panel-container {
         background-color: var(--side-panel-background);
         color: var(--side-panel-foreground);
-        display: flex;
-        overflow: auto;
         position: absolute;
         z-index: 1000;
       }
@@ -219,6 +217,15 @@ export class SidePanel {
     bottom: this.position() === 'bottom',
   }));
 
+  /** Places the resizer, the first flex item, at the edge facing the page. */
+  protected readonly containerClass = computed(() => ({
+    ...this.locationClass(),
+    'flex-row-reverse': this.position() === 'left',
+    'flex-row': this.position() === 'right',
+    'flex-col-reverse': this.position() === 'top',
+    'flex-col': this.position() === 'bottom',
+  }));
+
   protected readonly currentHeight = linkedSignal(this.height);
   protected readonly currentWidth = linkedSignal(this.width);
 
@@ -231,13 +238,6 @@ export class SidePanel {
       this.position() === 'top' || this.position() === 'bottom'
         ? `${this.currentHeight()}px`
         : null,
-  }));
-
-  protected readonly resizerStyle = computed(() => ({
-    right: this.position() === 'right' ? `${this.currentWidth()}px` : null,
-    left: this.position() === 'left' ? `${this.currentWidth()}px` : null,
-    top: this.position() === 'top' ? `${this.currentHeight()}px` : null,
-    bottom: this.position() === 'bottom' ? `${this.currentHeight()}px` : null,
   }));
 
   onDragMoved(event: CdkDragMove) {
