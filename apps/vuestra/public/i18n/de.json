@@ -88,6 +88,9 @@
     "search": "Suchen",
     "noMatches": "Keine Treffer"
   },
+  "select": {
+    "search": "Suchen…"
+  },
   "datePicker": {
     "chooseMonth": "Monat und Jahr wählen",
     "chooseYear": "Jahr wählen",

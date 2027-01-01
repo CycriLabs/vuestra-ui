@@ -160,5 +160,8 @@
     "noOptions": "Nothing to choose",
     "search": "Search",
     "noMatches": "No matches"
+  },
+  "select": {
+    "search": "Search…"
   }
 }

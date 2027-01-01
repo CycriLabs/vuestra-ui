@@ -25,6 +25,7 @@ import {
 } from '@angular/core';
 import { outputFromObservable, toObservable } from '@angular/core/rxjs-interop';
 import { FormValueControl } from '@angular/forms/signals';
+import { TranslocoPipe } from '@vuestra/core/i18n';
 import { debounceTime, defer } from 'rxjs';
 import { FormFieldControl } from '../form-field/form-field-control';
 import { Icon } from '../icon/icon';
@@ -59,6 +60,7 @@ import {
     NgTemplateOutlet,
     Option,
     OverlayModule,
+    TranslocoPipe,
   ],
   templateUrl: './select.html',
   providers: [{ provide: FormFieldControl, useExisting: Select }],
@@ -89,7 +91,8 @@ export class Select<T>
   readonly bindValue = input('');
   readonly compareWith = input<SelectCompareFn>(defaultSelectCompare);
   readonly placeholder = input('');
-  readonly searchPlaceholder = input('Search…');
+  /** Translated text for the search field; "Search…" in the language of the UI by default. */
+  readonly searchPlaceholder = input<string>();
   readonly notFoundText = input('No results found');
   readonly loadingText = input('Loading…');
   readonly multiple = input(false, { transform: booleanAttribute });
