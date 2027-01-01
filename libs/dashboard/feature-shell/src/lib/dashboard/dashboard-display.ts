@@ -220,7 +220,6 @@ export class DashboardDisplay {
   private toGridItem({
     id,
     type,
-    config,
     ...place
   }: Omit<DraftWidget, 'x' | 'y'> & { x?: number; y?: number }) {
     const minSize = this.definitions.find(
@@ -236,7 +235,7 @@ export class DashboardDisplay {
       minW: minSize?.w,
       minH: minSize?.h,
       component: GridstackComponent.getSelector(WidgetHost),
-      props: { widgetId: id, type, config: config ?? {} },
+      props: { widgetId: id, type },
     } satisfies NgGridStackWidget;
   }
 }

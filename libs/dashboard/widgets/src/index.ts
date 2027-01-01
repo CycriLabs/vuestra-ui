@@ -3,8 +3,10 @@ export type {
   WidgetConfig,
   WidgetDefinition,
   WidgetI18n,
+  WidgetSettings,
   WidgetSize,
 } from './lib/widget-definition';
+export { WidgetFrame } from './lib/widget-definition';
 export {
   DEFAULT_WIDGETS,
   provideWidgets,

@@ -6,9 +6,14 @@ import {
   CreateDashboardDto,
   CreateWidgetDto,
   UpdateWidgetDto,
+  WidgetDto,
 } from '@vuestra/dashboard/api';
 import { DashboardsRepository } from '@vuestra/dashboard/data-access';
-import { DEFAULT_WIDGETS, WidgetDefinition } from '@vuestra/dashboard/widgets';
+import {
+  DEFAULT_WIDGETS,
+  WidgetConfig,
+  WidgetDefinition,
+} from '@vuestra/dashboard/widgets';
 import {
   injectParams,
   linkedQueryParam,
@@ -24,7 +29,8 @@ export const WIDGET_HANDLE_CLASS = 'widget-handle';
 const NEW_WIDGET_PREFIX = 'new-';
 
 /** A widget of the draft, with a temporary ID if it is new. */
-export type DraftWidget = CreateWidgetDto & { id: string };
+export type DraftWidget = Omit<CreateWidgetDto, 'config'> &
+  Pick<WidgetDto, 'id' | 'config'>;
 
 interface WorkingDraft {
   dirty: boolean;
@@ -128,6 +134,12 @@ export class DashboardStore {
     this.updateWidgets(widgets => widgets.filter(widget => widget.id !== id));
   }
 
+  configureWidget(id: string, config: WidgetConfig) {
+    this.updateWidgets(widgets =>
+      widgets.map(widget => (widget.id === id ? { ...widget, config } : widget))
+    );
+  }
+
   /**
    * Applies place and size from the grid. Everything else stays as it is in
    * the draft, because the items of the grid can hold outdated values.
@@ -183,6 +195,6 @@ function toUpdate({ id, type, x, y, w, h, config }: DraftWidget) {
     y,
     w,
     h,
-    config,
+    config: config ?? undefined,
   } satisfies UpdateWidgetDto;
 }
