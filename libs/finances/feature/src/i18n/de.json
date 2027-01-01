@@ -842,7 +842,7 @@
     "merchant": "Händler",
     "no-merchant": "Kein Händler",
     "description": "Beschreibung",
-    "description-hint": "Optional, z. B. der Name des Geschäfts.",
+    "description-hint": "Z. B. der Name des Geschäfts.",
     "direction": "Richtung",
     "expense": "Ausgabe",
     "income": "Einnahme",
