@@ -54,6 +54,20 @@ describe('AgentSessionsApiService', () => {
       .flush({ metadata: {} });
   });
 
+  it('should link and unlink an issue without a body', () => {
+    const url = `${API}/command/agent-sessions/s1/issues/i1`;
+    const done = vi.fn();
+    service.linkIssue('s1', 'i1').subscribe(done);
+    service.unlinkIssue('s1', 'i1').subscribe(done);
+
+    for (const method of ['PUT', 'DELETE']) {
+      const request = http.expectOne({ method, url });
+      expect(request.request.body).toBeNull();
+      request.flush(null, { status: 204, statusText: 'No Content' });
+    }
+    expect(done).toHaveBeenCalledTimes(2);
+  });
+
   it('should send the new owner without envelope', () => {
     const owner = { ownerType: 'PERSON', ownerId: 'p2' } as const;
     service.transferOwnership('s1', owner).subscribe();

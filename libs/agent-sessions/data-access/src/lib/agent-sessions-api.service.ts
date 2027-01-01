@@ -72,6 +72,27 @@ export class AgentSessionsApiService {
       .pipe(map(() => undefined));
   }
 
+  /**
+   * Links a session to a Vuestra issue and keeps its other links; needs
+   * `WRITE` on the session and `READ` on the issue. Can be repeated.
+   */
+  linkIssue(id: string, issueId: string): Observable<void> {
+    return this.rb
+      .request<unknown>('PUT', AgentSessionsApi.COMMAND_ISSUE, undefined, {
+        path: { id, issueId },
+      })
+      .pipe(map(() => undefined));
+  }
+
+  /** Removes the link to a Vuestra issue, see {@link linkIssue}. */
+  unlinkIssue(id: string, issueId: string): Observable<void> {
+    return this.rb
+      .delete<unknown>(AgentSessionsApi.COMMAND_ISSUE, {
+        path: { id, issueId },
+      })
+      .pipe(map(() => undefined));
+  }
+
   /** Owner, visibility and entries; needs `MANAGE`. */
   readAccess(id: string): Observable<AccessDto> {
     return this.rb.get<AccessDto>(AgentSessionsApi.QUERY_ACCESS, {

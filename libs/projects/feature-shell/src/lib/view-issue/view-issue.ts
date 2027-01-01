@@ -1,5 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { IssueSessions } from '@vuestra/agent-sessions/shared';
 import { EntityAttachments } from '@vuestra/attachments/shared';
 import { injectBreadcrumbLabel } from '@vuestra/components/breadcrumb';
 import { Button } from '@vuestra/components/button';
@@ -69,6 +70,7 @@ import { ViewIssueStore } from './view-issue-store';
     IssueDescription,
     IssueDetailsPanel,
     IssueRelationships,
+    IssueSessions,
     IssueTimeLogs,
     IssueTypeIcon,
     ViewIssueSkeleton,
@@ -205,6 +207,8 @@ import { ViewIssueStore } from './view-issue-store';
             }
 
             <issue-relationships />
+
+            <issue-sessions [issueId]="issue.id" />
 
             <issue-activity />
           </div>

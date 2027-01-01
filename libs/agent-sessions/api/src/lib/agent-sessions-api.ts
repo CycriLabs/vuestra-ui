@@ -10,6 +10,8 @@ export class AgentSessionsApi {
 
   static readonly COMMAND_SESSION =
     '{api}/business/command/agent-sessions/{id}';
+  static readonly COMMAND_ISSUE =
+    '{api}/business/command/agent-sessions/{id}/issues/{issueId}';
   static readonly COMMAND_ACCESS =
     '{api}/business/command/agent-sessions/{id}/access';
   static readonly COMMAND_ACCESS_OWNER =
