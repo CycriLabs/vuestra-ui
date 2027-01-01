@@ -159,7 +159,9 @@
     "clear": "Clear filter",
     "noOptions": "Nothing to choose",
     "search": "Search",
-    "noMatches": "No matches"
+    "noMatches": "No matches",
+    "loading": "Loading…",
+    "error": "The options could not be loaded"
   },
   "select": {
     "search": "Search…"

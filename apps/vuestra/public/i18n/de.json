@@ -94,7 +94,9 @@
     "clear": "Filter entfernen",
     "noOptions": "Keine Auswahl möglich",
     "search": "Suchen",
-    "noMatches": "Keine Treffer"
+    "noMatches": "Keine Treffer",
+    "loading": "Wird geladen…",
+    "error": "Die Auswahl konnte nicht geladen werden"
   },
   "select": {
     "search": "Suchen…"

@@ -2,7 +2,7 @@ import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { TranslocoTestingModule } from '@vuestra/core/i18n';
 import { FilterOption } from './filter-chip-menu';
-import { FilterChipSearch } from './filter-chip-search';
+import { FilterChipSearch, RemoteSearch } from './filter-chip-search';
 
 @Component({
   imports: [FilterChipSearch],
@@ -10,17 +10,19 @@ import { FilterChipSearch } from './filter-chip-search';
     <vx-filter-chip-search
       label="Person"
       [multiple]="multiple()"
-      [options]="options"
+      [options]="options()"
+      [remote]="remote()"
       [(selected)]="selected"
     />
   `,
 })
 class TestHost {
-  readonly options: FilterOption<string>[] = [
+  readonly options = signal<FilterOption<string>[]>([
     { value: 'alice', label: 'Alice Doe', group: 'Sales' },
     { value: 'bob', label: 'Bob Roe', group: 'Sales' },
     { value: 'carol', label: 'Carol Poe', group: 'Support' },
-  ];
+  ]);
+  readonly remote = signal<RemoteSearch<string> | undefined>(undefined);
   readonly selected = signal<readonly string[]>([]);
   readonly multiple = signal(true);
 }
@@ -42,6 +44,8 @@ describe('FilterChipSearch', () => {
                 clear: 'Clear filter',
                 search: 'Search',
                 noMatches: 'No matches',
+                loading: 'Loading',
+                error: 'Not loaded',
               },
             },
           },
@@ -172,5 +176,42 @@ describe('FilterChipSearch', () => {
 
     expect(host.selected()).toEqual([]);
     expect(chip.classList).toContain('border-dashed');
+  });
+
+  it('leaves the search to a remote search', async () => {
+    const { fixture, host, chip } = await create();
+    const remoteSearch = vi.fn();
+    const status = signal<'loading' | 'error' | null>(null);
+    host.remote.set({
+      search: remoteSearch,
+      selected: () => [{ value: 'dave', label: 'Dave Loe' }],
+      status,
+    });
+    host.selected.set(['dave']);
+    await fixture.whenStable();
+    expect(chip.textContent).toContain('Dave Loe');
+
+    chip.click();
+    await fixture.whenStable();
+    await search(fixture, ' bob ');
+    expect(options()).toHaveLength(3);
+    await vi.waitFor(() =>
+      expect(remoteSearch).toHaveBeenCalledExactlyOnceWith('bob')
+    );
+
+    host.options.set([]);
+    await fixture.whenStable();
+    expect(popup()?.textContent).toContain('No matches');
+    status.set('loading');
+    await fixture.whenStable();
+    expect(popup()?.textContent).toContain('Loading');
+    status.set('error');
+    await fixture.whenStable();
+    expect(popup()?.textContent).toContain('Not loaded');
+
+    popup()
+      ?.querySelector('input')
+      ?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    await vi.waitFor(() => expect(remoteSearch).toHaveBeenLastCalledWith(''));
   });
 });
