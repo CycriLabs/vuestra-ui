@@ -12,5 +12,21 @@
     "empty": "No open issues are assigned to you.",
     "noPerson": "No person belongs to your login, so no issues can be assigned to you.",
     "retry": "Try again"
+  },
+  "lastCreatedIssues": {
+    "title": "Last ten issues created",
+    "key": "Key",
+    "issueTitle": "Title",
+    "state": "State",
+    "created": "Created",
+    "empty": "This project has no issues yet.",
+    "noProject": "No project chosen",
+    "unavailable": "This project is not available",
+    "chooseProject": "Choose project",
+    "project": "Project",
+    "search": "Search projects…",
+    "notFound": "No projects found",
+    "loading": "Loading…",
+    "retry": "Try again"
   }
 }

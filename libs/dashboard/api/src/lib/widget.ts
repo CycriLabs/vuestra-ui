@@ -25,7 +25,7 @@ export interface WidgetDto {
   y: number;
   w: number;
   h: number;
-  config: Record<string, unknown>;
+  config?: Record<string, unknown> | null;
   creator: string;
   createdAt: string;
   updatedAt: string;

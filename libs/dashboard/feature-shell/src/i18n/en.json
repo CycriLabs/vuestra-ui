@@ -20,7 +20,11 @@
     "unknownText": "This widget is not available.",
     "type": "Type: {{ type }}",
     "loadError": "This widget could not be loaded.",
-    "retry": "Try again"
+    "retry": "Try again",
+    "settings": "Settings",
+    "settingsLoadError": "The settings could not be loaded.",
+    "cancel": "Cancel",
+    "apply": "Apply"
   },
   "notifications": {
     "dashboardCreated": {
