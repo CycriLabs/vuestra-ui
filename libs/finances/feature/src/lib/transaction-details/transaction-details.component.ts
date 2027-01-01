@@ -548,6 +548,7 @@ export class TransactionDetailsComponent {
         )
         .subscribe({
           next: transaction => {
+            this.reloadTransactions();
             this.transactionUpdate()?.(transaction);
           },
           error: (error: ApiError) =>
@@ -569,8 +570,18 @@ export class TransactionDetailsComponent {
           account.id,
           createPayload({ transactionId: this.transaction().id })
         )
-        .subscribe(transaction => {
-          this.transactionUpdate()?.(transaction);
+        .subscribe({
+          next: transaction => {
+            this.reloadTransactions();
+            this.transactionUpdate()?.(transaction);
+          },
+          error: (error: ApiError) =>
+            this.toastService.error({
+              title: this.transloco.translate(
+                'finances.errors.transaction-not-discarded'
+              ),
+              message: error.message,
+            }),
         });
     }
   }

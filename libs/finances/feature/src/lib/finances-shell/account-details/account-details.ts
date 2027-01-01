@@ -308,7 +308,8 @@ export class AccountDetails {
   protected readonly transactionsError = this.store.transactions.error;
   protected readonly transactionsLoading = this.store.loading;
   protected readonly selectedTransaction = this.store.selectedEntity;
-  protected readonly transactionUpdater = () => this.refresh();
+  /** The panel reloads everything else, only the chart is no query. */
+  protected readonly transactionUpdater = () => this.data.reload();
   protected readonly categoryUpdate = injectTransactionCategoryUpdate();
 
   private readonly valuationsQuery = injectAccountValuations(() =>

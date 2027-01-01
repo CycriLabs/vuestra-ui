@@ -150,7 +150,10 @@ describe('TransactionDetailsComponent', () => {
       imports: [
         TranslocoTestingModule.forRoot({
           langs: {
-            en: { finances: en, formErrors: { required: 'Required', min: 'Min' } },
+            en: {
+              finances: en,
+              formErrors: { required: 'Required', min: 'Min' },
+            },
             de: { finances: de },
           },
           translocoConfig: {
@@ -337,6 +340,64 @@ describe('TransactionDetailsComponent', () => {
       });
       expect(field('description').value).toBe('Bakery');
       expect(button('Save').disabled).toBe(false);
+    });
+  });
+
+  describe.each([
+    ['Apply draft', 'apply-draft-transaction', 'transaction-not-applied'],
+    ['Discard draft', 'discard-draft-transaction', 'transaction-not-discarded'],
+  ] as const)('%s', (name, path, title) => {
+    const url = UPDATE_URL.replace('update-draft-transaction', path);
+
+    it.each([true, false])(
+      'should reload the transactions (with transactionUpdate: %s)',
+      async withUpdate => {
+        const invalidate = vi.spyOn(
+          TestBed.inject(QueryClient),
+          'invalidateQueries'
+        );
+        const update = vi.fn();
+        await render(DRAFT);
+        if (withUpdate) {
+          fixture.componentRef.setInput('transactionUpdate', update);
+        }
+        button(name).click();
+        (await expectRequest(url)).flush({ data: DRAFT });
+        await settleFixture(fixture);
+
+        expect(invalidate).toHaveBeenCalledWith({
+          queryKey: TRANSACTIONS_KEYS.all(),
+        });
+        expect(update).toHaveBeenCalledTimes(withUpdate ? 1 : 0);
+      }
+    );
+
+    it('should keep the draft and show why it failed', async () => {
+      const invalidate = vi.spyOn(
+        TestBed.inject(QueryClient),
+        'invalidateQueries'
+      );
+      const update = vi.fn();
+      await render(DRAFT);
+      fixture.componentRef.setInput('transactionUpdate', update);
+      button(name).click();
+      (await expectRequest(url)).flush(
+        {
+          data: { code: 'VALIDATION_ERROR', message: 'Not a draft' },
+          metadata: {},
+        },
+        { status: 400, statusText: 'Bad Request' }
+      );
+      await settleFixture(fixture);
+
+      expect(toastError).toHaveBeenCalledWith({
+        title: en.errors[title],
+        message: 'Not a draft',
+      });
+      expect(invalidate).not.toHaveBeenCalled();
+      expect(update).not.toHaveBeenCalled();
+      expect(button('Apply draft')).toBeDefined();
+      expect(button('Discard draft')).toBeDefined();
     });
   });
 

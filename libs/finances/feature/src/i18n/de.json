@@ -896,6 +896,7 @@
     "server-not-available": "Der Server ist nicht erreichbar. Bitte versuchen Sie es später erneut.",
     "delete-valuation": "Bewertung konnte nicht gelöscht werden",
     "transaction-not-applied": "Transaktion wurde nicht übernommen",
+    "transaction-not-discarded": "Transaktion wurde nicht verworfen",
     "update-transaction": "Transaktion konnte nicht geändert werden"
   },
   "sec-dividends": {
