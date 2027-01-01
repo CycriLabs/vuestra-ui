@@ -53,4 +53,17 @@ describe('groupPermissions', () => {
       expect(texts.permission.agentSessionsCreate).toBeTruthy();
     }
   });
+
+  it('should label the permission to manage workflows', () => {
+    const [group] = groupPermissions([
+      { key: 'workflows.manage', module: 'projects', description: '' },
+    ]);
+
+    expect(group.label).toBe('module.projects');
+    expect(group.permissions[0].label).toBe('permission.workflowsManage');
+    for (const texts of [de, en]) {
+      expect(texts.module.projects).toBeTruthy();
+      expect(texts.permission.workflowsManage).toBeTruthy();
+    }
+  });
 });

@@ -58,6 +58,7 @@
     "receiptsParse": "Read receipts with AI",
     "issuesCreate": "Create issues",
     "postsCreate": "Write blog posts",
-    "projectsCreate": "Create projects"
+    "projectsCreate": "Create projects",
+    "workflowsManage": "Manage shared and standard workflows"
   }
 }

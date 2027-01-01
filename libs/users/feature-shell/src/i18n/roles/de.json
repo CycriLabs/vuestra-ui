@@ -58,6 +58,7 @@
     "receiptsParse": "Belege mit KI auslesen",
     "issuesCreate": "Aufgaben erstellen",
     "postsCreate": "Blogbeiträge schreiben",
-    "projectsCreate": "Projekte erstellen"
+    "projectsCreate": "Projekte erstellen",
+    "workflowsManage": "Geteilte und Standard-Workflows verwalten"
   }
 }
