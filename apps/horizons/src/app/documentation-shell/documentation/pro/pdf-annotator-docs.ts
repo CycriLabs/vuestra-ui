@@ -168,7 +168,10 @@ async function samplePdf(): Promise<Uint8Array> {
           <li>
             The pdf.js worker is loaded from
             <code>assets/pdf.worker.min.mjs</code>; copy it from
-            <code>node_modules/pdfjs-dist/build</code> in the app's assets.
+            <code>node_modules/pdfjs-dist/build</code> in the app's assets. The
+            address contains the version of pdf.js, so browsers load the new
+            file after an update. The server has to send it with a JavaScript
+            type.
           </li>
         </ul>
       </api-docs>

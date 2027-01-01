@@ -5,19 +5,32 @@ import {
   computed,
   ElementRef,
   inject,
+  Injector,
   input,
   resource,
+  viewChild,
 } from '@angular/core';
 import { Button } from '@vuestra/components/button';
 import { CardImports } from '@vuestra/components/card';
+import { Dialog } from '@vuestra/components/dialog';
 import { Icon } from '@vuestra/components/icon';
 import { SkeletonDirective } from '@vuestra/components/skeleton';
 import { TranslocoDirective } from '@vuestra/core/i18n';
-import { WIDGET_DEFINITIONS, WidgetConfig } from '@vuestra/dashboard/widgets';
+import {
+  WIDGET_DEFINITIONS,
+  WidgetConfig,
+  WidgetFrame,
+} from '@vuestra/dashboard/widgets';
 import { GridItemHTMLElement } from 'gridstack';
 import { BaseWidget } from 'gridstack/dist/angular';
 import { DashboardStore, WIDGET_HANDLE_CLASS } from './dashboard.store';
+import {
+  WidgetSettingsData,
+  WidgetSettingsDialog,
+} from './widget-settings-dialog';
 import { WidgetTitle } from './widget-title';
+
+const NO_CONFIG: WidgetConfig = {};
 
 /**
  * An item of the grid: the frame of a widget with the component of its type,
@@ -55,6 +68,21 @@ import { WidgetTitle } from './widget-title';
             }
           </vx-card-title>
           @if (editMode()) {
+            @if (definition()?.loadSettings) {
+              <button
+                #settingsButton
+                size="icon-xs"
+                type="button"
+                variant="none"
+                vxButton
+                [attr.aria-label]="t('settings')"
+                [disabled]="saving()"
+                [title]="t('settings')"
+                (click)="openSettings()"
+              >
+                <vx-icon aria-hidden="true" size="s">settings</vx-icon>
+              </button>
+            }
             <button
               size="icon-xs"
               type="button"
@@ -105,18 +133,31 @@ import { WidgetTitle } from './widget-title';
       </div>
     </vx-card>
   `,
+  providers: [{ provide: WidgetFrame, useExisting: WidgetHost }],
   host: { class: 'block h-full' },
 })
-export class WidgetHost extends BaseWidget {
+export class WidgetHost extends BaseWidget implements WidgetFrame {
   readonly widgetId = input('');
   readonly type = input('');
-  readonly config = input<WidgetConfig>({});
 
   private readonly store = inject(DashboardStore);
   private readonly definitions = inject(WIDGET_DEFINITIONS);
   private readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly dialog = inject(Dialog);
+  private readonly injector = inject(Injector);
+  private readonly settingsButton = viewChild('settingsButton', {
+    read: ElementRef<HTMLElement>,
+  });
 
   protected readonly editMode = this.store.editMode;
+  protected readonly saving = this.store.saving;
+  /** From the draft, as the item of the grid keeps the values it started with. */
+  protected readonly config = computed(
+    () =>
+      this.store
+        .workingDraft()
+        .widgets?.find(({ id }) => id === this.widgetId())?.config ?? NO_CONFIG
+  );
   protected readonly definition = computed(() =>
     this.definitions.find(({ type }) => type === this.type())
   );
@@ -132,6 +173,38 @@ export class WidgetHost extends BaseWidget {
     afterNextRender(() => {
       const item = this.gridItem();
       item?.gridstackNode?.grid?.prepareDragDrop(item);
+    });
+  }
+
+  openSettings() {
+    const definition = this.definition();
+    // saving replaces the draft, and with it the ID of a new widget
+    if (!definition?.loadSettings || this.saving()) {
+      return;
+    }
+    if (!this.editMode()) {
+      this.editMode.set(true);
+    }
+
+    this.dialog
+      .open<WidgetConfig, WidgetSettingsData>(WidgetSettingsDialog, {
+        data: { definition, config: this.config() },
+        width: '480px',
+        // the settings are still loading when the dialog opens
+        autoFocus: 'dialog',
+      })
+      .closed.subscribe(config => {
+        if (config) {
+          this.store.configureWidget(this.widgetId(), config);
+          this.focusSettingsButton();
+        }
+      });
+  }
+
+  /** The button in the widget that opened the dialog can be gone by now. */
+  private focusSettingsButton() {
+    afterNextRender(() => this.settingsButton()?.nativeElement.focus(), {
+      injector: this.injector,
     });
   }
 

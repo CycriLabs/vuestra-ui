@@ -1,10 +1,11 @@
 import type { PDFDocumentProxy } from 'pdfjs-dist';
 import { getDocument, GlobalWorkerOptions } from 'pdfjs-dist';
+import { pdfWorkerSrc } from '../pdf-worker/pdf-worker-src';
 
 const SIZE_CHUNK = 25;
 
 export function loadPdf(source: Uint8Array): Promise<PDFDocumentProxy> {
-  GlobalWorkerOptions.workerSrc = 'assets/pdf.worker.min.mjs';
+  GlobalWorkerOptions.workerSrc = pdfWorkerSrc();
   // pdf.js transfers the buffer to its worker, so hand it a copy
   return getDocument({ data: source.slice() }).promise;
 }

@@ -18,7 +18,7 @@ describe('auth-config-creator', () => {
       expect(result.redirectUri).toBe('http://localhost:3000/');
       expect(result.clientId).toBe('test-client-id');
       expect(result.responseType).toBe('code');
-      expect(result.scope).toBe('openid profile email offline_access');
+      expect(result.scope).toBe('openid profile email');
       expect(result.showDebugInformation).toBe(true);
     });
 

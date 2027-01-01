@@ -8,6 +8,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { getDocument, GlobalWorkerOptions, PDFDocumentProxy } from 'pdfjs-dist';
+import { pdfWorkerSrc } from '../pdf-worker/pdf-worker-src';
 
 @Component({
   selector: 'vp-pdf-editor',
@@ -33,7 +34,7 @@ export class VpPdfEditor {
   protected readonly pageCount = signal<number>(0);
 
   constructor() {
-    GlobalWorkerOptions.workerSrc = 'assets/pdf.worker.min.mjs';
+    GlobalWorkerOptions.workerSrc = pdfWorkerSrc();
 
     effect(() => {
       if (this.src()) {

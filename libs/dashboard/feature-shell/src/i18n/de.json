@@ -20,7 +20,11 @@
     "unknownText": "Dieses Widget ist nicht verfügbar.",
     "type": "Typ: {{ type }}",
     "loadError": "Dieses Widget konnte nicht geladen werden.",
-    "retry": "Erneut versuchen"
+    "retry": "Erneut versuchen",
+    "settings": "Einstellungen",
+    "settingsLoadError": "Die Einstellungen konnten nicht geladen werden.",
+    "cancel": "Abbrechen",
+    "apply": "Übernehmen"
   },
   "notifications": {
     "dashboardCreated": {

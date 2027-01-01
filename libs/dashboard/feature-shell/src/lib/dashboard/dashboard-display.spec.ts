@@ -1,5 +1,5 @@
 import { HttpTestingController } from '@angular/common/http/testing';
-import { Component, input } from '@angular/core';
+import { Component, inject, input, output } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
@@ -7,6 +7,7 @@ import {
   EnvironmentConfig,
   provideEnvironmentConfig,
 } from '@vuestra/core/environment-config';
+import { DEFAULT_DIALOG_CONFIG_PROVIDER } from '@vuestra/components/dialog';
 import { QueryClient } from '@vuestra/core/http';
 import {
   expectRequest,
@@ -21,6 +22,8 @@ import {
   Widget,
   WidgetConfig,
   WidgetDefinition,
+  WidgetFrame,
+  WidgetSettings,
 } from '@vuestra/dashboard/widgets';
 import { GridHTMLElement, GridItemHTMLElement } from 'gridstack';
 import de from '../../i18n/de.json';
@@ -72,6 +75,33 @@ class GreetingWidget implements Widget {
   readonly config = input<WidgetConfig>({});
 }
 
+/** Shows its name and can ask for the settings, like a widget without project. */
+@Component({
+  selector: 'badge-widget',
+  template: `
+    Badge {{ config()['name'] ?? 'without name' }}
+    @if (!config()['name']) {
+      <button (click)="frame.openSettings()">Choose name</button>
+    }
+  `,
+})
+class BadgeWidget implements Widget {
+  readonly config = input<WidgetConfig>({});
+  protected readonly frame = inject(WidgetFrame);
+}
+
+@Component({
+  selector: 'badge-settings',
+  template: `
+    Current: {{ config()['name'] ?? 'none' }}
+    <button (click)="configChange.emit({ name: 'Grace' })">Grace</button>
+  `,
+})
+class BadgeSettings implements WidgetSettings {
+  readonly config = input<WidgetConfig>({});
+  readonly configChange = output<WidgetConfig>();
+}
+
 describe('DashboardDisplay', () => {
   const load = vi.fn<WidgetDefinition['load']>();
   const definition: WidgetDefinition = {
@@ -89,11 +119,22 @@ describe('DashboardDisplay', () => {
     load,
   };
 
+  const loadSettings = vi.fn<NonNullable<WidgetDefinition['loadSettings']>>();
+  const badge: WidgetDefinition = {
+    ...definition,
+    type: 'test.badge',
+    config: {},
+    load: () => Promise.resolve(BadgeWidget),
+    loadSettings,
+  };
+  const BADGE: WidgetDto = { ...DASHBOARD.widgets[0], type: badge.type };
+
   let harness: RouterTestingHarness;
   let httpController: HttpTestingController;
 
   beforeEach(() => {
     load.mockReset().mockResolvedValue(GreetingWidget);
+    loadSettings.mockReset().mockResolvedValue(BadgeSettings);
     TestBed.configureTestingModule({
       imports: [
         TranslocoTestingModule.forRoot({
@@ -113,7 +154,8 @@ describe('DashboardDisplay', () => {
           defaultLanguage: 'en',
         } as EnvironmentConfig),
         provideHttpTesting(),
-        provideWidgets([definition], [definition]),
+        provideWidgets([definition, badge], [definition]),
+        DEFAULT_DIALOG_CONFIG_PROVIDER,
         provideRouter([{ path: 'dashboard', children: routes }]),
       ],
     });
@@ -400,6 +442,126 @@ describe('DashboardDisplay', () => {
 
       expect(texts()).toEqual(['Greeting Hello Ada']);
       expect(button('Save')?.disabled).toBe(true);
+    });
+  });
+
+  describe('settings', () => {
+    const dialog = () =>
+      document.querySelector<HTMLElement>('widget-settings-dialog');
+
+    function dialogButton(label: string) {
+      return Array.from(dialog()?.querySelectorAll('button') ?? []).find(
+        button => button.textContent?.trim() === label
+      );
+    }
+
+    async function click(target?: HTMLElement) {
+      target?.focus();
+      target?.click();
+      await settleGrid();
+    }
+
+    /** Opens the settings with the given button and chooses a name. */
+    async function choose(opener: string, confirm = 'Apply') {
+      await click(button(opener));
+      await click(dialogButton('Grace'));
+      await click(dialogButton(confirm));
+    }
+
+    it('should have the button only in edit mode and with settings', async () => {
+      await open(BADGE, { ...DASHBOARD.widgets[0], id: 'w2', x: 6 });
+      expect(button('Settings')).toBeUndefined();
+
+      await enterEditMode();
+
+      const buttons = items().map(
+        item => item.querySelectorAll('[aria-label="Settings"]').length
+      );
+      expect(buttons).toEqual([1, 0]);
+      expect(loadSettings).not.toHaveBeenCalled();
+    });
+
+    it('should show new settings at once and save them', async () => {
+      await open(BADGE);
+      await enterEditMode();
+      await click(button('Settings'));
+
+      expect(dialog()?.textContent).toContain('Current: Ada');
+      expect(dialogButton('Apply')?.disabled).toBe(true);
+
+      await click(dialogButton('Grace'));
+      expect(texts()).toEqual(['Greeting Badge Ada']);
+      await click(dialogButton('Apply'));
+
+      expect(dialog()).toBeNull();
+      expect(texts()).toEqual(['Greeting Badge Grace']);
+      expect(document.activeElement).toBe(button('Settings'));
+      expect(await save()).toMatchObject([
+        { id: 'w1', x: 0, config: { name: 'Grace' } },
+      ]);
+    });
+
+    it('should keep new settings and a new place', async () => {
+      await open(BADGE);
+      await enterEditMode();
+      await choose('Settings');
+      await place(0, { x: 6, w: 5 });
+
+      expect(texts()).toEqual(['Greeting Badge Grace']);
+      expect(await save()).toMatchObject([
+        { id: 'w1', x: 6, w: 5, config: { name: 'Grace' } },
+      ]);
+    });
+
+    it('should change nothing when cancelled', async () => {
+      await open(BADGE);
+      await enterEditMode();
+      await choose('Settings', 'Cancel');
+
+      expect(dialog()).toBeNull();
+      expect(texts()).toEqual(['Greeting Badge Ada']);
+      expect(button('Save')?.disabled).toBe(true);
+      expect(document.activeElement).toBe(button('Settings'));
+    });
+
+    it('should bring back the previous settings when discarding', async () => {
+      await open(BADGE);
+      await enterEditMode();
+      await choose('Settings');
+
+      button('Discard')?.click();
+      await respond(`${QUERY_URL}/d1`, { ...DASHBOARD, widgets: [BADGE] });
+      await settleGrid();
+
+      expect(texts()).toEqual(['Greeting Badge Ada']);
+      expect(button('Save')?.disabled).toBe(true);
+    });
+
+    it('should turn on the edit mode when a widget opens its settings', async () => {
+      // the backend leaves out an empty config
+      await open({ ...BADGE, config: undefined });
+      expect(texts()).toEqual(['Greeting Badge without name Choose name']);
+
+      await choose('Choose name');
+
+      expect(texts()).toEqual(['Greeting Badge Grace']);
+      expect(button('Save')?.disabled).toBe(false);
+      // the button that opened the dialog is gone
+      expect(document.activeElement).toBe(button('Settings'));
+    });
+
+    it('should offer to load failed settings again', async () => {
+      loadSettings.mockRejectedValueOnce(new Error('chunk not found'));
+      await open(BADGE);
+      await enterEditMode();
+      await click(button('Settings'));
+      expect(dialog()?.textContent).toContain(
+        'The settings could not be loaded.'
+      );
+
+      await click(dialogButton('Try again'));
+      expect(dialog()?.textContent).toContain('Current: Ada');
+      await click(dialogButton('Cancel'));
     });
   });
 
