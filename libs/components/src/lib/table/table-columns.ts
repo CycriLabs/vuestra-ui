@@ -142,7 +142,7 @@ let nextId = 0;
             size="sm"
             variant="link"
             vx-button
-            (click)="store().resetColumns()"
+            (click)="onReset()"
           >
             {{ 'table.resetColumns' | transloco }}
           </button>
@@ -199,11 +199,22 @@ export class TableColumns<T> {
     const id = choices[index].column.id;
     this.store().moveColumn(index, target);
     // the moved handle is rendered again and loses the focus
+    this.focusHandle(`[data-column-handle="${id}"]`);
+  }
+
+  protected onReset() {
+    this.store().resetColumns();
+    // the button is removed and loses the focus, and Escape needs it in here
+    this.focusHandle('[data-column-handle]');
+  }
+
+  /** Focuses the first matching handle once the popup is rendered again. */
+  private focusHandle(selector: string) {
     afterNextRender(
       () =>
         document
           .getElementById(this.popupId)
-          ?.querySelector<HTMLElement>(`[data-column-handle="${id}"]`)
+          ?.querySelector<HTMLElement>(selector)
           ?.focus(),
       { injector: this.injector }
     );
