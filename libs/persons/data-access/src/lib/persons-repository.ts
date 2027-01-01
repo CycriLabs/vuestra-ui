@@ -1,12 +1,12 @@
 import { HttpContext } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
-import {
-  CollectionRequestDto,
-  createPayload,
-  ProcessResponseDto,
-} from '@vuestra/backend/api';
+import { createPayload, ProcessResponseDto } from '@vuestra/backend/api';
 import { mutationOptions, QueryClient, queryOptions } from '@vuestra/core/http';
-import { CreatePersonDto, PersonDto } from '@vuestra/persons/api';
+import {
+  CreatePersonDto,
+  PersonDto,
+  PersonsRequestParamDto,
+} from '@vuestra/persons/api';
 import { lastValueFrom } from 'rxjs';
 import { PERSONS_KEYS, PersonsClient } from './persons-client';
 
@@ -20,10 +20,10 @@ export class PersonsRepository {
   private readonly queryClient = inject(QueryClient);
   private readonly client = inject(PersonsClient);
 
-  persons({ $top, $skip }: CollectionRequestDto) {
+  persons(params: PersonsRequestParamDto) {
     return queryOptions({
-      queryKey: PERSONS_KEYS.criteria({ $top, $skip }),
-      queryFn: () => lastValueFrom(this.client.read({ $top, $skip })),
+      queryKey: PERSONS_KEYS.criteria(params),
+      queryFn: () => lastValueFrom(this.client.read(params)),
     });
   }
 

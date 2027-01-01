@@ -1,5 +1,6 @@
 import { DateRange } from '../date-picker/date-utils';
 import { FilterOption } from '../filter-chip/filter-chip-menu';
+import { RemoteSearch } from '../filter-chip/filter-chip-search';
 
 /** Delay before a search applies what is typed, in milliseconds. */
 export const SEARCH_DEBOUNCE = 300;
@@ -36,6 +37,11 @@ export interface SelectFilter<T extends string> extends BaseFilter<T | null> {
   readonly options: () => readonly FilterOption<T>[];
   /** Offers a search field above the options, for long lists. */
   readonly searchable?: boolean;
+  /**
+   * Searches the options somewhere else, e.g. in the backend. Offers the
+   * search field as well.
+   */
+  readonly remote?: RemoteSearch<T>;
 }
 
 /** Any number of the options, shown as a chip with a menu. */
@@ -47,6 +53,11 @@ export interface MultiSelectFilter<T extends string> extends BaseFilter<
   readonly options: () => readonly FilterOption<T>[];
   /** Offers a search field above the options, for long lists. */
   readonly searchable?: boolean;
+  /**
+   * Searches the options somewhere else, e.g. in the backend. Offers the
+   * search field as well.
+   */
+  readonly remote?: RemoteSearch<T>;
 }
 
 /** A day, shown as a chip with a calendar. */
@@ -95,6 +106,11 @@ interface OptionsConfig<T extends string> extends FilterConfig {
   options: () => readonly FilterOption<T>[];
   /** Offers a search field above the options, for long lists. */
   searchable?: boolean;
+  /**
+   * Searches the options somewhere else, e.g. in the backend. Offers the
+   * search field as well.
+   */
+  remote?: RemoteSearch<T>;
   /**
    * The known values; others in the URL are ignored. Leave out for values
    * that are only known later, e.g. IDs.

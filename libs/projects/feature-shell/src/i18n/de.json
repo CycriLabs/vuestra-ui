@@ -446,6 +446,7 @@
     "estimation": "Schätzung (Minuten)",
     "milestone": "Meilenstein",
     "noMilestone": "Keiner",
+    "selectAssignee": "Person auswählen",
     "selectMilestone": "Meilenstein auswählen",
     "children": "Unteraufgaben",
     "noChildren": "Noch keine Unteraufgaben",

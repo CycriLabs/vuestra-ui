@@ -446,6 +446,7 @@
     "estimation": "Estimation (minutes)",
     "milestone": "Milestone",
     "noMilestone": "None",
+    "selectAssignee": "Pick a person",
     "selectMilestone": "Select milestone",
     "children": "Child issues",
     "noChildren": "No child issues yet",

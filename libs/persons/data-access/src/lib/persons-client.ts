@@ -2,19 +2,24 @@ import { HttpContext } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import {
   CollectionDto,
-  CollectionRequestDto,
   ProcessRequestDto,
   ProcessResponseDto,
 } from '@vuestra/backend/api';
 import { RequestBuilder } from '@vuestra/core/http';
-import { CreatePersonDto, PersonDto, PersonsApi } from '@vuestra/persons/api';
+import {
+  CreatePersonDto,
+  PersonDto,
+  PersonsApi,
+  PersonsRequestParamDto,
+  PersonSummaryDto,
+} from '@vuestra/persons/api';
 import { Observable } from 'rxjs';
 
 export const PERSONS_KEYS = {
   all: () => ['persons'] as const,
   person: (id: string) => [...PERSONS_KEYS.all(), id] as const,
   criteriaBase: () => [...PERSONS_KEYS.all(), 'criteria'] as const,
-  criteria: (params?: CollectionRequestDto) =>
+  criteria: (params?: PersonsRequestParamDto) =>
     [...PERSONS_KEYS.criteriaBase(), params] as const,
 };
 
@@ -32,11 +37,14 @@ export class PersonsClient {
   }
 
   read(
-    collectionParams: CollectionRequestDto
-  ): Observable<CollectionDto<PersonDto>> {
-    return this.rb.get<CollectionDto<PersonDto>>(PersonsApi.QUERY_PERSONS, {
-      query: collectionParams,
-    });
+    params: PersonsRequestParamDto
+  ): Observable<CollectionDto<PersonSummaryDto>> {
+    return this.rb.get<CollectionDto<PersonSummaryDto>>(
+      PersonsApi.QUERY_PERSONS,
+      {
+        query: params,
+      }
+    );
   }
 
   readOne(
@@ -44,8 +52,8 @@ export class PersonsClient {
     options?: {
       context?: HttpContext;
     }
-  ): Observable<PersonDto> {
-    return this.rb.get<PersonDto>(PersonsApi.QUERY_PERSON, {
+  ): Observable<PersonSummaryDto> {
+    return this.rb.get<PersonSummaryDto>(PersonsApi.QUERY_PERSON, {
       path: { id },
       context: options?.context,
     });

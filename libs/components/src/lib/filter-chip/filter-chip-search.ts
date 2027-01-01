@@ -17,12 +17,33 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
+import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 import { TranslocoPipe } from '@vuestra/core/i18n';
+import { debounceTime, skip } from 'rxjs';
 import { Button } from '../button';
 import { Icon } from '../icon';
 import { POPUP_POSITIONS, SELECT_CLASSES } from '../select/select-utils';
 import { FilterChip } from './filter-chip';
 import { FilterOption, filterSummary } from './filter-chip-menu';
+
+/** Delay before a remote search starts, in milliseconds. */
+const SEARCH_DEBOUNCE = 200;
+
+/**
+ * A search outside of the chip, e.g. in the backend, for lists that are too
+ * long to load. The options are then shown as they are.
+ */
+export interface RemoteSearch<T> {
+  /**
+   * Called after a pause with what is typed, and with an empty text once the
+   * list closes, to replace the options by the matches.
+   */
+  readonly search: (text: string) => void;
+  /** The selected options, as the matches may lack them. */
+  readonly selected: () => readonly FilterOption<T>[];
+  /** Why there may be no options yet; `null` once they are loaded. */
+  readonly status?: () => 'loading' | 'error' | null;
+}
 
 /**
  * A filter chip that opens a searchable list of options, for long lists like
@@ -125,7 +146,9 @@ import { FilterOption, filterSummary } from './filter-chip-menu';
                     option.label
                   }}</span>
                   @if (option.group) {
-                    <span class="text-muted-foreground shrink-0 text-xs">
+                    <span
+                      class="text-muted-foreground max-w-1/2 shrink-0 truncate text-xs"
+                    >
                       {{ option.group }}
                     </span>
                   }
@@ -144,10 +167,7 @@ import { FilterOption, filterSummary } from './filter-chip-menu';
 
           @if (filteredOptions().length === 0) {
             <div class="text-muted-foreground px-3 py-2 text-sm" role="status">
-              {{
-                (query() ? 'filterChip.noMatches' : 'filterChip.noOptions')
-                  | transloco
-              }}
+              {{ status() | transloco }}
             </div>
           }
           @if (selected().length > 0) {
@@ -181,6 +201,8 @@ export class FilterChipSearch<T> {
   readonly selected = model<readonly T[]>([]);
   /** Any number of options; otherwise picking one replaces the selected. */
   readonly multiple = input(true, { transform: booleanAttribute });
+  /** Searches somewhere else than in the options, e.g. in the backend. */
+  readonly remote = input<RemoteSearch<T>>();
 
   protected readonly expanded = signal(false);
   protected readonly query = signal('');
@@ -190,12 +212,15 @@ export class FilterChipSearch<T> {
   protected readonly optionClass = SELECT_CLASSES.option;
 
   protected readonly summary = computed(() =>
-    filterSummary(this.options(), this.selected())
+    filterSummary(
+      [...this.options(), ...(this.remote()?.selected() ?? [])],
+      this.selected()
+    )
   );
 
   protected readonly filteredOptions = computed(() => {
     const query = this.query().trim().toLowerCase();
-    return query
+    return query && !this.remote()
       ? this.options().filter(option =>
           `${option.label} ${option.group ?? ''}`.toLowerCase().includes(query)
         )
@@ -211,7 +236,23 @@ export class FilterChipSearch<T> {
     return this.selected().filter(value => listed.has(value));
   });
 
+  /** Translation key of what is shown instead of options. */
+  protected readonly status = computed(() => {
+    switch (this.remote()?.status?.()) {
+      case 'loading':
+        return 'filterChip.loading';
+      case 'error':
+        return 'filterChip.error';
+      default:
+        return this.query() ? 'filterChip.noMatches' : 'filterChip.noOptions';
+    }
+  });
+
   constructor() {
+    toObservable(this.query)
+      .pipe(skip(1), debounceTime(SEARCH_DEBOUNCE), takeUntilDestroyed())
+      .subscribe(query => this.remote()?.search(query.trim()));
+
     afterRenderEffect(() => {
       if (this.expanded()) {
         untracked(() =>

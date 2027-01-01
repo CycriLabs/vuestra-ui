@@ -22,6 +22,11 @@ const PROJECT = {
   dueDate: '2026-10-31',
 } as unknown as ProjectDto;
 
+// jsdom lacks the popover API, without which the CDK skips inline overlays.
+HTMLElement.prototype.showPopover ??= () => undefined;
+HTMLElement.prototype.hidePopover ??= () => undefined;
+Element.prototype.scrollIntoView ??= () => undefined;
+
 describe('EditProjectDialog', () => {
   async function create() {
     TestBed.configureTestingModule({
@@ -49,15 +54,15 @@ describe('EditProjectDialog', () => {
       id: 'alice',
       firstName: 'Alice',
       lastName: 'Smith',
-      email: 'alice@example.com',
+      email: 'alice@example.test',
     });
     await settleFixture(fixture);
     http.verify();
-    return fixture.nativeElement as HTMLElement;
+    return { fixture, element: fixture.nativeElement as HTMLElement };
   }
 
   it('should show and save the dates as days', async () => {
-    const element = await create();
+    const { element } = await create();
     const start = element.querySelector<HTMLInputElement>('#startDate')!;
     const due = element.querySelector<HTMLInputElement>('#dueDate')!;
     expect(start.value).toBe('10/01/2026');
@@ -76,15 +81,47 @@ describe('EditProjectDialog', () => {
   });
 
   it('should show the name of the manager', async () => {
-    const element = await create();
+    const { element } = await create();
     const manager = element.querySelector('#manager');
 
     expect(manager?.textContent).toContain('Alice Smith');
-    expect(manager?.textContent).not.toContain('alice@example.com');
+    expect(manager?.textContent).not.toContain('alice@example.test');
+  });
+
+  it('should pick the manager by name', async () => {
+    const { fixture, element } = await create();
+    element.querySelector<HTMLElement>('#manager')?.click();
+    const persons = await expectRequest(r => r.url.endsWith('/query/persons'));
+    expect(persons.request.urlWithParams).not.toContain('$sort');
+    persons.flush({
+      data: [
+        { id: 'bob', firstName: 'Bob', email: 'bob@example.test' },
+        { id: 'carol', firstName: 'Carol', lastName: 'Example' },
+      ],
+      meta: { count: 2, filterCount: 2, totalCount: 2 },
+    });
+    await settleFixture(fixture);
+
+    const options = Array.from(
+      document.querySelectorAll<HTMLElement>('[role="option"]')
+    );
+    expect(
+      options.map(option =>
+        Array.from(option.querySelectorAll('.block')).map(line =>
+          line.textContent?.trim()
+        )
+      )
+    ).toEqual([['Bob', 'bob@example.test'], ['Carol Example']]);
+
+    options[1].click();
+    await settleFixture(fixture);
+    expect(element.querySelector('#manager')?.textContent).toContain(
+      'Carol Example'
+    );
   });
 
   it('should name the selects by their labels', async () => {
-    const element = await create();
+    const { element } = await create();
     const name = (id: string) => {
       const labelId = element
         .querySelector(`#${id}`)

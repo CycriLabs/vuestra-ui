@@ -28,8 +28,8 @@ import {
   PROJECT_COMMENTS_KEYS,
   ProjectIssuesApiService,
 } from '@vuestra/projects/data-access';
+import { personName } from '@vuestra/persons/api';
 import { PersonsRepository } from '@vuestra/persons/data-access';
-import { personName } from '@vuestra/projects/shared';
 import { TimeLogsRepository } from '@vuestra/time-logs/data-access';
 import { injectParams } from '@vuestra/utilities/inject';
 import { lastValueFrom } from 'rxjs';

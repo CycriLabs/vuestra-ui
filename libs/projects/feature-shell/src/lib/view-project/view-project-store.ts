@@ -13,6 +13,7 @@ import {
   MilestoneDto,
   ProjectDto,
 } from '@vuestra/projects/api';
+import { personName } from '@vuestra/persons/api';
 import { PersonsRepository } from '@vuestra/persons/data-access';
 import {
   PROJECT_ISSUES_KEYS,
@@ -21,7 +22,6 @@ import {
   ProjectsApiService,
   ProjectsRepository,
 } from '@vuestra/projects/data-access';
-import { personName } from '@vuestra/projects/shared';
 import { injectParams } from '@vuestra/utilities/inject';
 import { truthy } from '@vuestra/utilities/rxjs';
 import { lastValueFrom } from 'rxjs';

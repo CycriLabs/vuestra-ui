@@ -5,7 +5,12 @@ import { Dialog } from '@vuestra/components/dialog';
 import { multiSelectFilter } from '@vuestra/components/filter-bar';
 import { FilterOption } from '@vuestra/components/filter-chip';
 import { ToastService } from '@vuestra/components/toast';
-import { ApiError, injectQuery, QueryClient } from '@vuestra/core/http';
+import {
+  ApiError,
+  injectQuery,
+  keepPreviousData,
+  QueryClient,
+} from '@vuestra/core/http';
 import { translate } from '@vuestra/core/i18n';
 import {
   BulkIssuesResultDto,
@@ -25,8 +30,9 @@ import {
   ProjectsApiService,
   ProjectsRepository,
 } from '@vuestra/projects/data-access';
+import { personName, PersonSummaryDto } from '@vuestra/persons/api';
 import { PersonsRepository } from '@vuestra/persons/data-access';
-import { issueTableState, personName } from '@vuestra/projects/shared';
+import { issueTableState } from '@vuestra/projects/shared';
 import { truthy } from '@vuestra/utilities/rxjs';
 import { lastValueFrom } from 'rxjs';
 import { CreateIssueDialog } from '../dialogs/create-issue-dialog';
@@ -63,6 +69,15 @@ function mappingOptions<T extends string>(
   }));
 }
 
+/** With the email, if there is one, to tell persons of the same name apart. */
+function personOption(person: PersonSummaryDto): FilterOption<string> {
+  return {
+    value: person.id,
+    label: personName(person),
+    group: person.email ?? undefined,
+  };
+}
+
 export class IssuesOverviewStore {
   private readonly injector = inject(Injector);
   private readonly confirmationSvc = inject(ConfirmationService);
@@ -85,10 +100,16 @@ export class IssuesOverviewStore {
     this.projectsRepository.workflows()
   );
 
-  /** Persons to filter the assignee by. */
-  readonly personsQuery = injectQuery(() =>
-    this.personsRepository.persons({ $top: 100, $skip: 0 })
-  );
+  private readonly assigneeSearch = signal('');
+  /** Persons to filter the assignee by: the first ones, or the matches. */
+  readonly personsQuery = injectQuery(() => ({
+    ...this.personsRepository.persons({
+      $top: 100,
+      $skip: 0,
+      search: this.assigneeSearch() || undefined,
+    }),
+    placeholderData: keepPreviousData,
+  }));
 
   private readonly priorityOptions =
     mappingOptions<IssuePriority>(IssuePriorityMapping);
@@ -111,9 +132,32 @@ export class IssuesOverviewStore {
     )
   );
   private readonly assigneeOptions = computed<FilterOption<string>[]>(() =>
-    (this.personsQuery.data()?.data ?? [])
-      .map(person => ({ value: person.id, label: personName(person) }))
-      .sort((a, b) => a.label.localeCompare(b.label))
+    (this.personsQuery.data()?.data ?? []).map(personOption)
+  );
+  private readonly selectedAssigneeOptions = computed<FilterOption<string>[]>(
+    () =>
+      (this.selectedPersonsQuery.data()?.data ?? [])
+        .filter(person => this.selectedAssigneeIds().includes(person.id))
+        .map(personOption)
+  );
+  /**
+   * The persons to pick from. Without a search, they start with the selected
+   * ones that are not among the first persons, so that they can be removed.
+   */
+  private readonly listedAssigneeOptions = computed<FilterOption<string>[]>(
+    () => {
+      const options = this.assigneeOptions();
+      if (this.assigneeSearch()) {
+        return options;
+      }
+      const listed = new Set(options.map(option => option.value));
+      return [
+        ...this.selectedAssigneeOptions().filter(
+          option => !listed.has(option.value)
+        ),
+        ...options,
+      ];
+    }
   );
 
   /**
@@ -132,7 +176,17 @@ export class IssuesOverviewStore {
       }),
       assignee: multiSelectFilter({
         label: `${I18N}.assignee`,
-        options: this.assigneeOptions,
+        options: this.listedAssigneeOptions,
+        remote: {
+          search: text => this.assigneeSearch.set(text),
+          selected: this.selectedAssigneeOptions,
+          status: () =>
+            this.personsQuery.isLoading()
+              ? 'loading'
+              : this.personsQuery.isError()
+                ? 'error'
+                : null,
+        },
       }),
       priority: multiSelectFilter({
         label: `${I18N}.priority`,
@@ -148,6 +202,19 @@ export class IssuesOverviewStore {
     onChange: () => this.selection.set([]),
   });
   readonly filters = this.table.filters;
+  private readonly selectedAssigneeIds = computed(
+    (): readonly string[] => this.filters.value().assignee
+  );
+  /** The persons of the filter, whom the matches may lack. */
+  private readonly selectedPersonsQuery = injectQuery(() => {
+    const id = this.selectedAssigneeIds();
+    return {
+      ...this.personsRepository.persons({ $top: id.length, $skip: 0, id }),
+      enabled: id.length > 0,
+      placeholderData: keepPreviousData,
+    };
+  });
+
   readonly requestParams = computed<IssuesRequestParamDto>(() =>
     toRequestParams(this.filters.value())
   );

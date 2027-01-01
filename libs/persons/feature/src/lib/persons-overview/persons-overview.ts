@@ -29,6 +29,11 @@ import { PersonsOverviewStore } from './persons-overview-store';
         @for (person of personsQuery.data().data; track person.id) {
           <a class="block" [routerLink]="[person.id]">
             {{ person.firstName }} {{ person.lastName }}
+            @if (person.email) {
+              <span class="text-muted-foreground text-xs">
+                {{ person.email }}
+              </span>
+            }
           </a>
         }
 

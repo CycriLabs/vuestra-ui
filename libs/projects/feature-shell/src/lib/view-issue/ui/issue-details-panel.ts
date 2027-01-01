@@ -12,7 +12,7 @@ import { Icon } from '@vuestra/components/icon';
 import { InteractiveDatepicker } from '@vuestra/components/interactive-datepicker';
 import { InteractiveInput } from '@vuestra/components/interactive-input';
 import { TranslocoDirective, TranslocoPipe } from '@vuestra/core/i18n';
-import { PersonDto } from '@vuestra/persons/api';
+import { PersonSummaryDto } from '@vuestra/persons/api';
 import { PersonAvatarLazy, PersonPicker } from '@vuestra/persons/shared';
 import {
   IssueDto,
@@ -100,6 +100,7 @@ import { formatLocalDate } from '../../dialogs/sprint-dialogs/sprint-dialogs-mod
             <person-picker
               showName
               [personId]="issue().assignee"
+              [placeholder]="t('selectAssignee')"
               [readonly]="readonly()"
               (selected)="onAssignee($event)"
             >
@@ -237,7 +238,7 @@ export class IssueDetailsPanel {
     this.update.emit({ type });
   }
 
-  protected onAssignee(person: PersonDto | undefined) {
+  protected onAssignee(person: PersonSummaryDto | undefined) {
     this.updateAssignee.emit(person ? person.id : '');
   }
 

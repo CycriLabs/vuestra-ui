@@ -12,7 +12,7 @@ import {
   ProcessResponseDto,
 } from '@vuestra/backend/api';
 import { RequestBuilder } from '@vuestra/core/http';
-import { PersonDto } from '@vuestra/persons/api';
+import { PersonSummaryDto } from '@vuestra/persons/api';
 import {
   CreateProjectPayloadDto,
   ProjectDto,
@@ -124,10 +124,13 @@ export class ProjectsApiService {
     options?: {
       collectionParams?: CollectionRequestDto;
     }
-  ): Observable<CollectionDto<PersonDto>> {
-    return this.rb.get<CollectionDto<PersonDto>>(ProjectsApi.QUERY_ASSIGNEES, {
-      path: { slug },
-      query: options?.collectionParams,
-    });
+  ): Observable<CollectionDto<PersonSummaryDto>> {
+    return this.rb.get<CollectionDto<PersonSummaryDto>>(
+      ProjectsApi.QUERY_ASSIGNEES,
+      {
+        path: { slug },
+        query: options?.collectionParams,
+      }
+    );
   }
 }

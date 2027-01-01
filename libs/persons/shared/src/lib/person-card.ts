@@ -1,6 +1,6 @@
 import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { PersonDto } from '@vuestra/persons/api';
+import { PersonSummaryDto } from '@vuestra/persons/api';
 import { PersonAvatar } from './person-avatar';
 
 @Component({
@@ -16,5 +16,5 @@ import { PersonAvatar } from './person-avatar';
   `,
 })
 export class PersonCard {
-  readonly person = input.required<PersonDto>();
+  readonly person = input.required<PersonSummaryDto>();
 }

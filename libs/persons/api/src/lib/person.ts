@@ -1,3 +1,5 @@
+import { CollectionRequestDto } from '@vuestra/backend/api';
+
 export type PersonType = 'NATURAL' | 'JURISTIC';
 
 export type PersonStatus = 'ACTIVE' | 'ARCHIVED';
@@ -24,6 +26,22 @@ export interface AddressDto extends BaseDto {
 
 export interface SettingsDto extends BaseDto {
   theme: string;
+}
+
+/** A person as lists and pickers show it, see {@link PersonDto} for the own one. */
+export interface PersonSummaryDto {
+  id: string;
+  firstName: string;
+  lastName?: string | null;
+  /** Only sent for the user and their colleagues. */
+  email?: string | null;
+}
+
+export interface PersonsRequestParamDto extends CollectionRequestDto {
+  /** Part of the first, last or full name. */
+  search?: string;
+  /** Only the persons with these IDs. */
+  id?: readonly string[];
 }
 
 export interface PersonDto extends BaseDto {

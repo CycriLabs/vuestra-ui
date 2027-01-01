@@ -2,6 +2,7 @@ import { Component, computed, inject, input } from '@angular/core';
 import { CommentDto } from '@vuestra/comments/api';
 import { DateTimeDisplayComponent } from '@vuestra/components/date-time-display';
 import { injectQuery } from '@vuestra/core/http';
+import { personName } from '@vuestra/persons/api';
 import { PersonsRepository } from '@vuestra/persons/data-access';
 import { PersonAvatarLazy } from '@vuestra/persons/shared';
 
@@ -40,6 +41,6 @@ export class CommentItem {
   );
   protected readonly authorName = computed(() => {
     const author = this.authorQuery.data();
-    return author ? `${author.firstName} ${author.lastName}` : '';
+    return author ? personName(author) : '';
   });
 }
