@@ -101,7 +101,7 @@ const canWrite = ({ myPermission }: AgentSessionDto) =>
         >
           <ng-template let-session vxCellDef="title">
             <a
-              class="text-foreground block min-w-48 font-medium hover:underline"
+              class="text-foreground block min-w-36 font-medium hover:underline"
               [routerLink]="['/agent-sessions', session.id]"
             >
               {{ session.title }}
