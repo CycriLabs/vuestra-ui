@@ -98,6 +98,7 @@
       ],
       "@vuestra/projects/shared": ["./libs/projects/shared/src/index.ts"],
       "@vuestra/projects/ui": ["./libs/projects/ui/src/index.ts"],
+      "@vuestra/projects/widgets": ["./libs/projects/widgets/src/index.ts"],
       "@vuestra/notes/api": ["./libs/notes/api/src/index.ts"],
       "@vuestra/notes/data-access": ["./libs/notes/data-access/src/index.ts"],
       "@vuestra/notes/feature": ["./libs/notes/feature/src/index.ts"],

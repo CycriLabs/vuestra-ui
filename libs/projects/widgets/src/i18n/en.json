@@ -1,0 +1,16 @@
+{
+  "assignedIssues": {
+    "title": "Issues assigned to me",
+    "key": "Key",
+    "issueTitle": "Title",
+    "state": "State",
+    "priority": "Priority",
+    "count": "{{ count }} open issues",
+    "countOne": "1 open issue",
+    "countShown": "{{ shown }} of {{ count }} open issues",
+    "all": "All issues assigned to me",
+    "empty": "No open issues are assigned to you.",
+    "noPerson": "No person belongs to your login, so no issues can be assigned to you.",
+    "retry": "Try again"
+  }
+}
