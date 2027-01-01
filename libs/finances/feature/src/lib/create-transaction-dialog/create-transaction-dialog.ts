@@ -153,11 +153,16 @@ export interface CreateTransactionDialogData {
             </vx-collection-select>
           </vx-form-field>
 
-          <vx-form-field class="w-full">
+          <vx-form-field class="-mb-7 w-full">
             <label for="description" vxLabel>
               {{ t('sec-transaction-dialog.description') }}
             </label>
-            <input type="text" vxInput [formField]="form.description" />
+            <input
+              id="description"
+              type="text"
+              vxInput
+              [formField]="form.description"
+            />
             <vx-hint>
               {{ t('sec-transaction-dialog.description-hint') }}
             </vx-hint>
@@ -303,6 +308,9 @@ export class CreateTransactionDialog {
             this.transactionCreated = true;
             if (this.checked()) {
               this.initFormGroup();
+              // the next form starts without the errors of the empty fields
+              this.form().reset();
+              this.form.description().focusBoundControl();
             } else {
               this.dialogRef.close(this.transactionCreated);
             }

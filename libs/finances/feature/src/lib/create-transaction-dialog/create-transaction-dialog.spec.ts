@@ -18,7 +18,7 @@ const ACCOUNT = {
 } as AccountDto;
 
 describe('CreateTransactionDialog', () => {
-  it('should send the picked day without a time', async () => {
+  beforeEach(() => {
     TestBed.configureTestingModule({
       imports: [
         TranslocoTestingModule.forRoot({
@@ -37,6 +37,9 @@ describe('CreateTransactionDialog', () => {
         },
       ],
     });
+  });
+
+  it('should send the picked day without a time', async () => {
     const dialog = TestBed.createComponent(
       CreateTransactionDialog
     ).componentInstance;
@@ -57,5 +60,37 @@ describe('CreateTransactionDialog', () => {
     expect(JSON.stringify(request.request.body)).toContain(
       '"date":"2026-12-22"'
     );
+  });
+
+  it('should start the next transaction without the errors of the empty fields', async () => {
+    const fixture = TestBed.createComponent(CreateTransactionDialog);
+    const dialog = fixture.componentInstance;
+    fixture.detectChanges();
+    dialog['checked'].set(true);
+    dialog['model'].update(model => ({
+      ...model,
+      description: 'Groceries',
+      amount: 20,
+    }));
+
+    dialog.onCreate(new Event('submit'));
+
+    const http = TestBed.inject(HttpTestingController);
+    const request = await vi.waitFor(() =>
+      http.expectOne(({ method }) => method === 'POST')
+    );
+    request.flush({ data: {} });
+
+    expect(dialog['form'].description().value()).toBe('');
+    expect(dialog['form'].description().touched()).toBe(false);
+  });
+
+  it('should connect the description with its label', () => {
+    const fixture = TestBed.createComponent(CreateTransactionDialog);
+    fixture.detectChanges();
+
+    const element: HTMLElement = fixture.nativeElement;
+    expect(element.querySelector('label[for="description"]')).not.toBeNull();
+    expect(element.querySelector('input#description')).not.toBeNull();
   });
 });
