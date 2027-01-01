@@ -234,10 +234,50 @@ describe('SessionTranscript', () => {
     expect(page().textContent).toContain('Find the forms');
   });
 
+  it.each([1, 2])(
+    'should offer the transcripts of %i subagents without a main one',
+    async count => {
+      const names = Array.from(
+        { length: count },
+        (_, index) => `a/subagents/agent-${index + 1}.jsonl`
+      );
+      await open(
+        Object.fromEntries(
+          names.map(name => [name, [entry('user', text(`Task of ${name}`))]])
+        )
+      );
+      expect(page().textContent).toContain(en.transcript.none.onlySubagents);
+      expect(page().textContent).not.toContain(en.transcript.none.text);
+      expect(service.downloadFile).not.toHaveBeenCalled();
+
+      page().querySelector<HTMLElement>('[ngCombobox]')?.click();
+      await settle();
+      const options = document.querySelectorAll<HTMLElement>('[role=option]');
+      expect(options).toHaveLength(count);
+      options[0].click();
+      await settle();
+      expect(page().textContent).toContain(`Task of ${names[0]}`);
+      expect(page().textContent).not.toContain(
+        en.transcript.none.onlySubagents
+      );
+    }
+  );
+
+  it('should name an unknown file of the URL', async () => {
+    await open(
+      { 'a/subagents/agent-1.jsonl': [entry('user', text('Find the forms'))] },
+      '?file=missing.jsonl'
+    );
+
+    expect(page().textContent).toContain(en.transcript.unknownFile);
+    expect(page().textContent).not.toContain(en.transcript.none.onlySubagents);
+  });
+
   it('should show an empty state with the files', async () => {
     await open({ 'notes.txt': [] });
 
     expect(page().textContent).toContain('No transcript');
+    expect(page().textContent).toContain(en.transcript.none.text);
     expect(
       page().querySelector('[aria-label="Download notes.txt"]')
     ).not.toBeNull();

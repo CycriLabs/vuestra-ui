@@ -118,7 +118,8 @@
     "more": "Show more ({{count}} characters left)",
     "none": {
       "title": "No transcript",
-      "text": "No tool has uploaded a transcript for this session."
+      "text": "No tool has uploaded a transcript for this session.",
+      "onlySubagents": "This session has no main transcript. You can select the transcript of a subagent above."
     },
     "unknownFile": "The session has no transcript with this name.",
     "noEntries": "Nothing to read",
