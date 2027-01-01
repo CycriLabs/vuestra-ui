@@ -44,7 +44,7 @@ import { IssueTypeIcon } from '@vuestra/projects/ui';
           >
             @for (issueType of issueTypes; track issueType) {
               <button
-                class="flex w-full cursor-pointer items-center gap-2 rounded px-2 py-1 text-left hover:bg-gray-100 focus:bg-gray-100 focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                class="hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus-visible:ring-ring/50 flex w-full cursor-pointer items-center gap-2 rounded px-2 py-1 text-left outline-none focus-visible:ring-[3px]"
                 role="option"
                 tabindex="0"
                 type="button"

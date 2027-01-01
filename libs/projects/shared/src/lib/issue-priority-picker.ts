@@ -22,7 +22,7 @@ const PRIORITY_OPTIONS: IssuePriority[] = ['URGENT', 'HIGH', 'NORMAL', 'LOW'];
         <issue-priority-label [priority]="priority()" />
       } @else {
         <button
-          class="hover:bg-secondary -mx-1.5 inline-flex cursor-pointer items-center rounded-md px-1.5 py-0.5"
+          class="hover:bg-accent -mx-1.5 inline-flex cursor-pointer items-center rounded-md px-1.5 py-0.5"
           type="button"
           [attr.aria-label]="t('changePriority')"
           [vxMenuTrigger]="menu"
