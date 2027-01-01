@@ -67,6 +67,10 @@
     "tooltip-batch-jobs": "Batch-Jobs starten, planen und überwachen",
     "tooltip-roles": "Rollen und ihre Zuweisungen verwalten"
   },
+  "signInFailed": {
+    "message": "Die Anmeldung ist fehlgeschlagen.",
+    "retry": "Erneut versuchen"
+  },
   "confirmationService": {
     "confirm": "Bestätigen",
     "cancel": "Abbrechen"

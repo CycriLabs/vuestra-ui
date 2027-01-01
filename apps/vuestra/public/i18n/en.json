@@ -67,6 +67,10 @@
     "tooltip-batch-jobs": "Run, schedule and monitor batch jobs",
     "tooltip-roles": "Manage roles and who has them"
   },
+  "signInFailed": {
+    "message": "The sign-in failed.",
+    "retry": "Try again"
+  },
   "confirmationService": {
     "confirm": "Confirm",
     "cancel": "Cancel"
