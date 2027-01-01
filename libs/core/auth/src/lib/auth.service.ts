@@ -1,8 +1,12 @@
 import { computed, inject, Service, signal } from '@angular/core';
 import { Logger } from '@vuestra/core/logging';
-import { OAuthService } from 'angular-oauth2-oidc';
+import {
+  OAuthErrorEvent,
+  OAuthService,
+  OAuthStorage,
+} from 'angular-oauth2-oidc';
 import { filter } from 'rxjs';
-import { loginOptions } from './login-options';
+import { loginOptions, urlAfterFailedLogin } from './login-options';
 
 /**
  * TODO(Marc): what to do with this?!
@@ -25,10 +29,14 @@ export interface UserDto {
 export class AuthService {
   private readonly logger = inject(Logger);
   private readonly oAuthService = inject(OAuthService);
+  private readonly storage = inject(OAuthStorage);
 
   private readonly _isAuthenticated = signal(false);
+  private readonly _signInFailed = signal(false);
 
   readonly isAuthenticated = this._isAuthenticated.asReadonly();
+  /** Whether the sign-in that led to this page failed. */
+  readonly signInFailed = this._signInFailed.asReadonly();
   readonly user = computed(() =>
     this.isAuthenticated() ? this.createUser() : null
   );
@@ -44,14 +52,26 @@ export class AuthService {
       .subscribe(() => this.oAuthService.loadUserProfile());
 
     this.oAuthService.events
-      .pipe(filter(e => ['code_error'].includes(e.type)))
-      .subscribe(() => this.signOut());
+      .pipe(
+        filter(e => e instanceof OAuthErrorEvent),
+        filter(e => e.type === 'code_error')
+      )
+      .subscribe(e => this.onLoginError(e));
 
     this.oAuthService.setupAutomaticSilentRefresh();
     this._isAuthenticated.set(this.oAuthService.hasValidAccessToken());
   }
 
+  /**
+   * Signs in with the answer of the identity provider, or starts a login with
+   * `forceLogin`. After a failed login it does nothing: a login that is refused
+   * at once would otherwise repeat forever, so the next one waits for the user.
+   */
   async runInitialLoginSequence(forceLogin = false): Promise<boolean> {
+    if (this.signInFailed()) {
+      return false;
+    }
+
     try {
       const options = loginOptions(window.location.search);
       const result = forceLogin
@@ -71,6 +91,25 @@ export class AuthService {
       this.logger.error('Error during authentication', e);
       return false;
     }
+  }
+
+  /** Only the answer to the login started last in this browser counts. */
+  private onLoginError({ params }: OAuthErrorEvent) {
+    const state = (params as { state?: string }).state;
+    const nonce = state?.split(this.oAuthService.nonceStateSeparator ?? ';')[0];
+    if (!nonce || nonce !== this.storage.getItem('nonce')) {
+      return;
+    }
+
+    window.history.replaceState(
+      null,
+      '',
+      urlAfterFailedLogin(
+        window.location,
+        this.storage.getItem('requested_route')
+      )
+    );
+    this._signInFailed.set(!this.oAuthService.hasValidAccessToken());
   }
 
   private createUser(): UserDto | null {

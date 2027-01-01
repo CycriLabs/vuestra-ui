@@ -24,3 +24,23 @@ export function loginOptions(search: string): LoginOptions {
         preventClearHashAfterLogin: true,
       };
 }
+
+/**
+ * The address of the page after a failed login, without the answer of the
+ * identity provider. The library only cleans up after a successful login. The
+ * answer comes back without the query parameters of the page, so they are taken
+ * from the requested route.
+ */
+export function urlAfterFailedLogin(
+  { origin, pathname, search, hash }: Location,
+  requestedRoute: string | null
+): string {
+  if (requestedRoute?.split('?')[0] === pathname) {
+    return origin + requestedRoute;
+  }
+  const params = new URLSearchParams(search);
+  ['error', 'error_description', 'error_uri', 'iss'].forEach(name =>
+    params.delete(name)
+  );
+  return origin + pathname + (params.size ? `?${params}` : '') + hash;
+}

@@ -34,6 +34,7 @@ import { CustomCommandClient } from './command-client';
 import { CommandsMode } from './commands-mode';
 import { PeopleMode } from './people-mode';
 import { SearchMode } from './search-mode';
+import { SignInFailed } from './sign-in-failed';
 import { CustomNavigationClient } from './navigation-client';
 
 export const IS_SIDENAV_OPEN = new InjectionToken('[@vuestra] Sidenav Open', {
@@ -62,6 +63,7 @@ const mobileBreakpoint = 993;
     SkeletonComponent,
     SkipLinks,
     AppCommandBarLinks,
+    SignInFailed,
   ],
   template: `
     <vx-skip-links [links]="skipLinks()" />
@@ -139,6 +141,10 @@ const mobileBreakpoint = 993;
             }
           </header>
 
+          @if (signInFailed()) {
+            <sign-in-failed class="shrink-0 p-4" />
+          }
+
           <main class="min-h-0 flex-1" id="main-content" tabindex="-1">
             <router-outlet class="root-router-outlet" />
           </main>
@@ -208,10 +214,12 @@ const mobileBreakpoint = 993;
   ],
 })
 export class AppShell {
+  private readonly authService = inject(AuthService);
   private readonly sidebar = viewChild(SidebarProvider);
 
   protected readonly mobileBreakpoint = mobileBreakpoint;
-  protected readonly isAuthenticated = inject(AuthService).isAuthenticated;
+  protected readonly isAuthenticated = this.authService.isAuthenticated;
+  protected readonly signInFailed = this.authService.signInFailed;
   protected readonly isSidenavOpen = inject(IS_SIDENAV_OPEN);
   protected readonly skipLinks = computed<SkipLink[]>(() => [
     { target: 'main-content', label: 'Skip to main content' },
