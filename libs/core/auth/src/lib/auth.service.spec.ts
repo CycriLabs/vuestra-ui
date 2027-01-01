@@ -14,6 +14,7 @@ import { createAuthConfig } from './auth-config-creator';
 import { AuthService } from './auth.service';
 
 const MARKER = 'vuestra.signed-in';
+const SIGNED_OUT = 'vuestra.signed-out';
 const ISSUER = 'https://iam.example.com/realms/demo';
 
 /** Runs with the real login library, so that it is known to keep the URL. */
@@ -48,6 +49,7 @@ describe('AuthService', () => {
     http.expectOne(`${ISSUER}/.well-known/openid-configuration`).flush({
       issuer: ISSUER,
       authorization_endpoint: `${ISSUER}/auth`,
+      end_session_endpoint: `${ISSUER}/logout`,
       token_endpoint: `${ISSUER}/token`,
       jwks_uri: `${ISSUER}/certs`,
     });
@@ -493,17 +495,194 @@ describe('AuthService', () => {
       expect(sessionStorage.getItem('access_token')).toBeNull();
     });
 
-    it('removes the marker when signing out', async () => {
+    describe('signing out', () => {
+      const DISCOVERY = `${ISSUER}/.well-known/openid-configuration`;
+
+      /** Opens the app; `openUri` gets the address it leaves the page for. */
+      async function openSignedIn() {
+        storeTokens();
+        const context = await open();
+        await context.result;
+        const openUri = vi.fn();
+        context.oAuth.configure({ ...context.oAuth, openUri });
+        return { ...context, openUri };
+      }
+
+      const fail = (http: HttpTestingController) =>
+        http.expectOne(DISCOVERY).error(new ProgressEvent('error'));
+
+      /** Signs out while the identity provider cannot be reached. */
+      async function signOutWithoutAnswer() {
+        const context = await openSignedIn();
+        const signedOut = context.service.signOut();
+        fail(context.http);
+        await signedOut;
+        return context;
+      }
+
+      it('remembers it before anything else', async () => {
+        const { service } = await openSignedIn();
+        const written = vi.spyOn(Storage.prototype, 'setItem');
+        const removed = vi.spyOn(Storage.prototype, 'removeItem');
+
+        void service.signOut();
+
+        expect(written).toHaveBeenCalledExactlyOnceWith(SIGNED_OUT, 'true');
+        expect(removed).toHaveBeenCalledExactlyOnceWith(MARKER);
+        expect(written.mock.invocationCallOrder[0]).toBeLessThan(
+          removed.mock.invocationCallOrder[0]
+        );
+      });
+
+      it('ends the session and shows no message', async () => {
+        const { http, service, openUri, signedOut } = await openSignedIn();
+
+        const result = service.signOut();
+        await discover(http);
+        await result;
+
+        const url = new URL(openUri.mock.calls[0][0]);
+        expect(url.origin + url.pathname).toBe(`${ISSUER}/logout`);
+        expect(url.searchParams.get('id_token_hint')).toBe('i1');
+        expect(service.signOutIncomplete()).toBe(false);
+        expect(signedOut).not.toHaveBeenCalled();
+        expect(sessionStorage.getItem('access_token')).toBeNull();
+      });
+
+      it('stays in the app if the session cannot be ended', async () => {
+        const { service, openUri, signedOut } = await signOutWithoutAnswer();
+
+        expect(openUri).not.toHaveBeenCalled();
+        expect(service.signOutIncomplete()).toBe(true);
+        expect(signedOut).toHaveBeenCalledOnce();
+        expect(service.isAuthenticated()).toBe(false);
+        for (const key of ['access_token', 'refresh_token', 'id_token']) {
+          expect(sessionStorage.getItem(key)).toBeNull();
+        }
+      });
+
+      it('does not wait forever for an answer', async () => {
+        const { service } = await openSignedIn();
+        vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+
+        void service.signOut();
+        await vi.advanceTimersByTimeAsync(4_999);
+        expect(service.signOutIncomplete()).toBe(false);
+        await vi.advanceTimersByTimeAsync(1);
+
+        expect(service.signOutIncomplete()).toBe(true);
+      });
+
+      it('offers to complete the sign-out', async () => {
+        const { http, service, openUri } = await signOutWithoutAnswer();
+
+        const failed = service.completeSignOut();
+        fail(http);
+        expect(await failed).toBe(false);
+        expect(service.signOutIncomplete()).toBe(true);
+        expect(openUri).not.toHaveBeenCalled();
+
+        const completed = service.completeSignOut();
+        await discover(http);
+        expect(await completed).toBe(true);
+        const url = new URL(openUri.mock.calls[0][0]);
+        expect(url.searchParams.get('id_token_hint')).toBe('i1');
+      });
+
+      it('removes the message after a sign-in in another tab', async () => {
+        const { service } = await signOutWithoutAnswer();
+
+        localStorage.setItem(MARKER, 'true');
+        window.dispatchEvent(new StorageEvent('storage', { key: MARKER }));
+
+        expect(service.signOutIncomplete()).toBe(false);
+      });
+    });
+
+    it('does not count as signed out when the session has ended', async () => {
       storeTokens();
-      const { oAuth, service, result } = await open();
+      const { http, service, result, redirect } = await open();
       await result;
-      const logOut = vi
-        .spyOn(oAuth, 'logOut')
+      becomeVisibleAfter(20 * MINUTE);
+      await settle();
+      http.expectOne(`${ISSUER}/token`).flush({}, refused);
+      await settle();
+
+      service.signIn();
+
+      expect(localStorage.getItem(SIGNED_OUT)).toBeNull();
+      expect(redirect).toHaveBeenCalledExactlyOnceWith('', {});
+    });
+  });
+
+  describe('after signing out', () => {
+    async function open(url: string, forceLogin = false) {
+      localStorage.setItem(SIGNED_OUT, 'true');
+      const context = setup(url);
+      const redirect = vi
+        .spyOn(context.oAuth, 'initLoginFlow')
         .mockImplementation(() => undefined);
+      const result = context.service.runInitialLoginSequence(forceLogin);
+      await discover(context.http);
+      return { ...context, result, redirect };
+    }
 
-      await service.signOut();
+    it('asks for the password when the user signs in', async () => {
+      const { service, result, redirect } = await open('/home');
+      await result;
 
-      expect(logOut).toHaveBeenCalledOnce();
+      service.signIn();
+
+      expect(redirect).toHaveBeenCalledExactlyOnceWith('', { prompt: 'login' });
+    });
+
+    it('asks for the password on a protected page', async () => {
+      const { redirect } = await open('/projects/issues?state=s1', true);
+
+      expect(redirect).toHaveBeenCalledExactlyOnceWith('', { prompt: 'login' });
+    });
+
+    it('asks for the password again after a failed sign-in', async () => {
+      sessionStorage.setItem('nonce', 'n1');
+      const { service, result, redirect } = await open(
+        '/home?state=n1&error=access_denied'
+      );
+      await result;
+
+      service.signIn();
+
+      expect(redirect).toHaveBeenCalledExactlyOnceWith('', { prompt: 'login' });
+    });
+
+    it('does not ask again after a successful sign-in', async () => {
+      sessionStorage.setItem('nonce', 'n1');
+      const { http, service, result, redirect } = await open(
+        '/home?state=n1&code=c1'
+      );
+      expect(localStorage.getItem(SIGNED_OUT)).toBe('true');
+      http
+        .expectOne(`${ISSUER}/token`)
+        .flush({ access_token: 'a1', token_type: 'Bearer', expires_in: 300 });
+      await result;
+
+      expect(localStorage.getItem(SIGNED_OUT)).toBeNull();
+      expect(localStorage.getItem(MARKER)).toBe('true');
+      service.signIn();
+      expect(redirect).toHaveBeenCalledExactlyOnceWith('', {});
+    });
+
+    it('stays signed out if a quiet check is answered late', async () => {
+      sessionStorage.setItem('nonce', 'n1');
+      const { http, service, result } = await open(
+        '/blog?code=c1&state=n1%3Bquiet'
+      );
+      http
+        .expectOne(`${ISSUER}/token`)
+        .flush({ access_token: 'a1', token_type: 'Bearer', expires_in: 300 });
+      await result;
+
+      expect(service.isAuthenticated()).toBe(false);
+      expect(localStorage.getItem(SIGNED_OUT)).toBe('true');
       expect(localStorage.getItem(MARKER)).toBeNull();
     });
   });

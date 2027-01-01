@@ -26,6 +26,8 @@ const RETRY_DELAYS_MS = [5, 10, 20, 40, 60, 60, 60, 60, 60, 60].map(
 );
 /** A token that expires within this time may not reach the backend in time. */
 const EXPIRY_MARGIN_MS = 5000;
+/** How long a sign-out waits for an answer of the identity provider. */
+const SIGN_OUT_TIMEOUT_MS = 5000;
 
 /**
  * Whether the identity provider refused a renewal, so that the session has
@@ -63,6 +65,7 @@ export class AuthService {
   private readonly _isAuthenticated = signal(false);
   private readonly _signInFailed = signal(false);
   private readonly _sessionEnded = signal(false);
+  private readonly _signOutIncomplete = signal(false);
   private readonly _signedOut = new Subject<void>();
 
   /** Whether the first page opens; the user sees nothing before that. */
@@ -70,6 +73,8 @@ export class AuthService {
   private renewal?: Promise<void>;
   private retries = 0;
   private retryTimer?: ReturnType<typeof setTimeout>;
+  /** The ID token of a sign-out that is not complete, never in a storage. */
+  private signOutIdToken: string | null = null;
 
   /** Stays `true` after the session has ended, so that the page stays open. */
   readonly isAuthenticated = this._isAuthenticated.asReadonly();
@@ -77,9 +82,12 @@ export class AuthService {
   readonly signInFailed = this._signInFailed.asReadonly();
   /** Whether the session ended while the page was open. */
   readonly sessionEnded = this._sessionEnded.asReadonly();
+  /** Whether the user signed out here, but the session could not be ended. */
+  readonly signOutIncomplete = this._signOutIncomplete.asReadonly();
   /**
-   * The tokens of this tab are gone without a redirect, mostly because the user
-   * signed out in another tab. The app has to remove the data of the user.
+   * The tokens of this tab are gone without a redirect, because the user signed
+   * out in another tab or the identity provider did not answer. The app has to
+   * remove the data of the user.
    */
   readonly signedOut = this._signedOut.asObservable();
   readonly user = computed(() =>
@@ -135,7 +143,10 @@ export class AuthService {
       await this.oAuthService.loadDiscoveryDocumentAndTryLogin(
         loginOptions(window.location.search)
       );
-      if (answer) {
+      if (answer?.quiet && this.marker.isSignedOut()) {
+        // the user signed out in another tab during the quiet check
+        this.discardTokens();
+      } else if (answer) {
         this.marker.set();
       } else if (this.isTokenDue()) {
         await this.renewToken();
@@ -155,7 +166,7 @@ export class AuthService {
       if (requestedUrl) {
         this.storage.setItem(REQUESTED_ROUTE, requestedUrl);
       }
-      this.oAuthService.initLoginFlow();
+      this.startLogin();
       return this.untilRedirect();
     }
     this.start();
@@ -301,7 +312,13 @@ export class AuthService {
   private followOtherTabs() {
     fromEvent(window, 'storage')
       .pipe(takeUntilDestroyed())
-      .subscribe(() => this.leaveIfSignedOut());
+      .subscribe(() => {
+        this.leaveIfSignedOut();
+        if (this.marker.isSet()) {
+          // somebody has signed in again in another tab
+          this._signOutIncomplete.set(false);
+        }
+      });
 
     merge(
       fromEvent(document, 'visibilitychange').pipe(
@@ -395,33 +412,74 @@ export class AuthService {
     if (this.sessionEnded()) {
       this.rememberCurrentPage();
     }
-    this.oAuthService.initLoginFlow();
+    this.startLogin();
   }
 
-  /** Ends the session and signs out all tabs. */
-  async signOut(redirectToSignIn = false): Promise<void> {
-    this.marker.remove();
-    this._sessionEnded.set(false);
+  /**
+   * After a sign-out, the identity provider has to ask for the password, until
+   * somebody has signed in.
+   */
+  private startLogin() {
+    this.oAuthService.initLoginFlow(
+      '',
+      this.marker.isSignedOut() ? { prompt: 'login' } : {}
+    );
+  }
 
-    if (!this.oAuthService.discoveryDocumentLoaded) {
-      try {
-        await this.oAuthService.loadDiscoveryDocument();
-      } catch (e) {
-        // leaves the page at least; the session stays until its idle time ends
-        this.logger.error('Could not end the session', e);
-        this.discardTokens();
-        this._signedOut.next();
-        return;
-      }
+  /**
+   * Signs out all tabs and ends the session. If the identity provider does not
+   * answer, the app stays open and `signOutIncomplete` is set.
+   */
+  async signOut(redirectToSignIn = false): Promise<void> {
+    this.marker.setSignedOut();
+    this._sessionEnded.set(false);
+    // read now: this tab may lose its tokens while it waits for the answer
+    this.signOutIdToken = this.oAuthService.getIdToken();
+
+    if (!(await this.completeSignOut())) {
+      this.discardTokens();
+      this._signOutIncomplete.set(true);
+      this._signedOut.next();
+      return;
+    }
+    if (redirectToSignIn) {
+      this.runInitialLoginSequence(true);
+    }
+  }
+
+  /**
+   * Leaves the app to end the session at the identity provider, if that
+   * answers. Otherwise it returns `false` and the app stays open.
+   */
+  async completeSignOut(): Promise<boolean> {
+    try {
+      await this.reachIdentityProvider();
+    } catch (e) {
+      this.logger.error('Could not end the session', e);
+      return false;
     }
     this.oAuthService.logOut(
       // the identity provider needs one of both to return to the app
-      this.oAuthService.getIdToken()
-        ? {}
+      this.signOutIdToken
+        ? { id_token_hint: this.signOutIdToken }
         : { client_id: this.oAuthService.clientId }
     );
-    if (redirectToSignIn) {
-      this.runInitialLoginSequence(true);
+    return true;
+  }
+
+  /** Rejects if the identity provider does not answer in time. */
+  private async reachIdentityProvider(): Promise<void> {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const timeout = new Promise<never>((_, reject) => {
+      timer = setTimeout(
+        () => reject(new Error('The identity provider does not answer')),
+        SIGN_OUT_TIMEOUT_MS
+      );
+    });
+    try {
+      await Promise.race([this.oAuthService.loadDiscoveryDocument(), timeout]);
+    } finally {
+      clearTimeout(timer);
     }
   }
 }

@@ -71,6 +71,10 @@
     "message": "The sign-in failed.",
     "retry": "Try again"
   },
+  "signOutIncomplete": {
+    "message": "You are signed out of Vuestra, but your session could not be ended.",
+    "retry": "Try again"
+  },
   "sessionEnded": {
     "message": "Your session has ended. Copy any text you have not saved before you sign in again.",
     "signIn": "Sign in"

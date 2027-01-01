@@ -6,8 +6,9 @@ import { AuthService } from '@vuestra/core/auth';
 import { QueryClient } from '@vuestra/core/http';
 
 /**
- * Opens the start page without any data of the user after a sign-out in
- * another tab. Must be called in an injection context.
+ * Opens the start page without any data of the user after a sign-out that did
+ * not leave the page, e.g. one in another tab. Must be called in an injection
+ * context.
  */
 export function leaveOnSignOut(): void {
   const dialog = inject(Dialog);
