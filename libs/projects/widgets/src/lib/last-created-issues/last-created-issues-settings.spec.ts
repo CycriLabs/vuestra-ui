@@ -14,6 +14,7 @@ import {
 } from '@vuestra/core/http/testing';
 import { TranslocoTestingModule } from '@vuestra/core/i18n';
 import { WidgetConfig } from '@vuestra/dashboard/widgets';
+import { PROJECTS_WIDGETS_I18N } from '../i18n';
 import { LastCreatedIssuesSettings } from './last-created-issues-settings';
 
 const PROJECTS_URL = 'https://api.cycrilabs.com/api/business/query/projects';
@@ -31,6 +32,9 @@ describe('LastCreatedIssuesSettings', () => {
   let fixture: ComponentFixture<LastCreatedIssuesSettings>;
   let httpController: HttpTestingController;
   let changes: WidgetConfig[];
+
+  // loaded on demand, which takes longer than a test waits on a busy machine
+  beforeAll(() => PROJECTS_WIDGETS_I18N.load('en'), 60_000);
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -61,7 +65,7 @@ describe('LastCreatedIssuesSettings', () => {
   const combobox = () =>
     (fixture.nativeElement as HTMLElement).querySelector('[role="combobox"]');
 
-  function open(config: WidgetConfig) {
+  async function open(config: WidgetConfig) {
     changes = [];
     fixture = TestBed.createComponent(LastCreatedIssuesSettings);
     fixture.componentRef.setInput('config', config);
@@ -69,6 +73,8 @@ describe('LastCreatedIssuesSettings', () => {
       changes.push(config)
     );
     fixture.detectChanges();
+    // nothing is rendered until the translations are there
+    await vi.waitFor(() => expect(combobox()).not.toBeNull());
   }
 
   async function respondProjects(slugs: string[], totalCount = slugs.length) {
@@ -79,7 +85,7 @@ describe('LastCreatedIssuesSettings', () => {
   }
 
   it('should report the chosen project', async () => {
-    open({});
+    await open({});
     await respondProjects(['garden', 'rocket']);
     expect(combobox()?.textContent).toContain('Choose project');
 
@@ -89,7 +95,7 @@ describe('LastCreatedIssuesSettings', () => {
   });
 
   it('should show the current project', async () => {
-    open({ projectSlug: 'zebra' });
+    await open({ projectSlug: 'zebra' });
     (await expectRequest(`${PROJECTS_URL}/zebra`)).flush(project('zebra'));
     await respondProjects(['garden']);
 
@@ -98,7 +104,7 @@ describe('LastCreatedIssuesSettings', () => {
   });
 
   it('should be empty if the current project is not available', async () => {
-    open({ projectSlug: 'gone' });
+    await open({ projectSlug: 'gone' });
     (await expectRequest(`${PROJECTS_URL}/gone`)).flush(null, {
       status: 404,
       statusText: 'Not Found',
@@ -109,7 +115,7 @@ describe('LastCreatedIssuesSettings', () => {
   });
 
   it('should search by title and load more while scrolling', async () => {
-    open({});
+    await open({});
     expect(await respondProjects(['garden'], 30)).toContain('top=20');
 
     select().scrollToEnd.emit({ itemSize: 20, searchValue: '' });
@@ -132,7 +138,7 @@ describe('LastCreatedIssuesSettings', () => {
   });
 
   it('should offer to load the projects again after an error', async () => {
-    open({});
+    await open({});
     (await expectRequest(req => req.url === PROJECTS_URL)).flush(null, {
       status: 500,
       statusText: 'Server Error',
