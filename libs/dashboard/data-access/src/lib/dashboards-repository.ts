@@ -41,7 +41,7 @@ export class DashboardsRepository {
   }
 
   discardChanges(id: string) {
-    this.queryClient.invalidateQueries({
+    return this.queryClient.invalidateQueries({
       queryKey: DASHBOARDS_KEYS.dashboard(id),
     });
   }
@@ -92,9 +92,8 @@ export class DashboardsRepository {
           },
         },
       },
-      onSuccess: (_, payload) => {
-        this.discardChanges(payload.dashboardId);
-      },
+      // pending until the saved dashboard is loaded, with the IDs of new widgets
+      onSuccess: (_, payload) => this.discardChanges(payload.dashboardId),
     });
   }
 }

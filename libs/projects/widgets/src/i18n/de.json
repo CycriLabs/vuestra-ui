@@ -1,0 +1,16 @@
+{
+  "assignedIssues": {
+    "title": "Mir zugewiesene Issues",
+    "key": "Schlüssel",
+    "issueTitle": "Titel",
+    "state": "Status",
+    "priority": "Priorität",
+    "count": "{{ count }} offene Issues",
+    "countOne": "1 offenes Issue",
+    "countShown": "{{ shown }} von {{ count }} offenen Issues",
+    "all": "Alle mir zugewiesenen Issues",
+    "empty": "Ihnen sind keine offenen Issues zugewiesen.",
+    "noPerson": "Zu Ihrer Anmeldung gehört keine Person, daher können Ihnen keine Issues zugewiesen werden.",
+    "retry": "Erneut versuchen"
+  }
+}

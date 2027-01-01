@@ -1,8 +1,17 @@
-import { signal } from '@angular/core';
+import {
+  createEnvironmentInjector,
+  EnvironmentInjector,
+  signal,
+} from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { AuthGuard, AuthService, checkSession } from '@vuestra/core/auth';
+import {
+  DEFAULT_WIDGETS,
+  WIDGET_DEFINITIONS,
+} from '@vuestra/dashboard/widgets';
 import { appRoutes } from './app.routes';
+import dashboardRoutes from './dashboard.routes';
 
 describe('appRoutes', () => {
   async function navigateToRoot(isAuthenticated: boolean) {
@@ -45,5 +54,18 @@ describe('appRoutes', () => {
       );
 
     expect(unguarded).toEqual([]);
+  });
+
+  it('should register the widgets with the routes of the dashboard', () => {
+    const [route] = dashboardRoutes;
+    const injector = createEnvironmentInjector(
+      route.providers ?? [],
+      TestBed.inject(EnvironmentInjector)
+    );
+
+    expect(injector.get(WIDGET_DEFINITIONS).length).toBeGreaterThan(0);
+    expect(injector.get(WIDGET_DEFINITIONS)).toEqual(
+      expect.arrayContaining([...injector.get(DEFAULT_WIDGETS)])
+    );
   });
 });
