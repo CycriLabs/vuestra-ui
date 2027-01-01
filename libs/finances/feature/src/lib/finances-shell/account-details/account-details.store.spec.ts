@@ -41,6 +41,13 @@ async function params() {
 }
 
 describe('AccountDetailsStore', () => {
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date(2026, 10, 15, 12));
+  });
+
+  afterEach(() => vi.useRealTimers());
+
   async function create(url: string) {
     TestBed.configureTestingModule({
       providers: [
