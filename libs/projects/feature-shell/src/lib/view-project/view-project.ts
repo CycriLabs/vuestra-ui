@@ -223,7 +223,7 @@ const TABS_FILLING_PAGE = ['boards', 'sprint'];
   host: {
     '[class]': "fillsPage() ? 'flex h-full flex-col' : 'block'",
     '(document:keydown.c)': 'onCreateIssue($event)',
-    '(document:keydown.d)': 'onDeleteProject($event)',
+    '(document:keydown.d)': 'onDeleteKey($event)',
   },
 })
 export class ViewProject {
@@ -312,6 +312,11 @@ export class ViewProject {
     if (project) {
       this.store.openShareDialog(project);
     }
+  }
+
+  /** On the page of an issue, the key deletes the issue, so an open one blocks it. */
+  protected onDeleteKey($event: Event) {
+    return this.store.issueSidebarOpen() || this.onDeleteProject($event);
   }
 
   onDeleteProject($event: Event) {

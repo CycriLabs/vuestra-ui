@@ -99,6 +99,20 @@ export class DummySidePanelContent {
           </label>
         </ng-template>
       </demo-section>
+
+      <demo-section id="docked" title="Docked">
+        <p>
+          With <code>docked</code>, the panel takes its own space beside the
+          content of a flex row instead of sliding over it.
+        </p>
+
+        <div class="flex h-64 gap-4">
+          <p class="min-w-0 flex-1">The content stays usable.</p>
+          <vx-side-panel docked opened position="right">
+            <dummy-side-panel-content />
+          </vx-side-panel>
+        </div>
+      </demo-section>
     </demo-container>
 
     <vx-side-panel

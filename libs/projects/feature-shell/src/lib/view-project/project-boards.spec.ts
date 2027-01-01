@@ -4,7 +4,7 @@ import {
 } from '@angular/common/http/testing';
 import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
 import { BoardCell, BoardMove } from '@vuestra/pro/board';
 import { Dialog } from '@vuestra/components/dialog';
 import { ToastService } from '@vuestra/components/toast';
@@ -153,7 +153,8 @@ describe('ProjectBoards', () => {
       canDrop: (card: Card, to: BoardCell) => boolean;
       onMoved: (move: BoardMove<Card>) => void;
       cards: () => Card[];
-      selectedBoardId: { (): string | null; set(id: string): void };
+      board: () => KanbanBoardDto | undefined;
+      selectBoard: (id: string) => void;
     };
   interface Card {
     id: string;
@@ -446,7 +447,7 @@ describe('ProjectBoards', () => {
     });
 
     it('renders the selected board', async () => {
-      component().selectedBoardId.set('board-2');
+      component().selectBoard('board-2');
       await flush('GET', issuesUrl('board-2'), {
         swimlanes: [
           {
@@ -510,7 +511,8 @@ describe('ProjectBoards', () => {
       await flush('GET', issuesUrl('board-3'), { swimlanes: [] });
       await settleFixture(fixture);
 
-      expect(component().selectedBoardId()).toBe('board-3');
+      expect(component().board()?.id).toBe('board-3');
+      expect(TestBed.inject(Router).url).toBe('/?board=board-3');
     });
 
     it('saves the settings of the selected board and reloads its issues', async () => {
@@ -575,6 +577,23 @@ describe('ProjectBoards', () => {
 
       await result;
     });
+  });
+
+  it.each([
+    ['board-2', 'Whole Workflow', 'board-2'],
+    ['unknown', 'Team Board', 'board-1'],
+  ])('shows for the board %s of the URL the %s', async (param, name, id) => {
+    await TestBed.inject(Router).navigateByUrl(`/?board=${param}`);
+    create();
+    await flushBoards();
+    await flush('GET', WORKFLOW_URL, WORKFLOW);
+    await flush('GET', ASSIGNEES_URL, { data: [], meta: {} });
+    await flush('GET', issuesUrl(id), { swimlanes: [] });
+    await settleFixture(fixture);
+
+    expect(
+      element.querySelector('[aria-label="Select board"]')?.textContent
+    ).toContain(name);
   });
 
   it('asks for a workflow if the project has none', async () => {

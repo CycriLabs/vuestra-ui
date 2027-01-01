@@ -5,13 +5,14 @@ import { SidePanel, SidePanelPosition } from './side-panel';
 @Component({
   imports: [SidePanel],
   template: `
-    <vx-side-panel opened [position]="position()">
+    <vx-side-panel opened [docked]="docked()" [position]="position()">
       <p>Content</p>
     </vx-side-panel>
   `,
 })
 class TestHost {
   readonly position = signal<SidePanelPosition>('left');
+  readonly docked = signal(false);
 }
 
 describe('SidePanel', () => {
@@ -44,4 +45,19 @@ describe('SidePanel', () => {
       ).toEqual([direction]);
     }
   );
+
+  it('takes its own space beside the content when docked', async () => {
+    const fixture = TestBed.createComponent(TestHost);
+    await fixture.whenStable();
+    const panel: HTMLElement =
+      fixture.nativeElement.querySelector('vx-side-panel');
+    const container = panel.querySelector('.side-panel-container');
+    expect(panel.style.display).toBe('');
+    expect(container?.classList).not.toContain('docked');
+
+    fixture.componentInstance.docked.set(true);
+    await fixture.whenStable();
+    expect(panel.style.display).toBe('contents');
+    expect(container?.classList).toContain('docked');
+  });
 });

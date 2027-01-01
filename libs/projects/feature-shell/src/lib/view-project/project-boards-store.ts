@@ -1,4 +1,4 @@
-import { computed, inject, Injector, linkedSignal } from '@angular/core';
+import { computed, inject, Injector } from '@angular/core';
 import { createPayload } from '@vuestra/backend/api';
 import { Dialog } from '@vuestra/components/dialog';
 import { ToastService } from '@vuestra/components/toast';
@@ -18,6 +18,7 @@ import {
   ProjectsApiService,
   ProjectsRepository,
 } from '@vuestra/projects/data-access';
+import { linkedQueryParam } from '@vuestra/utilities/inject';
 import { lastValueFrom } from 'rxjs';
 import {
   KanbanBoardSettingsDialog,
@@ -74,18 +75,15 @@ export class ProjectBoardsStore {
     this.projectsRepository.workflow(this.workflowId() ?? '')
   );
 
-  /** The selected board is kept while it exists, else the first is selected. */
-  readonly selectedBoardId = linkedSignal<KanbanBoardDto[], string | null>({
-    source: this.boards,
-    computation: (boards, previous) =>
-      boards.find(board => board.id === previous?.value)?.id ??
-      boards[0]?.id ??
-      null,
-  });
+  private readonly boardParam = linkedQueryParam('board');
 
-  readonly board = computed(() =>
-    this.boards().find(board => board.id === this.selectedBoardId())
+  /** The board of the URL, or the first one if it is missing or unknown. */
+  readonly board = computed<KanbanBoardDto | undefined>(
+    () =>
+      this.boards().find(board => board.id === this.boardParam()) ??
+      this.boards()[0]
   );
+  readonly selectedBoardId = computed(() => this.board()?.id ?? null);
 
   readonly issuesQuery = injectQuery(() => ({
     queryKey: PROJECT_KANBAN_BOARDS_KEYS.issues(
@@ -158,6 +156,10 @@ export class ProjectBoardsStore {
     },
   }));
 
+  selectBoard(id: string) {
+    this.boardParam.set(id);
+  }
+
   /**
    * Opens the settings dialog to create a board, or to edit the given one, and
    * selects the saved board.
@@ -191,7 +193,7 @@ export class ProjectBoardsStore {
       )
     );
     await this.refreshBoards();
-    this.selectedBoardId.set(board.id);
+    this.selectBoard(board.id);
   }
 
   private async updateBoard(boardId: string, settings: KanbanBoardSettings) {

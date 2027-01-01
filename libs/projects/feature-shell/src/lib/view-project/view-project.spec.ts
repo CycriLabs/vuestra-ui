@@ -29,6 +29,8 @@ const project = {
 describe('ViewProject', () => {
   const canEdit = signal(true);
   const canManage = signal(true);
+  const issueSidebarOpen = signal(false);
+  const deleteProjectConfirmation = vi.fn();
 
   it('should only offer the actions the user may do', async () => {
     const { fixture } = setup();
@@ -48,6 +50,29 @@ describe('ViewProject', () => {
     canEdit.set(false);
     await fixture.whenStable();
     expect(labels()).toEqual([]);
+  });
+
+  it('should not delete the project with "d" while an issue is open', async () => {
+    canManage.set(true);
+    const { fixture } = setup();
+    await fixture.whenStable();
+    const press = () =>
+      document.body.dispatchEvent(
+        new KeyboardEvent('keydown', { key: 'd', bubbles: true })
+      );
+
+    issueSidebarOpen.set(true);
+    press();
+    expect(deleteProjectConfirmation).not.toHaveBeenCalled();
+    // the menu item still works
+    fixture.componentInstance.onDeleteProject({
+      target: document.body,
+    } as unknown as Event);
+    expect(deleteProjectConfirmation).toHaveBeenCalledTimes(1);
+
+    issueSidebarOpen.set(false);
+    press();
+    expect(deleteProjectConfirmation).toHaveBeenCalledTimes(2);
   });
 
   function setup() {
@@ -87,6 +112,8 @@ describe('ViewProject', () => {
                 isSuccess: () => true,
               },
               creatorName: signal('Alice Drop'),
+              issueSidebarOpen,
+              deleteProjectConfirmation,
               canEdit,
               canManage,
               canCreateIssues: canEdit,

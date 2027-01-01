@@ -499,6 +499,13 @@
     "remaining": "Verbleibend",
     "selectDate": "Datum auswählen"
   },
+  "issueSidebar": {
+    "label": "Aufgabe {{ key }}",
+    "openPage": "Seite der Aufgabe öffnen",
+    "close": "Schließen",
+    "retry": "Erneut versuchen",
+    "notFound": "Die Aufgabe {{ key }} existiert nicht oder Sie dürfen sie nicht ansehen."
+  },
   "board": {
     "filterCards": "Karten filtern",
     "assignee": "Bearbeiter",
