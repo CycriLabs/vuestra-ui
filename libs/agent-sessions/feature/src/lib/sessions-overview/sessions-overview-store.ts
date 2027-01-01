@@ -4,6 +4,7 @@ import {
   AgentSessionDto,
 } from '@vuestra/agent-sessions/api';
 import { AgentSessionsRepository } from '@vuestra/agent-sessions/data-access';
+import { injectSessionStatusLabels } from '@vuestra/agent-sessions/shared';
 import {
   dateRangeFilter,
   multiSelectFilter,
@@ -12,7 +13,6 @@ import {
 } from '@vuestra/components/filter-bar';
 import { tableState, templateColumn } from '@vuestra/components/table';
 import { injectQuery } from '@vuestra/core/http';
-import { translateObjectSignal } from '@vuestra/core/i18n';
 import { toSessionsRequest } from '../model/sessions-request';
 
 const COLUMNS = 'agentSessions.columns';
@@ -22,7 +22,7 @@ const FILTERS = 'agentSessions.filters';
 export class SessionsOverviewStore {
   private readonly repository = inject(AgentSessionsRepository);
 
-  private readonly statusLabels = translateObjectSignal('status');
+  private readonly statusLabels = injectSessionStatusLabels();
 
   readonly table = tableState({
     id: 'agent-sessions.sessions',

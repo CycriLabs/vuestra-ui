@@ -1,6 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AgentSessionDto } from '@vuestra/agent-sessions/api';
+import { SessionLink, SessionStatusTag } from '@vuestra/agent-sessions/shared';
 import { Card } from '@vuestra/components/card';
 import { DateTimeDisplayComponent } from '@vuestra/components/date-time-display';
 import { EmptyState } from '@vuestra/components/empty-state';
@@ -12,8 +13,6 @@ import { CellDef, DataTable } from '@vuestra/components/table';
 import { TagInput } from '@vuestra/components/tag-input';
 import { TranslocoDirective } from '@vuestra/core/i18n';
 import { sessionDuration } from '../model/duration';
-import { SessionLink } from '../shared/session-link';
-import { SessionStatusTag } from '../shared/session-status-tag';
 import { LinkFilter } from './link-filter';
 import { SessionsOverviewStore } from './sessions-overview-store';
 

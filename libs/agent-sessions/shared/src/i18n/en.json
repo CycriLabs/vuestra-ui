@@ -1,0 +1,46 @@
+{
+  "status": {
+    "RUNNING": "Running",
+    "COMPLETED": "Completed",
+    "FAILED": "Failed",
+    "CANCELLED": "Cancelled"
+  },
+  "links": {
+    "GITHUB_ISSUE": "GitHub issue",
+    "GITHUB_PULL_REQUEST": "GitHub pull request",
+    "unavailable": "Issue not available"
+  },
+  "issueSessions": {
+    "title": "Agent sessions",
+    "none": "No agent sessions yet",
+    "showAll": "Show all",
+    "linkSession": "Link session",
+    "columns": {
+      "title": "Title",
+      "role": "Role",
+      "status": "Status",
+      "start": "Start",
+      "pullRequests": "Pull requests"
+    },
+    "rowActions": "Actions for “{{title}}”",
+    "removeLink": "Remove link",
+    "form": {
+      "session": "Session",
+      "placeholder": "Select session",
+      "search": "Title or handoff summary",
+      "loading": "Searching…",
+      "notFound": "No session found.",
+      "error": "The search failed.",
+      "cancel": "Cancel",
+      "link": "Link"
+    },
+    "notify": {
+      "linkedTitle": "Session linked",
+      "linked": "“{{title}}” was linked to the issue.",
+      "linkErrorTitle": "The session could not be linked",
+      "unlinkedTitle": "Link removed",
+      "unlinked": "“{{title}}” is no longer linked to the issue.",
+      "unlinkErrorTitle": "The link could not be removed"
+    }
+  }
+}
