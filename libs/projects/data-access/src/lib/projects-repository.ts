@@ -184,6 +184,12 @@ export class ProjectsRepository {
         this.queryClient.invalidateQueries({
           queryKey: PROJECTS_KEYS.project(variables.projectSlug),
         });
+        // which workflows can be attached depends on the projects using them
+        if (variables.payload.workflowId) {
+          this.queryClient.invalidateQueries({
+            queryKey: WORKFLOWS_KEYS.criteria({}),
+          });
+        }
       },
     });
   }

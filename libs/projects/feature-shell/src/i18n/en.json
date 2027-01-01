@@ -509,6 +509,7 @@
     "attached": "Attached",
     "stateCount": "{{ count }} states, in board order",
     "changeWorkflow": "Change workflow",
+    "noWorkflows": "No workflow found",
     "start": "Start",
     "state": "State",
     "category": "Category",

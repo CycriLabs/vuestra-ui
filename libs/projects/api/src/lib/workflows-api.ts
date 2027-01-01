@@ -80,6 +80,11 @@ export interface WorkflowDto extends BaseDto {
   name: string;
   description?: string;
   standard: boolean;
+  /**
+   * Whether the user can attach the workflow to a project they can change. The
+   * response of creating a workflow leaves it out.
+   */
+  attachable?: boolean;
   states: WorkflowStateDto[];
   transitions: WorkflowTransitionDto[];
 }

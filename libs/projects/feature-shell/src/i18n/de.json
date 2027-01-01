@@ -509,6 +509,7 @@
     "attached": "Zugewiesen",
     "stateCount": "{{ count }} Status, in Board-Reihenfolge",
     "changeWorkflow": "Ablauf wechseln",
+    "noWorkflows": "Kein Ablauf gefunden",
     "start": "Start",
     "state": "Status",
     "category": "Kategorie",
