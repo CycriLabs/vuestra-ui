@@ -17,6 +17,7 @@ export class ConfirmationService {
         {
           container: DialogContainer,
           data,
+          disableClose: !data.dismissible,
         }
       )
       .closed.pipe(map(result => !!result));

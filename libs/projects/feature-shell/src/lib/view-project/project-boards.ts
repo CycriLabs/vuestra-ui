@@ -3,6 +3,7 @@ import {
   computed,
   inject,
   Signal,
+  viewChild,
   viewChildren,
 } from '@angular/core';
 import {
@@ -20,6 +21,7 @@ import { MenuImports } from '@vuestra/components/menu';
 import { SkeletonDirective } from '@vuestra/components/skeleton';
 import { translateSignal, TranslocoDirective } from '@vuestra/core/i18n';
 import { IssueCard, IssueCardModel } from '@vuestra/projects/ui';
+import { Observable, of } from 'rxjs';
 import { assigneeOptions, boardFilters, issueFilter } from './board-filters';
 import { boardIssue } from './board-issue';
 import { IssueSidebar } from './issue-sidebar';
@@ -213,6 +215,7 @@ export class ProjectBoards {
     this.store.moveIssueMutation.isPending;
 
   private readonly issueCards = viewChildren(IssueCard);
+  private readonly sidebar = viewChild(IssueSidebar);
   protected readonly openIssue = boardIssue(this.issueCards);
 
   protected readonly filters = boardFilters(() => this.assigneeOptions());
@@ -314,6 +317,11 @@ export class ProjectBoards {
       !!workflow && isKanbanTransition(workflow, card.stateId, to.columnId)
     );
   };
+
+  /** Asks before an unsaved text of the open issue gets lost. */
+  confirmLeave(): Observable<boolean> {
+    return this.sidebar()?.confirmLeave() ?? of(true);
+  }
 
   protected selectBoard(id: unknown) {
     if (typeof id === 'string') {

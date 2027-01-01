@@ -1,20 +1,26 @@
+import { Location } from '@angular/common';
 import {
   HttpTestingController,
   TestRequest,
 } from '@angular/common/http/testing';
-import { signal, Type } from '@angular/core';
+import { Component, signal, Type } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideRouter, Router } from '@angular/router';
+import { provideRouter, Router, withRouterConfig } from '@angular/router';
+import { RouterTestingHarness } from '@angular/router/testing';
 import { Permission } from '@vuestra/access/api';
-import { Dialog } from '@vuestra/components/dialog';
+import { ConfirmationService } from '@vuestra/components/confirmation-dialog';
+import { DEFAULT_DIALOG_CONFIG_PROVIDER } from '@vuestra/components/dialog';
 import { ToastService } from '@vuestra/components/toast';
+import { AuthService } from '@vuestra/core/auth';
 import { QueryClient } from '@vuestra/core/http';
 import { provideHttpTesting, QUERY_TIMEOUT } from '@vuestra/core/http/testing';
 import { I18N_SCOPE, TranslocoTestingModule } from '@vuestra/core/i18n';
 import { provideL10n } from '@vuestra/core/l10n';
 import { BoardMove } from '@vuestra/pro/board';
 import { IssueDto, WorkflowDto } from '@vuestra/projects/api';
+import Quill from 'quill';
 import en from '../../i18n/en.json';
+import { issueBoardGuard } from './board-issue';
 import { ProjectBoards } from './project-boards';
 import { ProjectSprintBoard } from './project-sprint-board';
 import { ViewProjectStore } from './view-project-store';
@@ -51,10 +57,14 @@ interface MovingBoard {
   onMoved(move: BoardMove<unknown>): void;
 }
 
+@Component({ template: 'Another page' })
+class AnotherPage {}
+
 describe.each<[string, Type<unknown>]>([
   ['kanban board', ProjectBoards],
   ['sprint board', ProjectSprintBoard],
 ])('IssueSidebar on the %s', (_, board) => {
+  let harness: RouterTestingHarness;
   let fixture: ComponentFixture<unknown>;
   let element: HTMLElement;
   let httpController: HttpTestingController;
@@ -62,9 +72,9 @@ describe.each<[string, Type<unknown>]>([
   let issues: IssueDto[];
   let permission: Permission;
   let failing: boolean;
+  let signedIn: boolean;
   let commands: TestRequest[];
   let issueSidebarOpen: ReturnType<typeof signal<boolean>>;
-  const openDialogs: unknown[] = [];
 
   const sidebar = () =>
     element.querySelector<HTMLElement>('issue-sidebar section');
@@ -85,6 +95,29 @@ describe.each<[string, Type<unknown>]>([
     target.dispatchEvent(
       new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true })
     );
+
+  const question = () =>
+    document.querySelector<HTMLElement>('vx-dialog-container');
+  const answerQuestion = (label: string) =>
+    Array.from(question()?.querySelectorAll('button') ?? [])
+      .find(b => b.textContent?.trim() === label)
+      ?.click();
+
+  /** Opens the editor of the description and types a text into it. */
+  async function type(text: string) {
+    sidebar()?.querySelector<HTMLElement>('vp-editor-view')?.click();
+    fixture.detectChanges();
+    await vi.waitFor(() =>
+      expect(
+        sidebar()?.querySelector('vp-text-editor .ql-editor')?.textContent
+      ).toBeTruthy()
+    );
+    const quill = Quill.find(
+      sidebar()?.querySelector('vp-text-editor .ql-container') as HTMLElement
+    ) as Quill;
+    quill.insertText(0, text, 'user');
+    await settle();
+  }
 
   function answer(request: TestRequest) {
     const url = request.request.urlWithParams;
@@ -164,12 +197,17 @@ describe.each<[string, Type<unknown>]>([
       },
       { timeout: QUERY_TIMEOUT, interval: 5 }
     );
-    await fixture.whenStable();
+    // an open question holds back the navigation, and so the stability
+    if (!question()) {
+      await fixture.whenStable();
+    }
   }
 
   async function open(url = '/') {
-    await router.navigateByUrl(url);
-    fixture = TestBed.createComponent(board);
+    harness = await RouterTestingHarness.create(url);
+    // for the back button
+    router.setUpLocationChangeListener();
+    fixture = harness.fixture;
     element = fixture.nativeElement;
     // the focus needs an element of the document
     document.body.append(element);
@@ -181,14 +219,11 @@ describe.each<[string, Type<unknown>]>([
     await settle();
   }
 
-  // the editor loads it on demand, which can take longer than a test waits
-  beforeAll(() => import('quill'), 30_000);
-
   beforeEach(async () => {
     permission = 'WRITE';
     failing = false;
     commands = [];
-    openDialogs.length = 0;
+    signedIn = true;
     issueSidebarOpen = signal(false);
     issues = ['EAM-1', 'EAM-2'].map(
       businessId =>
@@ -218,7 +253,19 @@ describe.each<[string, Type<unknown>]>([
       ],
       providers: [
         provideHttpTesting(),
-        provideRouter([]),
+        provideRouter(
+          [
+            { path: '', component: board, ...issueBoardGuard },
+            { path: '**', component: AnotherPage },
+          ],
+          // as in the app, for the back button
+          withRouterConfig({ canceledNavigationResolution: 'computed' })
+        ),
+        DEFAULT_DIALOG_CONFIG_PROVIDER,
+        {
+          provide: AuthService,
+          useValue: { isAuthenticated: () => signedIn },
+        },
         provideL10n({ langToLocaleMapping: { en: 'en-US' } }),
         // The project routes provide the `projects` scope.
         { provide: I18N_SCOPE, useValue: 'projects', multi: true },
@@ -244,7 +291,6 @@ describe.each<[string, Type<unknown>]>([
           provide: ToastService,
           useValue: { error: vi.fn(), success: vi.fn() },
         },
-        { provide: Dialog, useValue: { open: vi.fn(), openDialogs } },
       ],
     }).compileComponents();
 
@@ -333,7 +379,7 @@ describe.each<[string, Type<unknown>]>([
   it('shows the new state after the card was moved', async () => {
     await open('/?issue=EAM-1');
 
-    (fixture.componentInstance as MovingBoard).onMoved({
+    (harness.routeDebugElement?.componentInstance as MovingBoard).onMoved({
       item: { ...issues[0], issue: issues[0] },
       from: { columnId: 'todo', swimlaneId: null },
       to: { columnId: 'done', swimlaneId: null },
@@ -369,15 +415,117 @@ describe.each<[string, Type<unknown>]>([
     expect(sidebar()?.querySelector('[role="listbox"]')).toBeNull();
     expect(sidebar()).not.toBeNull();
 
-    openDialogs.push({});
+    TestBed.inject(ConfirmationService)
+      .open({ title: 'Title', message: 'Message' })
+      .subscribe();
+    await settle();
     press(document.body);
     await settle();
     expect(sidebar()).not.toBeNull();
 
-    openDialogs.length = 0;
+    answerQuestion('confirmationService.cancel');
+    await settle();
     // the trigger of a closed menu stops the key
     press(button('Change priority'));
     await settle();
     expect(sidebar()).toBeNull();
+  });
+
+  describe('with an unsaved text', () => {
+    const leave: [string, () => unknown, string][] = [
+      ['another card', () => card('EAM-2').click(), '/?issue=EAM-2'],
+      ['the close button', () => button('Close').click(), '/'],
+      [
+        'the link to the page',
+        () =>
+          sidebar()
+            ?.querySelector<HTMLElement>('a[aria-label="Open issue page"]')
+            ?.click(),
+        '/projects/eam/issues/EAM-1',
+      ],
+      ['the back button', () => TestBed.inject(Location).back(), '/'],
+    ];
+
+    beforeEach(async () => {
+      // the editor asks for it with the focus
+      Range.prototype.getBoundingClientRect = () => new DOMRect();
+      // jsdom has no layout, without which the CDK finds nothing to focus
+      vi.spyOn(Element.prototype, 'getClientRects').mockReturnValue([
+        new DOMRect(),
+      ] as unknown as DOMRectList);
+      await open();
+      await click('EAM-1');
+    });
+
+    afterEach(() => vi.restoreAllMocks());
+
+    it.each(leave)('asks before %s discards it', async (_, action, url) => {
+      await type('Typed ');
+
+      action();
+      await settle();
+      expect(question()?.textContent).toContain('Discard changes?');
+      expect(document.activeElement?.textContent?.trim()).toBe('Keep editing');
+      expect(text()).toContain('Title of EAM-1');
+
+      answerQuestion('Keep editing');
+      await settle();
+      expect(question()).toBeNull();
+      expect(router.url).toBe('/?issue=EAM-1');
+      expect(TestBed.inject(Location).path()).toBe('?issue=EAM-1');
+      expect(text()).toContain('Typed Text of EAM-1');
+      expect(document.activeElement?.matches('.ql-editor')).toBe(true);
+
+      action();
+      await settle();
+      answerQuestion('Discard');
+      await settle();
+      expect(router.url).toBe(url);
+      expect(element.textContent).not.toContain('Typed');
+    });
+
+    it.each(leave)('does not ask for %s without it', async (_, action, url) => {
+      sidebar()?.querySelector<HTMLElement>('vp-editor-view')?.click();
+      await settle();
+
+      action();
+      await settle();
+      expect(question()).toBeNull();
+      expect(router.url).toBe(url);
+    });
+
+    it('keeps editing on Escape', async () => {
+      await type('Typed ');
+      button('Close').click();
+      await settle();
+
+      const escape = new KeyboardEvent('keydown', {
+        key: 'Escape',
+        keyCode: 27,
+        bubbles: true,
+        cancelable: true,
+      });
+      document.activeElement?.dispatchEvent(escape);
+      await settle();
+      expect(question()).toBeNull();
+      expect(router.url).toBe('/?issue=EAM-1');
+      expect(text()).toContain('Typed Text of EAM-1');
+      expect(document.activeElement?.matches('.ql-editor')).toBe(true);
+    });
+
+    it('does not ask for other parameters or after a sign-out', async () => {
+      await type('Typed ');
+
+      await router.navigateByUrl('/?issue=EAM-1&board=board-2');
+      await settle();
+      expect(question()).toBeNull();
+      expect(text()).toContain('Typed Text of EAM-1');
+
+      signedIn = false;
+      await router.navigateByUrl('/home');
+      await settle();
+      expect(question()).toBeNull();
+      expect(router.url).toBe('/home');
+    });
   });
 });
