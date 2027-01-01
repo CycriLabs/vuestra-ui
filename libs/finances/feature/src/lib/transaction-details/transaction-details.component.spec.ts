@@ -365,9 +365,11 @@ describe('TransactionDetailsComponent', () => {
         (await expectRequest(url)).flush({ data: DRAFT });
         await settleFixture(fixture);
 
-        expect(invalidate).toHaveBeenCalledWith({
-          queryKey: TRANSACTIONS_KEYS.all(),
-        });
+        if (name === 'Apply draft') {
+          expect(invalidate).toHaveBeenCalledWith({
+            queryKey: TRANSACTIONS_KEYS.all(),
+          });
+        }
         expect(update).toHaveBeenCalledTimes(withUpdate ? 1 : 0);
       }
     );

@@ -122,6 +122,7 @@ import { TransactionTransfer } from './transaction-transfer';
               <vx-icon>delete</vx-icon>
             </button>
             <button
+              class="-mr-8"
               variant="none"
               vxButton
               [attr.aria-label]="t('actions.apply-draft')"
@@ -571,10 +572,7 @@ export class TransactionDetailsComponent {
           createPayload({ transactionId: this.transaction().id })
         )
         .subscribe({
-          next: transaction => {
-            this.reloadTransactions();
-            this.transactionUpdate()?.(transaction);
-          },
+          next: transaction => this.transactionUpdate()?.(transaction),
           error: (error: ApiError) =>
             this.toastService.error({
               title: this.transloco.translate(
