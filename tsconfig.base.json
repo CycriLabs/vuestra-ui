@@ -77,6 +77,7 @@
       "@vuestra/dashboard/feature-shell": [
         "./libs/dashboard/feature-shell/src/index.ts"
       ],
+      "@vuestra/dashboard/widgets": ["./libs/dashboard/widgets/src/index.ts"],
       "@vuestra/documents/api": ["./libs/documents/api/src/index.ts"],
       "@vuestra/documents/data-access": [
         "./libs/documents/data-access/src/index.ts"
@@ -97,6 +98,7 @@
       ],
       "@vuestra/projects/shared": ["./libs/projects/shared/src/index.ts"],
       "@vuestra/projects/ui": ["./libs/projects/ui/src/index.ts"],
+      "@vuestra/projects/widgets": ["./libs/projects/widgets/src/index.ts"],
       "@vuestra/notes/api": ["./libs/notes/api/src/index.ts"],
       "@vuestra/notes/data-access": ["./libs/notes/data-access/src/index.ts"],
       "@vuestra/notes/feature": ["./libs/notes/feature/src/index.ts"],

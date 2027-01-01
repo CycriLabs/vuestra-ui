@@ -4,23 +4,38 @@ import { injectMutation, injectQuery } from '@vuestra/core/http';
 import { TranslocoService } from '@vuestra/core/i18n';
 import {
   CreateDashboardDto,
-  DashboardDto,
+  CreateWidgetDto,
   UpdateWidgetDto,
-  WidgetDto,
 } from '@vuestra/dashboard/api';
 import { DashboardsRepository } from '@vuestra/dashboard/data-access';
+import { DEFAULT_WIDGETS, WidgetDefinition } from '@vuestra/dashboard/widgets';
 import {
   injectParams,
   linkedQueryParam,
   paramToBoolean,
 } from '@vuestra/utilities/inject';
-import { GridStackOptions } from 'gridstack';
+import { GridStackNode, GridStackOptions } from 'gridstack';
 import { PATH_PARAM_DASHBOARD_ID } from '../routes';
+
+/** Class of the part of a widget it can be dragged by. */
+export const WIDGET_HANDLE_CLASS = 'widget-handle';
+
+/** Marks the ID of a widget that is not saved yet. */
+const NEW_WIDGET_PREFIX = 'new-';
+
+/** A widget of the draft, with a temporary ID if it is new. */
+export type DraftWidget = CreateWidgetDto & { id: string };
+
+interface WorkingDraft {
+  dirty: boolean;
+  widgets?: DraftWidget[];
+}
 
 export class DashboardStore {
   readonly router = inject(Router);
   readonly repository = inject(DashboardsRepository);
   private readonly transloco = inject(TranslocoService);
+  private readonly defaultWidgets = inject(DEFAULT_WIDGETS);
 
   private readonly dashboardId = injectParams<string>(PATH_PARAM_DASHBOARD_ID);
   readonly editMode = linkedQueryParam('editMode', {
@@ -30,9 +45,9 @@ export class DashboardStore {
   private readonly selectedDashboardId = linkedSignal(
     () => this.dashboardId() || this.dashboardsQuery.data()?.data[0]?.id || null
   );
-  readonly workingDraft = linkedSignal(() => ({
+  readonly workingDraft = linkedSignal<WorkingDraft>(() => ({
     dirty: false,
-    dashboard: structuredClone(this.dashboardQuery.data()),
+    widgets: this.dashboardQuery.data()?.widgets,
   }));
 
   readonly dashboardsQuery = injectQuery(() => this.repository.dashboards());
@@ -48,22 +63,34 @@ export class DashboardStore {
     this.repository.updateWidgets()
   );
 
+  /** Until the saved dashboard is loaded; saving twice would add twice. */
+  readonly saving = this.updateWidgetsMutation.isPending;
+  private newWidgets = 0;
+
   readonly gridOptions = computed<GridStackOptions>(() => ({
     margin: 5,
     minRow: 1,
     cellHeight: 70,
     columnOpts: { breakpoints: [{ w: 768, c: 1 }] },
     staticGrid: !this.editMode(),
+    lazyLoad: true,
+    draggable: { handle: `.${WIDGET_HANDLE_CLASS}` },
   }));
 
   createDefaultDashboard() {
     const defaultDashboard = {
       // stored as data, so it keeps the language it was created in
       name: this.transloco.translate('dashboards.defaultName'),
-      widgets: [
-        { type: 'projects', x: 0, y: 0, w: 6, h: 4, config: {} },
-        { type: 'project-issues', x: 6, y: 0, w: 6, h: 4, config: {} },
-      ],
+      widgets: this.defaultWidgets.map(({ type, size, config }, index) => ({
+        type,
+        x: 0,
+        // below each other
+        y: this.defaultWidgets
+          .slice(0, index)
+          .reduce((y, { size }) => y + size.h, 0),
+        ...size,
+        config,
+      })),
     } satisfies CreateDashboardDto;
 
     this.createDashboardMutation.mutate(
@@ -80,44 +107,36 @@ export class DashboardStore {
     this.router.navigate(['/dashboard', dashboardId]);
   }
 
-  updateWorkingDraft(update: {
-    type: 'change' | 'add';
-    items: UpdateWidgetDto[];
-  }) {
-    const current = this.workingDraft().dashboard;
-    if (!current) {
-      return;
-    }
+  /**
+   * A widget of the given definition without a place. It has a temporary ID,
+   * so that the grid can report changes of it before it is saved.
+   */
+  createWidget(definition: WidgetDefinition): Omit<DraftWidget, 'x' | 'y'> {
+    return {
+      id: `${NEW_WIDGET_PREFIX}${++this.newWidgets}`,
+      type: definition.type,
+      ...definition.size,
+      config: structuredClone(definition.config),
+    };
+  }
 
-    const updatedDashboard = structuredClone(current);
-    if (update.type === 'add') {
-      const items = update.items.map(item => ({
-        ...this.createWidgetUpdate(item),
-        id: undefined,
-      }));
-      updatedDashboard.widgets.push(...(items as unknown as WidgetDto[]));
-    } else if (update.type === 'change') {
-      const existingWidgets = updatedDashboard.widgets.reduce(
-        (acc, widget) => {
-          acc[widget.id] = widget;
-          return acc;
-        },
-        {} as Record<string, UpdateWidgetDto>
-      );
+  addWidget(widget: DraftWidget) {
+    this.updateWidgets(widgets => [...widgets, widget]);
+  }
 
-      update.items
-        .map(item => this.createWidgetUpdate(item))
-        .forEach(item => {
-          if (existingWidgets[item.id]) {
-            Object.assign(existingWidgets[item.id], item);
-          }
-        });
-    }
+  removeWidget(id: string) {
+    this.updateWidgets(widgets => widgets.filter(widget => widget.id !== id));
+  }
 
-    this.workingDraft.set({
-      dirty: true,
-      dashboard: updatedDashboard,
-    });
+  /**
+   * Applies place and size from the grid. Everything else stays as it is in
+   * the draft, because the items of the grid can hold outdated values.
+   */
+  moveWidgets(nodes: GridStackNode[]) {
+    const moved = new Map(nodes.map(node => [node.id, node]));
+    this.updateWidgets(widgets =>
+      widgets.map(widget => ({ ...widget, ...placeOf(moved.get(widget.id)) }))
+    );
   }
 
   discardChanges() {
@@ -134,31 +153,36 @@ export class DashboardStore {
 
   saveChanges() {
     const dashboardId = this.selectedDashboardId();
-    if (dashboardId && this.workingDraft().dirty) {
+    const { dirty, widgets } = this.workingDraft();
+    if (dashboardId && dirty && widgets && !this.saving()) {
       this.updateWidgetsMutation.mutate({
         dashboardId,
-        payload: this.createWidgetUpdates(this.workingDraft().dashboard),
+        payload: widgets.map(toUpdate),
       });
     }
   }
 
-  private createWidgetUpdates(dashboard?: DashboardDto): UpdateWidgetDto[] {
-    return dashboard
-      ? dashboard.widgets.map(widget => this.createWidgetUpdate(widget))
-      : [];
+  private updateWidgets(update: (widgets: DraftWidget[]) => DraftWidget[]) {
+    this.workingDraft.update(({ dirty, widgets }) =>
+      widgets ? { dirty: true, widgets: update(widgets) } : { dirty, widgets }
+    );
   }
+}
 
-  private createWidgetUpdate(
-    widget: WidgetDto | UpdateWidgetDto
-  ): UpdateWidgetDto {
-    return {
-      id: widget.id,
-      x: widget.x,
-      y: widget.y,
-      w: widget.w,
-      h: widget.h,
-      type: widget.type,
-      config: widget.config,
-    };
-  }
+function placeOf(node?: GridStackNode) {
+  return (
+    node && { x: node.x ?? 0, y: node.y ?? 0, w: node.w ?? 1, h: node.h ?? 1 }
+  );
+}
+
+function toUpdate({ id, type, x, y, w, h, config }: DraftWidget) {
+  return {
+    ...(id.startsWith(NEW_WIDGET_PREFIX) ? {} : { id }),
+    type,
+    x,
+    y,
+    w,
+    h,
+    config,
+  } satisfies UpdateWidgetDto;
 }

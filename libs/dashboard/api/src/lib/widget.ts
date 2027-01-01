@@ -8,7 +8,8 @@ export interface CreateWidgetDto {
 }
 
 export interface UpdateWidgetDto {
-  id: string;
+  /** Left out for a new widget. */
+  id?: string;
   type: string;
   x: number;
   y: number;

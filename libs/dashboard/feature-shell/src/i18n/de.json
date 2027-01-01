@@ -14,6 +14,14 @@
     "text": "Sie haben noch kein Dashboard.",
     "create": "Dashboard erstellen"
   },
+  "widget": {
+    "remove": "Widget entfernen",
+    "unknown": "Unbekanntes Widget",
+    "unknownText": "Dieses Widget ist nicht verfügbar.",
+    "type": "Typ: {{ type }}",
+    "loadError": "Dieses Widget konnte nicht geladen werden.",
+    "retry": "Erneut versuchen"
+  },
   "notifications": {
     "dashboardCreated": {
       "title": "Dashboard erstellt",
