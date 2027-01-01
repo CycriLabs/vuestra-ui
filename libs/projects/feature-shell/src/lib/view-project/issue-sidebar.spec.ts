@@ -181,6 +181,9 @@ describe.each<[string, Type<unknown>]>([
     await settle();
   }
 
+  // the editor loads it on demand, which can take longer than a test waits
+  beforeAll(() => import('quill'), 30_000);
+
   beforeEach(async () => {
     permission = 'WRITE';
     failing = false;
@@ -262,8 +265,9 @@ describe.each<[string, Type<unknown>]>([
     expect(router.url).toBe('/?issue=EAM-1');
     expect(sidebar()?.getAttribute('aria-label')).toBe('Issue EAM-1');
     expect(text()).toContain('Title of EAM-1');
-    // the editor is loaded on demand
-    await vi.waitFor(() => expect(text()).toContain('Text of EAM-1'));
+    await vi.waitFor(() => expect(text()).toContain('Text of EAM-1'), {
+      timeout: QUERY_TIMEOUT,
+    });
     expect(document.activeElement).toBe(sidebar());
     expect(issueSidebarOpen()).toBe(true);
 
@@ -278,7 +282,7 @@ describe.each<[string, Type<unknown>]>([
     expect(sidebar()).toBeNull();
     expect(document.activeElement).toBe(card('EAM-2'));
     expect(issueSidebarOpen()).toBe(false);
-  });
+  }, 15_000);
 
   it('shows the issue of the URL and keeps the other parameters', async () => {
     await open('/?issue=EAM-2&search=EAM-1');
