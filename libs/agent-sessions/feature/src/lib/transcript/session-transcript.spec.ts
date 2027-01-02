@@ -223,6 +223,94 @@ describe('SessionTranscript', () => {
     expect(TestBed.inject(Router).url).not.toContain('failed');
   });
 
+  it('should show and expand the texts of the agent around a message', async () => {
+    const long = `Long ${'answer '.repeat(100)}**end**`;
+    await open(
+      {
+        'a.jsonl': [
+          entry('assistant', text('Short **answer**')),
+          entry('user', text('Go on')),
+          entry('assistant', call({ command: 'npm test' })),
+          entry('assistant', text(long)),
+        ],
+      },
+      '?kind=user'
+    );
+    expect(page().textContent).toContain('1 of 4 entries');
+    const [before, after] = page().querySelectorAll('nearby-text');
+    expect(before.textContent).toContain(en.transcript.context.before);
+    expect(before.querySelector('strong')?.textContent).toBe('answer');
+    expect(before.querySelector('button')).toBeNull();
+    expect(after.textContent).toContain(en.transcript.context.after);
+    expect(after.textContent).not.toContain('end');
+
+    const more = after.querySelector('button');
+    expect(more?.getAttribute('aria-expanded')).toBe('false');
+    more?.click();
+    await settle();
+    expect(more?.getAttribute('aria-expanded')).toBe('true');
+    expect(more?.textContent).toContain(en.transcript.context.collapse);
+    expect(after.querySelector('strong')?.textContent).toBe('end');
+  });
+
+  it('should jump to the place in the full transcript and back', async () => {
+    const files = {
+      'a.jsonl': [
+        entry('assistant', text('Shall I go on?')),
+        entry('user', text('Go on')),
+        JSON.stringify({ type: 'system' }),
+      ],
+      'b.jsonl': [entry('user', text('Second'))],
+    };
+    const marked = () => page().querySelector<HTMLElement>('[aria-current]');
+    await open(files, '?kind=user');
+    page().querySelector<HTMLElement>('nearby-text a')?.click();
+    await settle();
+
+    const router = TestBed.inject(Router);
+    expect(router.url).toBe('/agent-sessions/s1/transcript?entry=1');
+    expect(page().textContent).toContain('2 of 3 entries');
+    expect(marked()?.textContent).toContain('Shall I go on?');
+    expect(document.activeElement).toBe(marked());
+    expect(page().querySelector('transcript-link')).toBeNull();
+
+    // the way back leads to the message that showed the text
+    await harness.navigateByUrl('/agent-sessions/s1/transcript?kind=user');
+    await settle();
+    expect(marked()).toBeNull();
+    expect(document.activeElement?.tagName).toBe('TRANSCRIPT-ENTRY-VIEW');
+    expect(document.activeElement?.textContent).toContain('Go on');
+    page().querySelector<HTMLElement>('nearby-text a')?.click();
+    await settle();
+
+    // another filter leaves the entry
+    await choose(KINDS.user);
+    expect(router.url).toBe('/agent-sessions/s1/transcript?kind=user');
+    expect(marked()).toBeNull();
+
+    await open(files, '?entry=3');
+    expect(page().textContent).toContain('3 of 3 entries');
+    expect(marked()?.textContent).toContain('system');
+
+    page().querySelector<HTMLElement>('[ngCombobox]')?.click();
+    await settle();
+    document.querySelectorAll<HTMLElement>('[role=option]')[1].click();
+    await settle();
+    expect(router.url).not.toContain('entry');
+  });
+
+  it.each(['0', '4', '-1', '1.5', 'x', ''])(
+    'should ignore the unknown entry "%s"',
+    async position => {
+      await open(
+        { 'a.jsonl': [entry('user', text('Hello')), '{"type":"system"}'] },
+        `?entry=${position}`
+      );
+      expect(page().textContent).toContain('1 of 2 entries');
+      expect(page().querySelector('[aria-current]')).toBeNull();
+    }
+  );
+
   it('should name the filter for internal entries', async () => {
     await open({ 'a.jsonl': ['{"type":"system"}'] });
     expect(page().textContent).toContain(en.transcript.onlyHidden);

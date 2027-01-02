@@ -118,6 +118,13 @@
     "invalidLine": "Nicht lesbare Zeile",
     "noContent": "Kein Inhalt",
     "more": "Mehr anzeigen (noch {{count}} Zeichen)",
+    "context": {
+      "before": "Agent, davor",
+      "after": "Agent, danach",
+      "expand": "Mehr anzeigen",
+      "collapse": "Weniger anzeigen"
+    },
+    "showInTranscript": "Im Transkript anzeigen",
     "none": {
       "title": "Kein Transkript",
       "text": "Für diese Session hat kein Tool ein Transkript hochgeladen.",

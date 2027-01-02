@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, linkedSignal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import {
   AGENT_SESSIONS_KEYS,
@@ -30,7 +30,11 @@ import { TranslocoDecimalPipe } from '@vuestra/core/l10n';
 import { injectParams, linkedQueryParam } from '@vuestra/utilities/inject';
 import { lastValueFrom } from 'rxjs';
 import { loadTranscript } from '../model/load-transcript';
-import { PATH_PARAM_SESSION_ID, QUERY_PARAM_FILE } from '../model/route-params';
+import {
+  PATH_PARAM_SESSION_ID,
+  QUERY_PARAM_ENTRY,
+  QUERY_PARAM_FILE,
+} from '../model/route-params';
 import { ENTRY_FILTERS, filterEntries } from '../model/transcript-filter';
 import { transcriptFiles, transcriptKind } from '../model/transcript-file';
 import { SessionFiles } from '../session-details/session-files';
@@ -137,7 +141,12 @@ const ON = 'true';
         <session-files [sessionId]="sessionId()" />
       } @else if (entries()) {
         @if (visible().length > 0) {
-          <transcript-entries [entries]="visible()" />
+          <transcript-entries
+            [entries]="visible()"
+            [linked]="filters.active()"
+            [marked]="entryPosition() !== null"
+            [target]="lastPosition()"
+          />
         } @else if (entries()?.length && filters.active()) {
           <vx-empty-state
             icon="search_off"
@@ -234,26 +243,52 @@ export class SessionTranscript {
   );
 
   private readonly filterLabels = translateObjectSignal('transcript.filters');
-  protected readonly filters = filterState({
-    kind: multiSelectFilter({
-      label: `${FILTERS}.kind`,
-      options: () =>
-        ENTRY_FILTERS.map(value => ({
-          value,
-          label: this.filterLabels()[value] ?? value,
-        })),
-      values: ENTRY_FILTERS,
-    }),
-    // the page shows the switch itself
-    failed: valueFilter({ values: [ON] }),
-  });
+  protected readonly filters = filterState(
+    {
+      kind: multiSelectFilter({
+        label: `${FILTERS}.kind`,
+        options: () =>
+          ENTRY_FILTERS.map(value => ({
+            value,
+            label: this.filterLabels()[value] ?? value,
+          })),
+        values: ENTRY_FILTERS,
+      }),
+      // the page shows the switch itself
+      failed: valueFilter({ values: [ON] }),
+    },
+    { onChange: () => this.forgetPosition() }
+  );
   protected readonly onlyFailed = computed(
     () => this.filters.value().failed === ON
   );
+
+  private readonly entryParam = linkedQueryParam<string>(QUERY_PARAM_ENTRY);
+  /** Position of the entry named in the URL; `null` if there is none. */
+  protected readonly entryPosition = computed(() => {
+    const param = this.entryParam() ?? '';
+    const position = /^[1-9]\d*$/.test(param) ? Number(param) : 0;
+    return this.entries()?.[position - 1] ? position : null;
+  });
+  /**
+   * Keeps the position after the user has gone back from the entry, so that
+   * the filtered view shows the same entry again.
+   */
+  protected readonly lastPosition = linkedSignal<number | null, number | null>({
+    source: this.entryPosition,
+    computation: (position, previous) => position ?? previous?.value ?? null,
+  });
+  /** An entry named in the URL would be hidden otherwise. */
+  private readonly withOther = computed(() => {
+    const position = this.entryPosition();
+    return !!position && this.entries()?.[position - 1].kind === 'other';
+  });
+
   protected readonly visible = computed(() =>
     filterEntries(this.entries() ?? [], {
       kinds: this.filters.value().kind,
       failed: this.onlyFailed(),
+      withOther: this.withOther(),
     })
   );
 
@@ -263,6 +298,13 @@ export class SessionTranscript {
 
   protected open(fileName: string | null) {
     this.fileParam.set(fileName);
+    this.forgetPosition();
+  }
+
+  /** The position belongs to one transcript, and other filters leave it. */
+  private forgetPosition() {
+    this.entryParam.set(null);
+    this.lastPosition.set(null);
   }
 
   protected setOnlyFailed(failed: boolean) {

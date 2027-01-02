@@ -118,6 +118,13 @@
     "invalidLine": "Unreadable line",
     "noContent": "No content",
     "more": "Show more ({{count}} characters left)",
+    "context": {
+      "before": "Agent, before",
+      "after": "Agent, after",
+      "expand": "Show more",
+      "collapse": "Show less"
+    },
+    "showInTranscript": "Show in transcript",
     "none": {
       "title": "No transcript",
       "text": "No tool has uploaded a transcript for this session.",
