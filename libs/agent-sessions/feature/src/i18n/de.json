@@ -14,7 +14,8 @@
     "links": "Links",
     "status": "Status",
     "start": "Start",
-    "duration": "Dauer"
+    "duration": "Dauer",
+    "tokens": "Tokens"
   },
   "filters": {
     "label": "Sessions filtern",
@@ -35,6 +36,14 @@
   },
   "links": {
     "more": "{{count}} weitere Links anzeigen"
+  },
+  "sidebar": {
+    "label": "Details der Session „{{title}}“",
+    "show": "Details von „{{title}}“ anzeigen",
+    "openPage": "Seite der Session öffnen",
+    "close": "Details schließen",
+    "transcript": "Transkript lesen",
+    "retry": "Erneut versuchen"
   },
   "empty": {
     "title": "Noch keine Sessions",

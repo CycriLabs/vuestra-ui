@@ -53,7 +53,7 @@ const NOTE_PREVIEW_LENGTH = 120;
 const SYNC_STATUS_VARIANTS: Record<SecurityPriceSyncStatus, TagVariant> = {
   RUNNING: 'info',
   SUCCEEDED: 'success',
-  COMPLETED_WITH_ERRORS: 'warning',
+  PARTIALLY_FAILED: 'warning',
   FAILED: 'error',
 };
 

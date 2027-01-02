@@ -11,12 +11,13 @@ import {
 import { ConfirmationService } from '@vuestra/components/confirmation-dialog';
 import { Dialog } from '@vuestra/components/dialog';
 import { ToastService } from '@vuestra/components/toast';
-import { ApiError, injectMutation, injectQuery } from '@vuestra/core/http';
+import { ApiError, injectMutation } from '@vuestra/core/http';
 import { translate } from '@vuestra/core/i18n';
 import { injectParams } from '@vuestra/utilities/inject';
 import { truthy } from '@vuestra/utilities/rxjs';
 import { catchError, throwError } from 'rxjs';
 import { PATH_PARAM_SESSION_ID } from '../model/route-params';
+import { sessionQueries } from '../shared/session-queries';
 
 const LIST_URL = '/agent-sessions';
 
@@ -32,23 +33,14 @@ export class SessionDetailsStore {
 
   private readonly sessionId = injectParams<string>(PATH_PARAM_SESSION_ID);
 
-  readonly sessionQuery = injectQuery(() =>
-    this.repository.session(this.sessionId() ?? '')
-  );
+  private readonly queries = sessionQueries(() => this.sessionId() ?? '');
+  readonly sessionQuery = this.queries.sessionQuery;
+  readonly parentQuery = this.queries.parentQuery;
+
   /** Whether the user may share, transfer and delete the session. */
   readonly canManage = computed(() =>
     includesPermission(this.sessionQuery.data()?.myPermission, 'MANAGE')
   );
-
-  readonly parentQuery = injectQuery(() => {
-    const session = this.sessionQuery.data();
-    // a session can name itself as its parent
-    const parentId =
-      session?.parentId && session.parentId !== session.id
-        ? session.parentId
-        : '';
-    return this.repository.session(parentId);
-  });
 
   readonly deleteMutation = injectMutation(() =>
     this.repository.deleteSession()

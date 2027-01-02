@@ -677,7 +677,7 @@
     "sync-statuses": {
       "RUNNING": "Synchronizing prices…",
       "SUCCEEDED": "Prices synchronized",
-      "COMPLETED_WITH_ERRORS": "Prices partly synchronized",
+      "PARTIALLY_FAILED": "Prices partly synchronized",
       "FAILED": "Synchronization failed"
     },
     "sync-result": "Synchronized: {{synchronized}}, failed: {{failed}}",

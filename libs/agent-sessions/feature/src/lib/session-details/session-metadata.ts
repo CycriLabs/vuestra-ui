@@ -1,19 +1,13 @@
 import { Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { AgentSessionDto, TokenUsageDto } from '@vuestra/agent-sessions/api';
+import { AgentSessionDto } from '@vuestra/agent-sessions/api';
 import { SessionLink } from '@vuestra/agent-sessions/shared';
 import { CardImports } from '@vuestra/components/card';
 import { DateTimeDisplayComponent } from '@vuestra/components/date-time-display';
 import { TranslocoDirective } from '@vuestra/core/i18n';
 import { TranslocoDecimalPipe } from '@vuestra/core/l10n';
 import { sessionDuration } from '../model/duration';
-
-const TOKEN_KINDS: readonly (keyof TokenUsageDto)[] = [
-  'input',
-  'output',
-  'cacheRead',
-  'cacheWrite',
-];
+import { knownTokens } from '../model/tokens';
 
 /** Metadata, links, token usage and parent of a session; missing ones are left out. */
 @Component({
@@ -115,12 +109,7 @@ export class SessionMetadata {
   readonly parent = input<AgentSessionDto>();
 
   protected readonly duration = computed(() => sessionDuration(this.session()));
-  /** The known numbers of tokens; 0 is known as well. */
-  protected readonly tokens = computed(() => {
-    const usage = this.session().tokenUsage;
-    return TOKEN_KINDS.flatMap(kind => {
-      const value = usage?.[kind];
-      return typeof value === 'number' ? [{ kind, value }] : [];
-    });
-  });
+  protected readonly tokens = computed(() =>
+    knownTokens(this.session().tokenUsage)
+  );
 }
