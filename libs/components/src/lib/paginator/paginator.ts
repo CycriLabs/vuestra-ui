@@ -286,6 +286,7 @@ export class Paginator {
     const classes = [
       'vx-paginator',
       'flex',
+      'flex-wrap',
       'items-center',
       'gap-(--paginator-gap)',
     ];
