@@ -278,7 +278,9 @@ describe('SessionSidebar', () => {
     const retry = Array.from(sidebar()?.querySelectorAll('button') ?? []).find(
       button => button.textContent?.includes('Try again')
     );
+    retry?.focus();
     await click(retry);
     expect(sidebar()?.textContent).toContain('Add a login page');
+    expect(document.activeElement).toBe(sidebar());
   });
 });

@@ -116,7 +116,7 @@ import { sessionQueries } from '../shared/session-queries';
             variant="outline"
             vx-button
             [disabled]="sessionQuery.isFetching()"
-            (click)="sessionQuery.refetch()"
+            (click)="onRetry()"
           >
             <vx-icon size="s">refresh</vx-icon> {{ t('sidebar.retry') }}
           </button>
@@ -155,6 +155,12 @@ export class SessionSidebar {
       this.focus();
     });
     onSidePanelEscape(() => this.closed.emit());
+  }
+
+  protected onRetry() {
+    // the button is disabled while loading and then removed
+    this.focus();
+    this.sessionQuery.refetch();
   }
 
   /** Moves the focus into the sidebar and shows its start. */
