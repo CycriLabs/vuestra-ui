@@ -49,6 +49,10 @@ export class SessionsOverviewStore {
         sortable: true,
       }),
       templateColumn<AgentSessionDto>('duration', `${COLUMNS}.duration`),
+      // not sortable: the API cannot sort by the sum
+      templateColumn<AgentSessionDto>('totalTokens', `${COLUMNS}.tokens`, {
+        align: 'end',
+      }),
     ],
     sort: { columnId: 'startTime', direction: 'desc' },
     filters: {
