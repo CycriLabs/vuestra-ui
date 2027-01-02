@@ -11,21 +11,32 @@ export interface ToolInput {
 export type TranscriptEntry = {
   /** ISO timestamp, if the line has a valid one. */
   time?: string;
-} & (
-  | { kind: 'user' | 'agent' | 'thinking'; text: string }
-  | { kind: 'toolCall'; tool: string; input: ToolInput[] }
-  | { kind: 'toolResult'; tool?: string; failed: boolean; text: string }
-  /**
-   * Internal entries of the tool, unknown ones, and lines that are not valid
-   * JSON, which have no type.
-   */
-  | { kind: 'other'; type?: string; raw: string }
-);
+} &
+  /** `automatic` are texts in the name of the user that no person has typed. */
+  (| { kind: 'user' | 'automatic' | 'agent' | 'thinking'; text: string }
+    /** The call has failed if its result says so. */
+    | { kind: 'toolCall'; tool: string; input: ToolInput[]; failed: boolean }
+    | { kind: 'toolResult'; tool?: string; failed: boolean; text: string }
+    /**
+     * Internal entries of the tool, unknown ones, and lines that are not valid
+     * JSON, which have no type.
+     */
+    | { kind: 'other'; type?: string; raw: string }
+  );
 
 type Json = Record<string, unknown>;
+type ToolCall = Extract<TranscriptEntry, { kind: 'toolCall' }>;
+type Author = 'user' | 'automatic' | 'agent';
 
 /** Marks of user entries that the tool wrote itself. */
 const INTERNAL_MARKS = ['isMeta', 'isCompactSummary'];
+
+/**
+ * Starts of texts that no person has typed, for lines that do not name their
+ * origin. What a person has entered, e.g. `<bash-input>`, is not among them.
+ */
+const AUTOMATIC_TEXT =
+  /^<(task-notification|(local-command|bash)-(stdout|stderr))>/;
 
 /**
  * Returns a function that reads the lines of a transcript in their order. The
@@ -33,8 +44,8 @@ const INTERNAL_MARKS = ['isMeta', 'isCompactSummary'];
  * everything unexpected becomes an entry of the kind `other`.
  */
 export function transcriptReader(): (line: string) => TranscriptEntry[] {
-  /** Names of the called tools, as the results only have the ID of the call. */
-  const tools = new Map<unknown, string>();
+  /** Calls by their ID, which is all that the results know of them. */
+  const calls = new Map<unknown, ToolCall>();
 
   return line => {
     if (!line.trim()) {
@@ -46,14 +57,14 @@ export function transcriptReader(): (line: string) => TranscriptEntry[] {
     } catch {
       return [{ kind: 'other', raw: line }];
     }
-    return readValue(value, line, tools);
+    return readValue(value, line, calls);
   };
 }
 
 function readValue(
   value: unknown,
   line: string,
-  tools: Map<unknown, string>
+  calls: Map<unknown, ToolCall>
 ): TranscriptEntry[] {
   const entry = isObject(value) ? value : {};
   const time = readTime(entry['timestamp']);
@@ -80,37 +91,63 @@ function readValue(
   if (!Array.isArray(parts) || parts.length === 0) {
     return [other];
   }
-  return parts.map(part => ({
-    ...readPart(part, role === 'user' ? 'user' : 'agent', tools),
-    time,
-  }));
+  const author = role === 'user' ? readAuthor(entry['origin']) : 'agent';
+  // assigned, as a result changes the entry of its call later
+  return parts.map(part =>
+    Object.assign(readPart(part, author, calls), { time })
+  );
+}
+
+/** Who has written a user entry; `undefined` if the line does not say it. */
+function readAuthor(origin: unknown): 'user' | 'automatic' | undefined {
+  const kind = isObject(origin) ? origin['kind'] : undefined;
+  if (!isText(kind)) {
+    return undefined;
+  }
+  return kind === 'human' ? 'user' : 'automatic';
+}
+
+/** Only what is known not to come from a person is automatic. */
+function guessAuthor(text: string): Author {
+  return AUTOMATIC_TEXT.test(text) ? 'automatic' : 'user';
 }
 
 function readPart(
   part: unknown,
-  author: 'user' | 'agent',
-  tools: Map<unknown, string>
+  author: Author | undefined,
+  calls: Map<unknown, ToolCall>
 ): TranscriptEntry {
   if (isObject(part)) {
     const { type, text, thinking, name } = part;
     if (type === 'text' && isText(text)) {
-      return { kind: author, text };
+      return { kind: author ?? guessAuthor(text), text };
     }
     if (type === 'image') {
-      return { kind: author, text: imageText(part) };
+      return { kind: author ?? 'user', text: imageText(part) };
     }
     if (type === 'thinking' && isText(thinking)) {
       return { kind: 'thinking', text: thinking };
     }
     if (type === 'tool_use' && isText(name)) {
-      tools.set(part['id'], name);
-      return { kind: 'toolCall', tool: name, input: readInput(part['input']) };
+      const call: ToolCall = {
+        kind: 'toolCall',
+        tool: name,
+        input: readInput(part['input']),
+        failed: false,
+      };
+      calls.set(part['id'], call);
+      return call;
     }
     if (type === 'tool_result') {
+      const call = calls.get(part['tool_use_id']);
+      const failed = part['is_error'] === true;
+      if (call && failed) {
+        call.failed = true;
+      }
       return {
         kind: 'toolResult',
-        tool: tools.get(part['tool_use_id']),
-        failed: part['is_error'] === true,
+        tool: call?.tool,
+        failed,
         text: readResult(part['content']),
       };
     }

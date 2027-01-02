@@ -3,9 +3,16 @@ import { provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { AgentSessionsApiService } from '@vuestra/agent-sessions/data-access';
 import { FeatureShellContainer } from '@vuestra/components/feature-shell-container';
+import {
+  EnvironmentConfig,
+  provideEnvironmentConfig,
+} from '@vuestra/core/environment-config';
 import { ApiError } from '@vuestra/core/http';
 import { provideHttpTesting, settleFixture } from '@vuestra/core/http/testing';
-import { TranslocoTestingModule } from '@vuestra/core/i18n';
+import {
+  provideI18nFeatureScope,
+  TranslocoTestingModule,
+} from '@vuestra/core/i18n';
 import { provideL10n } from '@vuestra/core/l10n';
 import { of, throwError } from 'rxjs';
 import en from '../../i18n/en.json';
@@ -24,11 +31,14 @@ const call = (input: unknown) => ({
   name: 'Bash',
   input,
 });
-const result = (content: unknown) => ({
+const result = (content: unknown, failed = false) => ({
   type: 'tool_result',
   tool_use_id: 't1',
   content,
+  is_error: failed,
 });
+
+const { label, kind, failed, ...KINDS } = en.transcript.filters;
 
 describe('SessionTranscript', () => {
   let harness: RouterTestingHarness;
@@ -48,6 +58,18 @@ describe('SessionTranscript', () => {
     await settleFixture(harness.fixture);
     // renders what is deferred until it is in the viewport
     await settleFixture(harness.fixture);
+  }
+
+  /** Selects or deselects the kinds of entries in the menu of the filter. */
+  async function choose(...names: string[]) {
+    for (const name of names) {
+      button(kind)?.click();
+      await settle();
+      [...document.querySelectorAll<HTMLElement>('[role=menuitemcheckbox]')]
+        .find(option => option.textContent?.includes(name))
+        ?.click();
+      await settle();
+    }
   }
 
   /** Opens the page of a session with the files, given as name and lines. */
@@ -84,18 +106,27 @@ describe('SessionTranscript', () => {
       deferBlockBehavior: DeferBlockBehavior.Playthrough,
       imports: [
         TranslocoTestingModule.forRoot({
-          langs: { en: { agentSessions: en } },
+          langs: { en: { filterBar: { clear: 'Clear filters' } } },
           translocoConfig: { availableLangs: ['en'], defaultLang: 'en' },
           preloadLangs: true,
         }),
       ],
       providers: [
+        provideEnvironmentConfig({
+          languages: ['en'],
+          defaultLanguage: 'en',
+        } as EnvironmentConfig),
         provideHttpTesting(),
         provideL10n({ langToLocaleMapping: { en: 'en-US' } }),
         provideRouter([
           {
             path: 'agent-sessions/:sessionId',
             component: FeatureShellContainer,
+            providers: [
+              provideI18nFeatureScope('agentSessions', () =>
+                Promise.resolve(en)
+              ),
+            ],
             children: [{ path: 'transcript', component: SessionTranscript }],
           },
         ]),
@@ -143,11 +174,58 @@ describe('SessionTranscript', () => {
     expect(page().textContent).toContain('1 of 3 entries');
     expect(page().textContent).not.toContain('brand-new');
 
-    page().querySelector<HTMLElement>('[role=switch]')?.click();
-    await settle();
+    await choose(en.transcript.filters.other);
+    expect(page().textContent).toContain('2 of 3 entries');
     expect(button('brand-new')).toBeDefined();
     expect(button('Unreadable line')).toBeDefined();
     expect(page().querySelector('vx-api-error-box')).toBeNull();
+  });
+
+  it('should filter the entries and keep the filters in the URL', async () => {
+    const files = {
+      'a.jsonl': [
+        entry('user', text('Add a login page')),
+        entry('assistant', call({ command: 'npm test' })),
+        entry('user', result('2 tests failed', true)),
+        entry('assistant', text('I look into it')),
+      ],
+      'b.jsonl': [entry('user', text('Second'))],
+    };
+    await open(files, '?kind=user,unknown');
+    expect(page().textContent).toContain('1 of 4 entries');
+    expect(page().textContent).toContain('Add a login page');
+
+    page().querySelector<HTMLElement>('[role=switch]')?.click();
+    await settle();
+    expect(TestBed.inject(Router).url).toContain('failed=true');
+    expect(page().textContent).toContain('3 of 4 entries');
+    expect(page().textContent).toContain('npm test');
+    expect(
+      page().querySelector(`[role=search][aria-label="${label}"]`)?.textContent
+    ).toContain(failed);
+
+    page().querySelector<HTMLElement>('[ngCombobox]')?.click();
+    await settle();
+    document.querySelectorAll<HTMLElement>('[role=option]')[1].click();
+    await settle();
+    expect(TestBed.inject(Router).url).toContain('failed=true');
+    expect(TestBed.inject(Router).url).toContain('kind=user');
+    expect(page().textContent).toContain('Second');
+  });
+
+  it('should offer to clear filters without matches', async () => {
+    await open({ 'a.jsonl': [entry('user', text('Hello'))] }, '?failed=true');
+    expect(page().textContent).toContain(en.transcript.noMatches);
+
+    page().querySelector<HTMLElement>('vx-empty-state button')?.click();
+    await settle();
+    expect(page().textContent).toContain('1 of 1 entries');
+    expect(TestBed.inject(Router).url).not.toContain('failed');
+  });
+
+  it('should name the filter for internal entries', async () => {
+    await open({ 'a.jsonl': ['{"type":"system"}'] });
+    expect(page().textContent).toContain(en.transcript.onlyHidden);
   });
 
   it('should neither run nor load anything from the content', async () => {
@@ -164,8 +242,7 @@ describe('SessionTranscript', () => {
         UNTRUSTED,
       ],
     });
-    page().querySelector<HTMLElement>('[role=switch]')?.click();
-    await settle();
+    await choose(...Object.values(KINDS));
     page()
       .querySelectorAll<HTMLElement>('button[aria-expanded=false]')
       .forEach(line => line.click());

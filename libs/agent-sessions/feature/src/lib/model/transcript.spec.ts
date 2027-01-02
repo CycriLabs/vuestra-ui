@@ -67,6 +67,7 @@ describe('transcriptReader', () => {
           { name: 'command', value: 'a\nb' },
           { name: 'timeout', value: '5' },
         ],
+        failed: true,
         time: TIME,
       },
       {
@@ -89,6 +90,7 @@ describe('transcriptReader', () => {
     ['no content', { type: 'assistant', message: {} }, 'assistant'],
     ['empty content', message('assistant', []), 'assistant'],
     ['a text of the tool', message('user', 'x', { isMeta: true }), 'user'],
+    ['a summary', message('user', 'x', { isCompactSummary: true }), 'user'],
     ['an unknown part', message('assistant', [{ type: 'new' }]), 'new'],
     [
       'an empty thought',
@@ -107,6 +109,44 @@ describe('transcriptReader', () => {
     expect(read(line)).toEqual([
       expect.objectContaining({ kind: 'other', type }),
     ]);
+  });
+
+  const NOTIFICATION = '<task-notification>Done</task-notification>';
+  it.each([
+    ['a person', 'Hello', { origin: { kind: 'human' } }, 'user'],
+    // a person can type it as well
+    ['a person', NOTIFICATION, { origin: { kind: 'human' } }, 'user'],
+    ...[
+      'task-notification',
+      'peer',
+      'channel',
+      'coordinator',
+      'auto-continuation',
+      'brand-new',
+    ].map(kind => [kind, 'Hello', { origin: { kind } }, 'automatic'] as const),
+    ...[
+      NOTIFICATION,
+      '<local-command-stdout>a</local-command-stdout>',
+      '<local-command-stderr>a</local-command-stderr>',
+      '<bash-stdout>a</bash-stdout><bash-stderr></bash-stderr>',
+      '<bash-stderr>a</bash-stderr>',
+    ].map(text => ['nobody', text, {}, 'automatic'] as const),
+    ['nobody', 'Hello', {}, 'user'],
+    ['nobody', '<command-name>/cost</command-name>', {}, 'user'],
+    ['nobody', '<bash-input>ls</bash-input>', {}, 'user'],
+    ['nobody', `See ${NOTIFICATION}`, {}, 'user'],
+    ['an origin without kind', 'Hello', { origin: {} }, 'user'],
+  ] as const)('should sort a text of %s: %s', (_, text, other, kind) => {
+    expect(read(message('user', text, other))).toEqual([
+      { kind, text, time: TIME },
+    ]);
+  });
+
+  it('should not take results for automatic messages', () => {
+    const part = { type: 'tool_result', content: '<bash-stdout>a' };
+    expect(
+      read(message('user', [part], { origin: { kind: 'peer' } }))[0].kind
+    ).toBe('toolResult');
   });
 
   it('should keep invalid lines without a type and read the others', () => {

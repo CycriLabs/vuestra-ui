@@ -8,6 +8,7 @@ const BLOCK_SIZE = 10;
 /** Usual heights in `--spacing`, so the scrollbar hardly jumps. */
 const HEIGHTS: Record<TranscriptEntry['kind'], number> = {
   user: 28,
+  automatic: 28,
   agent: 28,
   toolCall: 32,
   toolResult: 10,

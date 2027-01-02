@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import {
   AGENT_SESSIONS_KEYS,
@@ -9,23 +9,39 @@ import { injectBreadcrumbLabel } from '@vuestra/components/breadcrumb';
 import { Button } from '@vuestra/components/button';
 import { EmptyState } from '@vuestra/components/empty-state';
 import { FeatureShellSlotImports } from '@vuestra/components/feature-shell-container';
+import {
+  FilterBar,
+  filterState,
+  multiSelectFilter,
+  valueFilter,
+} from '@vuestra/components/filter-bar';
 import { ApiErrorBox } from '@vuestra/components/notification';
 import { Select } from '@vuestra/components/select';
 import { SkeletonDirective } from '@vuestra/components/skeleton';
 import { Switch } from '@vuestra/components/switch';
 import { ApiError, injectQuery } from '@vuestra/core/http';
-import { translate, TranslocoDirective } from '@vuestra/core/i18n';
+import {
+  translate,
+  translateObjectSignal,
+  TranslocoDirective,
+  TranslocoPipe,
+} from '@vuestra/core/i18n';
 import { TranslocoDecimalPipe } from '@vuestra/core/l10n';
 import { injectParams, linkedQueryParam } from '@vuestra/utilities/inject';
 import { lastValueFrom } from 'rxjs';
 import { loadTranscript } from '../model/load-transcript';
 import { PATH_PARAM_SESSION_ID, QUERY_PARAM_FILE } from '../model/route-params';
+import { ENTRY_FILTERS, filterEntries } from '../model/transcript-filter';
 import { transcriptFiles, transcriptKind } from '../model/transcript-file';
 import { SessionFiles } from '../session-details/session-files';
 import { TranscriptEntries } from './transcript-entries';
 
 /** Transcripts can need a lot of memory, so they are dropped early. */
 const TRANSCRIPT_GC_TIME = 60 * 1000;
+
+const FILTERS = 'agentSessions.transcript.filters';
+/** Value of the filter for failed tools, which is a switch. */
+const ON = 'true';
 
 /**
  * A transcript of a session: the main one, or the one named in the URL, e.g.
@@ -37,10 +53,12 @@ const TRANSCRIPT_GC_TIME = 60 * 1000;
     RouterLink,
     TranslocoDecimalPipe,
     TranslocoDirective,
+    TranslocoPipe,
     ApiErrorBox,
     Button,
     EmptyState,
     FeatureShellSlotImports,
+    FilterBar,
     Select,
     SkeletonDirective,
     Switch,
@@ -71,13 +89,19 @@ const TRANSCRIPT_GC_TIME = 60 * 1000;
             />
           }
           @if (entries(); as entries) {
-            <label
-              class="flex cursor-pointer items-center gap-2 text-sm"
-              for="show-all-entries"
-            >
-              <vx-switch id="show-all-entries" [(checked)]="showAll" />
-              {{ t('showAll') }}
-            </label>
+            <vx-filter-bar [label]="t('filters.label')" [state]="filters">
+              <label
+                class="flex cursor-pointer items-center gap-2 text-sm"
+                for="only-failed-tools"
+              >
+                <vx-switch
+                  id="only-failed-tools"
+                  [checked]="onlyFailed()"
+                  (checkedChange)="setOnlyFailed($event)"
+                />
+                {{ t('filters.failed') }}
+              </label>
+            </vx-filter-bar>
             <span class="text-muted-foreground text-sm">
               {{
                 t('count', {
@@ -114,6 +138,13 @@ const TRANSCRIPT_GC_TIME = 60 * 1000;
       } @else if (entries()) {
         @if (visible().length > 0) {
           <transcript-entries [entries]="visible()" />
+        } @else if (entries()?.length && filters.active()) {
+          <vx-empty-state
+            icon="search_off"
+            [actionText]="'filterBar.clear' | transloco"
+            [title]="t('noMatches')"
+            (actionClick)="filters.reset()"
+          />
         } @else {
           <vx-empty-state
             icon="speaker_notes_off"
@@ -202,13 +233,29 @@ export class SessionTranscript {
     [this.filesQuery, this.transcriptQuery].find(query => query.isError())
   );
 
-  protected readonly showAll = signal(false);
-  protected readonly visible = computed(() => {
-    const entries = this.entries() ?? [];
-    return this.showAll()
-      ? entries
-      : entries.filter(({ kind }) => kind !== 'other');
+  private readonly filterLabels = translateObjectSignal('transcript.filters');
+  protected readonly filters = filterState({
+    kind: multiSelectFilter({
+      label: `${FILTERS}.kind`,
+      options: () =>
+        ENTRY_FILTERS.map(value => ({
+          value,
+          label: this.filterLabels()[value] ?? value,
+        })),
+      values: ENTRY_FILTERS,
+    }),
+    // the page shows the switch itself
+    failed: valueFilter({ values: [ON] }),
   });
+  protected readonly onlyFailed = computed(
+    () => this.filters.value().failed === ON
+  );
+  protected readonly visible = computed(() =>
+    filterEntries(this.entries() ?? [], {
+      kinds: this.filters.value().kind,
+      failed: this.onlyFailed(),
+    })
+  );
 
   constructor() {
     injectBreadcrumbLabel(this.sessionTitle, { parent: true });
@@ -216,6 +263,10 @@ export class SessionTranscript {
 
   protected open(fileName: string | null) {
     this.fileParam.set(fileName);
+  }
+
+  protected setOnlyFailed(failed: boolean) {
+    this.filters.set({ failed: failed ? ON : null });
   }
 
   /** Loads the list as well, as a new upload replaces all files. */

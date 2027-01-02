@@ -17,6 +17,7 @@ const MAX_PREVIEW = 200;
 
 const ICONS: Record<TranscriptEntry['kind'], string> = {
   user: 'person',
+  automatic: 'notifications',
   agent: 'smart_toy',
   toolCall: 'build',
   toolResult: 'output',
@@ -115,7 +116,7 @@ const TIME_FORMAT: DateFormatOptions = {
                 </div>
               }
             </dl>
-          } @else if (item.kind === 'user' || item.kind === 'agent') {
+          } @else if ('text' in item) {
             @if (item.text.length > maxMarkdown) {
               <long-text [text]="item.text" />
             } @else {
