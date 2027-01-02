@@ -1,5 +1,6 @@
 import { HttpClient } from '@angular/common/http';
-import { Component } from '@angular/core';
+import { HttpTestingController } from '@angular/common/http/testing';
+import { Component, inject, PendingTasks } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { injectQuery, QueryClient } from '@vuestra/core/http';
 import { firstValueFrom } from 'rxjs';
@@ -27,6 +28,28 @@ class ItemDetails {
     };
   });
 }
+
+/** Shows the answer of a request. */
+@Component({ selector: 'vx-open-requests', template: '{{ item.data() }}' })
+class OpenRequests {
+  private readonly http = inject(HttpClient);
+  readonly item = injectQuery(() => ({
+    queryKey: ['item'],
+    queryFn: () => firstValueFrom(this.http.get<string>(URL)),
+  }));
+}
+
+/** Is never stable, without any request. */
+@Component({ selector: 'vx-busy', template: '' })
+class Busy {
+  readonly done = inject(PendingTasks).add();
+}
+
+const messageOf = (promise: Promise<void>) =>
+  promise.then(
+    () => 'settled',
+    (error: Error) => error.message
+  );
 
 describe('query testing', () => {
   beforeEach(() => {
@@ -123,5 +146,72 @@ describe('query testing', () => {
 
     await expect(settleFixture(fixture, 100)).rejects.toThrow('still change');
     clearInterval(interval);
+  });
+
+  describe('with open requests', () => {
+    it('should name the request and leave it to the spec', async () => {
+      const fixture = TestBed.createComponent(OpenRequests);
+
+      expect(await messageOf(settleFixture(fixture, 100))).toBe(
+        `The component is not stable after 100ms. Open requests: GET ${URL}`
+      );
+
+      TestBed.inject(HttpTestingController).expectOne(URL).flush('item-1');
+      await settleFixture(fixture);
+      expect(fixture.nativeElement.textContent).toBe('item-1');
+    });
+
+    it('should name all requests except for cancelled ones', async () => {
+      const http = TestBed.inject(HttpClient);
+      const fixture = TestBed.createComponent(OpenRequests);
+      http.post(`${URL}?notify=true`, {}).subscribe();
+      http.delete(`${URL}/1`).subscribe().unsubscribe();
+
+      const message = await messageOf(settleFixture(fixture, 100));
+
+      expect(message).toContain(`GET ${URL}`);
+      expect(message).toContain(`POST ${URL}?notify=true`);
+      expect(message).not.toContain('DELETE');
+    });
+
+    it('should say if there is none', async () => {
+      const fixture = TestBed.createComponent(Busy);
+
+      expect(await messageOf(settleFixture(fixture, 100))).toBe(
+        'The component is not stable after 100ms. There are no open requests.'
+      );
+      fixture.componentInstance.done();
+    });
+
+    it('should name them while timers are faked', async () => {
+      vi.useFakeTimers();
+      try {
+        const fixture = TestBed.createComponent(OpenRequests);
+
+        expect(await messageOf(settleFixture(fixture, 100))).toContain(
+          `Open requests: GET ${URL}`
+        );
+      } finally {
+        vi.useRealTimers();
+      }
+    });
+
+    it('should name them when only queries are settled', async () => {
+      const http = TestBed.inject(HttpClient);
+      void TestBed.inject(QueryClient).fetchQuery({
+        queryKey: ['items'],
+        queryFn: () => firstValueFrom(http.get(URL)),
+      });
+
+      expect(await messageOf(settleQueries(100))).toBe(
+        `1 queries or mutations are still running after 100ms. Open requests: GET ${URL}`
+      );
+    });
+
+    it('should fail by default before Vitest ends the test', async () => {
+      const fixture = TestBed.createComponent(OpenRequests);
+
+      expect(await messageOf(settleFixture(fixture))).toContain(`GET ${URL}`);
+    });
   });
 });

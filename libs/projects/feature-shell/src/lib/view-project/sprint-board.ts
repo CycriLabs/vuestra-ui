@@ -4,6 +4,7 @@ import {
   computed,
   input,
   output,
+  viewChild,
   viewChildren,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -29,6 +30,7 @@ import {
   SprintEndTag,
 } from '@vuestra/projects/ui';
 import { parseISO } from 'date-fns';
+import { Observable, of } from 'rxjs';
 import { assigneeOptions, boardFilters, issueFilter } from './board-filters';
 import { boardIssue } from './board-issue';
 import { IssueSidebar } from './issue-sidebar';
@@ -189,6 +191,7 @@ export class SprintBoard {
   protected readonly dateFormat = { dateStyle: 'medium' } as const;
 
   private readonly issueCards = viewChildren(IssueCard);
+  private readonly sidebar = viewChild(IssueSidebar);
   protected readonly openIssue = boardIssue(this.issueCards);
 
   protected readonly filters = boardFilters(() => this.assigneeOptions());
@@ -262,6 +265,11 @@ export class SprintBoard {
   protected readonly canDrop = (issue: ScrumIssue, to: BoardCell) =>
     !!issue.workflowStateId &&
     isKanbanTransition(this.workflow(), issue.workflowStateId, to.columnId);
+
+  /** Asks before an unsaved text of the open issue gets lost. */
+  confirmLeave(): Observable<boolean> {
+    return this.sidebar()?.confirmLeave() ?? of(true);
+  }
 
   protected date(value: string): Date {
     return parseISO(value);

@@ -2,12 +2,17 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { AgentSessionsApiService } from '@vuestra/agent-sessions/data-access';
+import { Select } from '@vuestra/components/select';
 import {
   EnvironmentConfig,
   provideEnvironmentConfig,
 } from '@vuestra/core/environment-config';
 import { ApiError } from '@vuestra/core/http';
-import { provideHttpTesting, settleFixture } from '@vuestra/core/http/testing';
+import {
+  provideHttpTesting,
+  QUERY_TIMEOUT,
+  settleFixture,
+} from '@vuestra/core/http/testing';
 import { TranslocoTestingModule } from '@vuestra/core/i18n';
 import { provideL10n } from '@vuestra/core/l10n';
 import { IssuesApiService } from '@vuestra/projects/data-access';
@@ -162,7 +167,17 @@ describe('SessionsOverview', () => {
     await open();
     const filter = harness.fixture.debugElement.query(By.directive(LinkFilter))
       .componentInstance as LinkFilter;
-    filter['search'].set('https://github.com/acme/shop/pull/7/files');
+    // through the search of the select: it reports its empty text 200ms after
+    // it is rendered, which would replace a text set in the filter
+    const url = 'https://github.com/acme/shop/pull/7/files';
+    const select = harness.fixture.debugElement
+      .query(By.directive(LinkFilter))
+      .query(By.directive(Select)).componentInstance as Select<string>;
+    select['query'].set(url);
+    select['onQueryInput']();
+    await vi.waitFor(() => expect(filter['search']()).toBe(url), {
+      timeout: QUERY_TIMEOUT,
+    });
     filter['expanded'].set(true);
     await settle();
 

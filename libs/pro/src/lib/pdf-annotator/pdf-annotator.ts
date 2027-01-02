@@ -22,6 +22,8 @@ import { Icon } from '@vuestra/components/icon';
 import { Tooltip } from '@vuestra/components/tooltip';
 import { createId } from '../ink/ink-geometry';
 import { InkTool } from '../ink/ink-preferences';
+import { VpPdfError } from '../pdf-error/pdf-error';
+import { supportsPdf } from '../pdf-worker/pdf-browser-support';
 import { PdfPageAnnotations } from './pdf-types';
 import { extractText, loadPdf, readPageSizes } from './pdf-document';
 import {
@@ -39,7 +41,12 @@ import { PdfTextSelection, readTextSelection } from './pdf-selection';
 import { VpPdfThumbnails } from './pdf-thumbnails';
 import { PdfZoomController } from './pdf-zoom';
 
-export type PdfAnnotatorState = 'empty' | 'loading' | 'ready' | 'error';
+export type PdfAnnotatorState =
+  | 'empty'
+  | 'loading'
+  | 'ready'
+  | 'error'
+  | 'unsupported';
 
 /**
  * Shows a PDF with continuous scrolling and lets the user annotate it with
@@ -53,6 +60,7 @@ export type PdfAnnotatorState = 'empty' | 'loading' | 'ready' | 'error';
     Button,
     Icon,
     Tooltip,
+    VpPdfError,
     VpPdfPage,
     VpPdfThumbnails,
   ],
@@ -287,6 +295,10 @@ export class VpPdfAnnotator {
     this.initialPage = this.page() > 1 ? this.page() : null;
     if (!source) {
       this.state.set('empty');
+      return;
+    }
+    if (!supportsPdf()) {
+      this.state.set('unsupported');
       return;
     }
     this.state.set('loading');

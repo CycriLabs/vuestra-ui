@@ -12,6 +12,7 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Button } from '@vuestra/components/button';
+import { ConfirmationService } from '@vuestra/components/confirmation-dialog';
 import { Dialog } from '@vuestra/components/dialog';
 import { Icon } from '@vuestra/components/icon';
 import { ApiErrorBox, NotificationBox } from '@vuestra/components/notification';
@@ -19,6 +20,7 @@ import { SidePanel } from '@vuestra/components/side-panel';
 import { SkeletonComponent } from '@vuestra/components/skeleton';
 import { TranslocoDirective } from '@vuestra/core/i18n';
 import { WorkflowStateLabel } from '@vuestra/projects/ui';
+import { Observable, of, tap } from 'rxjs';
 import { issueStore } from '../view-issue/issue-store';
 import { IssueDescription } from '../view-issue/ui/issue-description';
 import { IssueDetailsPanel } from '../view-issue/ui/issue-details-panel';
@@ -155,6 +157,8 @@ export class IssueSidebar {
   readonly closed = output<void>();
 
   private readonly dialogService = inject(Dialog);
+  private readonly confirmationService = inject(ConfirmationService);
+  private readonly description = viewChild(IssueDescription);
   private readonly panel = viewChild<ElementRef<HTMLElement>>('panel');
 
   protected readonly store = issueStore({
@@ -208,6 +212,33 @@ export class IssueSidebar {
         { capture: true }
       )
     );
+  }
+
+  /**
+   * Asks to discard a changed text before the issue is left; emits true to
+   * leave. Otherwise, the focus returns to the text.
+   */
+  confirmLeave(): Observable<boolean> {
+    const description = this.description();
+    if (!description?.hasUnsavedText()) {
+      return of(true);
+    }
+    return this.confirmationService
+      .open({
+        title: 'projects.issueSidebar.discard.title',
+        message: 'projects.issueSidebar.discard.message',
+        params: { key: this.businessId() },
+        confirmLabel: 'projects.issueSidebar.discard.confirm',
+        cancelLabel: 'projects.issueSidebar.discard.cancel',
+        dismissible: true,
+      })
+      .pipe(
+        tap(discard => {
+          if (!discard) {
+            description.focusEditor();
+          }
+        })
+      );
   }
 
   protected onEscape(event: Event) {

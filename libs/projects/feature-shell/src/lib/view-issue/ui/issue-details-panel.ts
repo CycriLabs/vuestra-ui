@@ -243,7 +243,7 @@ export class IssueDetailsPanel {
   }
 
   protected onMilestone(milestone: MilestoneDto | undefined) {
-    this.update.emit({ milestoneId: milestone?.id });
+    this.update.emit({ milestoneId: milestone?.id ?? '' });
   }
 
   protected onStartDate(date: Date | null) {

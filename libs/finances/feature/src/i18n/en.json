@@ -896,6 +896,7 @@
     "server-not-available": "The server cannot be reached. Please try again later.",
     "delete-valuation": "Could not delete valuation",
     "transaction-not-applied": "Transaction not applied",
+    "transaction-not-discarded": "Transaction not discarded",
     "update-transaction": "Could not update transaction"
   },
   "sec-dividends": {

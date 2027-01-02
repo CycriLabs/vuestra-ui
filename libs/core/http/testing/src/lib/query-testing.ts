@@ -16,6 +16,13 @@ import { vi } from 'vitest';
 export const QUERY_TIMEOUT = 5000;
 
 /**
+ * Time to wait until everything is settled. Shorter than the 5000ms after
+ * which Vitest ends a test, because its error would hide the one that names
+ * the open requests.
+ */
+const SETTLE_TIMEOUT = 4000;
+
+/**
  * Rounds in a row without any change until queries count as settled. A single
  * idle round is not enough: a dependent query only starts after the change
  * detection that follows the response it depends on.
@@ -27,7 +34,11 @@ const IDLE_ROUNDS = 2;
  * Settling waits for macrotasks, which never run with faked timers.
  */
 const realSetTimeout = globalThis.setTimeout;
+const realClearTimeout = globalThis.clearTimeout;
 const realNow = Date.now.bind(Date);
+
+/** Result of a wait that took longer than its deadline. */
+const EXPIRED = Symbol('expired');
 
 /**
  * Runs the macrotasks that are due, e.g. TanStack Query notifying its
@@ -62,10 +73,11 @@ export function expectRequest(
  * fetching, no mutation is running and the query cache no longer changes.
  * Specs of components use {@link settleFixture} instead, which also renders
  * between the rounds, so that queries depending on others can start.
+ * Fails with the open requests if it takes longer than the timeout.
  *
  * @param timeout Time to wait in milliseconds.
  */
-export function settleQueries(timeout = QUERY_TIMEOUT): Promise<void> {
+export function settleQueries(timeout = SETTLE_TIMEOUT): Promise<void> {
   return settle(() => Promise.resolve(), timeout);
 }
 
@@ -76,12 +88,16 @@ export function settleQueries(timeout = QUERY_TIMEOUT): Promise<void> {
  * chains of queries, e.g. a search that starts once the organization it
  * searches in is loaded, after which the search results are rendered.
  *
+ * Requests have to be answered before, as the component is not stable while
+ * one is open. Fails with the open requests if it takes longer than the
+ * timeout.
+ *
  * @param fixture Fixture of the component to render between the rounds.
  * @param timeout Time to wait in milliseconds.
  */
 export function settleFixture(
   fixture: ComponentFixture<unknown>,
-  timeout = QUERY_TIMEOUT
+  timeout = SETTLE_TIMEOUT
 ): Promise<void> {
   return settle(async () => {
     await fixture.whenStable();
@@ -101,7 +117,12 @@ async function settle(
     // TanStack Query notifies its observers, i.e. the components, on the next
     // macrotask, the change detection that follows runs on another one
     await nextMacrotask();
-    const rendered = await render();
+    const rendered = await unlessExpired(render(), deadline);
+    if (rendered === EXPIRED) {
+      throw new Error(
+        `The component is not stable after ${timeout}ms. ${openRequests()}`
+      );
+    }
     const running = queryClient.isFetching() + queryClient.isMutating();
     const current = JSON.stringify([snapshot(queryClient), rendered]);
     idleRounds = running === 0 && current === previous ? idleRounds + 1 : 0;
@@ -111,11 +132,45 @@ async function settle(
     if (realNow() > deadline) {
       throw new Error(
         running > 0
-          ? `${running} queries or mutations are still running`
-          : `queries or the component still change after ${timeout}ms`
+          ? `${running} queries or mutations are still running after ${timeout}ms. ${openRequests()}`
+          : `Queries or the component still change after ${timeout}ms. ${openRequests()}`
       );
     }
     previous = current;
+  }
+}
+
+/** Waits for the promise, but at most until the deadline. */
+async function unlessExpired<T>(
+  promise: Promise<T>,
+  deadline: number
+): Promise<T | typeof EXPIRED> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const expired = new Promise<typeof EXPIRED>(resolve => {
+    timer = realSetTimeout(
+      () => resolve(EXPIRED),
+      Math.max(0, deadline - realNow())
+    );
+  });
+  try {
+    return await Promise.race([promise, expired]);
+  } finally {
+    realClearTimeout(timer);
+  }
+}
+
+/**
+ * Names the requests without an answer. Only the error of `verify()` lists
+ * them without taking them from the controller, as `match()` does, so the spec
+ * can still answer them.
+ */
+function openRequests(): string {
+  try {
+    TestBed.inject(HttpTestingController).verify({ ignoreCancelled: true });
+    return 'There are no open requests.';
+  } catch (error) {
+    const { message } = error as Error;
+    return `Open requests: ${message.replace(/^.*?found \d+: /s, '')}`;
   }
 }
 

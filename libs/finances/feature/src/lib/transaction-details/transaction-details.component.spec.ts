@@ -1,5 +1,8 @@
 import { Component, input, signal } from '@angular/core';
-import { HttpTestingController } from '@angular/common/http/testing';
+import {
+  HttpTestingController,
+  TestRequest,
+} from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { processErrorMapper } from '@vuestra/backend/api';
 import { ToastService } from '@vuestra/components/toast';
@@ -12,8 +15,15 @@ import {
 import { TranslocoService, TranslocoTestingModule } from '@vuestra/core/i18n';
 import { provideL10n } from '@vuestra/core/l10n';
 import { AccountDto, TransactionDto } from '@vuestra/finances/api';
-import { TRANSACTIONS_KEYS } from '@vuestra/finances/data-access';
+import {
+  ACCOUNT_TRANSACTIONS_KEYS,
+  ACCOUNTS_KEYS,
+  BUDGETS_KEYS,
+  REPORTS_KEYS,
+  TRANSACTIONS_KEYS,
+} from '@vuestra/finances/data-access';
 import { EntityNotes } from '@vuestra/notes/shared';
+import { MockInstance } from 'vitest';
 import de from '../../i18n/de.json';
 import en from '../../i18n/en.json';
 import { CategoriesStore } from '../categories.store';
@@ -24,6 +34,9 @@ import { TransactionTransfer } from './transaction-transfer';
 
 const UPDATE_URL =
   'https://api.cycrilabs.com/api/business/command/accounting/accounts/a1/transactions/update-draft-transaction';
+
+const COMMAND_URL =
+  'https://api.cycrilabs.com/api/business/command/accounting/accounts/a1/transactions';
 
 const account = (myPermission: string) =>
   ({
@@ -138,6 +151,18 @@ describe('TransactionDetailsComponent', () => {
     return { request, data: request.request.body.data };
   }
 
+  /** Answers as the backend does for a transaction that is no draft any more. */
+  async function refuse(request: TestRequest) {
+    request.flush(
+      {
+        data: { code: 'VALIDATION_ERROR', message: 'Not a draft' },
+        metadata: {},
+      },
+      { status: 400, statusText: 'Bad Request' }
+    );
+    await settleFixture(fixture);
+  }
+
   /** Nothing is sent, and the form stays as it is. */
   async function expectNotSent() {
     await click(button('Save'));
@@ -150,7 +175,10 @@ describe('TransactionDetailsComponent', () => {
       imports: [
         TranslocoTestingModule.forRoot({
           langs: {
-            en: { finances: en, formErrors: { required: 'Required', min: 'Min' } },
+            en: {
+              finances: en,
+              formErrors: { required: 'Required', min: 'Min' },
+            },
             de: { finances: de },
           },
           translocoConfig: {
@@ -322,14 +350,7 @@ describe('TransactionDetailsComponent', () => {
       await type('description', 'Bakery');
       const { request } = await save();
 
-      request.flush(
-        {
-          data: { code: 'VALIDATION_ERROR', message: 'Not a draft' },
-          metadata: {},
-        },
-        { status: 400, statusText: 'Bad Request' }
-      );
-      await settleFixture(fixture);
+      await refuse(request);
 
       expect(toastError).toHaveBeenCalledWith({
         title: en.errors['update-transaction'],
@@ -337,6 +358,98 @@ describe('TransactionDetailsComponent', () => {
       });
       expect(field('description').value).toBe('Bakery');
       expect(button('Save').disabled).toBe(false);
+    });
+  });
+
+  describe.each([
+    {
+      action: 'Apply draft',
+      url: `${COMMAND_URL}/apply-draft-transaction`,
+      status: 'FINAL',
+      error: 'transaction-not-applied',
+    },
+    {
+      action: 'Discard draft',
+      url: `${COMMAND_URL}/discard-draft-transaction`,
+      status: 'DISCARD',
+      error: 'transaction-not-discarded',
+    },
+  ] as const)('$action', ({ action, url, status, error }) => {
+    const answer = { ...DRAFT, status } as TransactionDto;
+    const transactionUpdate = vi.fn();
+    let invalidate: MockInstance<QueryClient['invalidateQueries']>;
+
+    beforeEach(() => {
+      transactionUpdate.mockReset();
+      invalidate = vi.spyOn(TestBed.inject(QueryClient), 'invalidateQueries');
+    });
+
+    /** Clicks the action and returns its request. */
+    async function start() {
+      button(action).click();
+      const request = await expectRequest(url);
+      expect(request.request.body.data).toEqual({ transactionId: 't1' });
+      expect(invalidate).not.toHaveBeenCalled();
+      return request;
+    }
+
+    it('should reload everything calculated from the transactions', async () => {
+      await render(DRAFT);
+      (await start()).flush({ data: answer });
+      await settleFixture(fixture);
+
+      expect(invalidate.mock.calls.map(([filters]) => filters)).toEqual(
+        [
+          ACCOUNT_TRANSACTIONS_KEYS,
+          TRANSACTIONS_KEYS,
+          ACCOUNTS_KEYS,
+          REPORTS_KEYS,
+          BUDGETS_KEYS,
+        ].map(keys => ({ queryKey: keys.all() }))
+      );
+      expect(toastError).not.toHaveBeenCalled();
+    });
+
+    it('should call transactionUpdate', async () => {
+      await render(DRAFT);
+      fixture.componentRef.setInput('transactionUpdate', transactionUpdate);
+      (await start()).flush({ data: answer });
+      await settleFixture(fixture);
+
+      expect(transactionUpdate).toHaveBeenCalledExactlyOnceWith(answer);
+      expect(invalidate).toHaveBeenCalled();
+    });
+
+    it('should only show a message if it fails', async () => {
+      await render(DRAFT);
+      fixture.componentRef.setInput('transactionUpdate', transactionUpdate);
+      await refuse(await start());
+
+      expect(toastError).toHaveBeenCalledExactlyOnceWith({
+        title: en.errors[error],
+        message: 'Not a draft',
+      });
+      expect(invalidate).not.toHaveBeenCalled();
+      expect(transactionUpdate).not.toHaveBeenCalled();
+      expect(button('Apply draft')).toBeDefined();
+      expect(button('Discard draft')).toBeDefined();
+    });
+  });
+
+  describe('a failed discard', () => {
+    it('should keep what was typed', async () => {
+      await render(DRAFT);
+      await type('description', 'Bakery');
+      button('Discard draft').click();
+      await refuse(
+        await expectRequest(`${COMMAND_URL}/discard-draft-transaction`)
+      );
+
+      expect(toastError).toHaveBeenCalledOnce();
+      expect(field('description').value).toBe('Bakery');
+      expect(button('Save').disabled).toBe(false);
+      expect(button('Apply draft')).toBeDefined();
+      expect(button('Discard draft')).toBeDefined();
     });
   });
 
