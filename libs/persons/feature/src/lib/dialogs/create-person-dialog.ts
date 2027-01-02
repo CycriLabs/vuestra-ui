@@ -1,5 +1,11 @@
 import { Component, computed, inject, Signal, signal } from '@angular/core';
-import { form, FormField, required, submit } from '@angular/forms/signals';
+import {
+  form,
+  FormField,
+  pattern,
+  required,
+  submit,
+} from '@angular/forms/signals';
 import { Button } from '@vuestra/components/button';
 import {
   DIALOG_DATA,
@@ -10,19 +16,22 @@ import { FormFieldImports } from '@vuestra/components/form-field';
 import { Icon } from '@vuestra/components/icon';
 import { Input } from '@vuestra/components/input';
 import { LoadingButtonDirective } from '@vuestra/components/loading-button';
-import { ApiErrorBox } from '@vuestra/components/notification';
-import { Select } from '@vuestra/components/select';
-import { translate, TranslocoDirective } from '@vuestra/core/i18n';
-import {
-  CreatePersonDto,
-  PersonDto,
-  PersonType,
-  PersonTypeMapping,
-} from '@vuestra/persons/api';
+import { ApiErrorBox, NotificationBox } from '@vuestra/components/notification';
+import { ApiError } from '@vuestra/core/http';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { CreatePersonDto, PersonDto } from '@vuestra/persons/api';
 import { PersonsOverviewStore } from '../persons-overview/persons-overview-store';
 
 export interface CreatePersonDialogData {
   entity: PersonDto | null;
+}
+
+/** The backend has no own code for a taken email, only this message. */
+function isEmailTaken(error: ApiError | null): boolean {
+  return (
+    error?.status === 400 &&
+    /^Person with email .* already exists\.$/.test(error.message)
+  );
 }
 
 @Component({
@@ -37,7 +46,7 @@ export interface CreatePersonDialogData {
     Icon,
     Input,
     LoadingButtonDirective,
-    Select,
+    NotificationBox,
   ],
   template: `
     <form
@@ -50,20 +59,13 @@ export interface CreatePersonDialogData {
 
       <div vx-dialog-content>
         <div class="flex flex-col gap-2 pt-2">
-          @if (error(); as error) {
+          @if (emailTaken()) {
+            <vx-notification-box type="error">
+              {{ t('emailTaken') }}
+            </vx-notification-box>
+          } @else if (error()) {
             <vx-api-error-box [mutation]="mutation" />
           }
-
-          <vx-form-field>
-            <label for="person-type" vxLabel>{{ t('personType') }}</label>
-            <vx-select
-              bindValue="value"
-              id="person-type"
-              [formField]="form.personType"
-              [items]="personTypeOptions"
-              [placeholder]="t('personType')"
-            />
-          </vx-form-field>
 
           <vx-form-field>
             <label for="first-name" vxLabel>{{ t('firstName') }}</label>
@@ -117,25 +119,21 @@ export class CreatePersonDialog {
   private readonly data = inject<CreatePersonDialogData>(DIALOG_DATA);
 
   protected readonly model = signal({
-    personType: 'NATURAL' as PersonType,
     firstName: '',
     lastName: '',
     email: '',
   });
 
   protected readonly form = form(this.model, schemaPath => {
-    required(schemaPath.personType);
     required(schemaPath.firstName);
+    pattern(schemaPath.firstName, /\S/);
     required(schemaPath.email);
   });
-
-  protected readonly personTypeOptions = Object.entries(PersonTypeMapping).map(
-    ([value, label]) => ({ value, label: translate(label) })
-  );
 
   protected readonly mode = computed(() => (this.data ? 'UPDATE' : 'CREATE'));
   protected readonly mutation = this.store.createPersonMutation;
   protected readonly error = this.store.createPersonMutation.error;
+  protected readonly emailTaken = computed(() => isEmailTaken(this.error()));
   protected readonly loading: Signal<boolean> =
     this.store.createPersonMutation.isPending;
 
@@ -159,6 +157,7 @@ export class CreatePersonDialog {
 
       const payload = {
         ...formValue,
+        personType: 'NATURAL',
       } satisfies CreatePersonDto;
 
       this.store.createPersonMutation.mutate(

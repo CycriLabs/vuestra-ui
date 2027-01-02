@@ -8,6 +8,7 @@ const PERMISSION_LABELS: Record<RolePermission, string> = {
   'ai-nexus.chat.create': 'permission.chatCreate',
   'ai-nexus.receipts.parse': 'permission.receiptsParse',
   'issues.create': 'permission.issuesCreate',
+  'persons.create': 'permission.personsCreate',
   'posts.create': 'permission.postsCreate',
   'projects.create': 'permission.projectsCreate',
   'workflows.manage': 'permission.workflowsManage',
@@ -19,6 +20,7 @@ const MODULE_LABELS: Record<string, string> = {
   'agent-sessions': 'module.agentSessions',
   'ai-nexus': 'module.aiNexus',
   blog: 'module.blog',
+  persons: 'module.persons',
   projects: 'module.projects',
 };
 

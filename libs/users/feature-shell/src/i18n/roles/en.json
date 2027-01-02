@@ -48,6 +48,7 @@
     "agentSessions": "Agent sessions",
     "aiNexus": "AI",
     "blog": "Blog",
+    "persons": "Persons",
     "projects": "Projects"
   },
   "permission": {
@@ -57,6 +58,7 @@
     "chatCreate": "Use the AI chat",
     "receiptsParse": "Read receipts with AI",
     "issuesCreate": "Create issues",
+    "personsCreate": "Create persons",
     "postsCreate": "Write blog posts",
     "projectsCreate": "Create projects",
     "workflowsManage": "Manage shared and standard workflows"

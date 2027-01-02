@@ -1,7 +1,6 @@
-import { PersonType } from './person';
-
 export interface CreatePersonDto {
-  personType: PersonType;
+  /** Organizations have their own endpoint. */
+  personType: 'NATURAL';
   firstName: string;
   lastName: string | null;
   email: string;

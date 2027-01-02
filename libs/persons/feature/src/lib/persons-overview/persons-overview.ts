@@ -1,7 +1,10 @@
 import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { PermissionsService } from '@vuestra/access/data-access';
+import { HasPermission } from '@vuestra/access/shared';
 import { Button } from '@vuestra/components/button';
 import { FeatureShellActions } from '@vuestra/components/feature-shell-container';
+import { isTypingInForm } from '@vuestra/components/hotkeys';
 import { Icon } from '@vuestra/components/icon';
 import { PageEvent, Paginator } from '@vuestra/components/paginator';
 import { TranslocoDirective } from '@vuestra/core/i18n';
@@ -10,6 +13,7 @@ import { PersonsOverviewStore } from './persons-overview-store';
 @Component({
   selector: 'persons-overview',
   imports: [
+    HasPermission,
     RouterLink,
     TranslocoDirective,
     Button,
@@ -20,7 +24,11 @@ import { PersonsOverviewStore } from './persons-overview-store';
   template: `
     <ng-container *transloco="let t; prefix: 'persons'">
       <ng-container *vxShellActions>
-        <button vxButton (click)="onCreatePerson($event)">
+        <button
+          *hasPermission="'persons.create'"
+          vxButton
+          (click)="onCreatePerson($event)"
+        >
           <vx-icon>add</vx-icon> {{ t('sec-persons.add-person') }}
         </button>
       </ng-container>
@@ -58,6 +66,7 @@ import { PersonsOverviewStore } from './persons-overview-store';
 })
 export class PersonsOverview {
   private readonly store = inject(PersonsOverviewStore);
+  private readonly permissions = inject(PermissionsService);
 
   protected readonly personsQuery = this.store.personsQuery;
   readonly total = computed(
@@ -70,8 +79,8 @@ export class PersonsOverview {
     this.store.setPage($event);
   }
 
-  onCreatePerson($event: Event | KeyboardEvent | MouseEvent) {
-    if ($event.target instanceof HTMLInputElement) {
+  onCreatePerson($event: Event) {
+    if (isTypingInForm($event) || !this.permissions.has('persons.create')) {
       return true;
     }
 

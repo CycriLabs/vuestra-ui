@@ -48,6 +48,7 @@
     "agentSessions": "Agent-Sessions",
     "aiNexus": "KI",
     "blog": "Blog",
+    "persons": "Personen",
     "projects": "Projekte"
   },
   "permission": {
@@ -57,6 +58,7 @@
     "chatCreate": "KI-Chat verwenden",
     "receiptsParse": "Belege mit KI auslesen",
     "issuesCreate": "Aufgaben erstellen",
+    "personsCreate": "Personen erstellen",
     "postsCreate": "Blogbeiträge schreiben",
     "projectsCreate": "Projekte erstellen",
     "workflowsManage": "Geteilte und Standard-Workflows verwalten"
