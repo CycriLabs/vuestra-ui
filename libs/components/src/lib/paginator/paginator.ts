@@ -33,120 +33,131 @@ export interface PageEvent {
   imports: [Button, Icon, Select],
   template: `
     <nav aria-label="Pagination" role="navigation" [class]="containerClasses()">
-      <!-- Page size selector -->
-      @if (showPageSizeSelector()) {
-        <div [class]="pageSizeClasses()">
-          <span aria-hidden="true">Rows per page:</span>
-          <vx-select
-            ariaLabel="Rows per page"
-            class="w-24"
-            [clearable]="false"
-            [disabled]="disabled()"
-            [items]="pageSizeOptions()"
-            [searchable]="false"
+      @if (showPageSizeSelector() || showPageInfo()) {
+        <!-- wraps only if the buttons do not fit beside the narrowest texts -->
+        <div
+          class="flex max-w-max grow basis-[min-content] items-center gap-(--paginator-gap)"
+        >
+          <!-- Page size selector -->
+          @if (showPageSizeSelector()) {
+            <div [class]="pageSizeClasses()">
+              <span aria-hidden="true">Rows per page:</span>
+              <vx-select
+                ariaLabel="Rows per page"
+                class="w-24"
+                [clearable]="false"
+                [disabled]="disabled()"
+                [items]="pageSizeOptions()"
+                [searchable]="false"
+                [size]="controlSize()"
+                [value]="calculatedPageSize()"
+                (valueChange)="onPageSizeChange($event)"
+              />
+            </div>
+          }
+
+          @if (showPageInfo()) {
+            <div aria-live="polite" [class]="pageInfoClasses()">
+              <span class="font-medium"> {{ rangeLabel() }}</span>
+            </div>
+          }
+        </div>
+      }
+
+      <div
+        class="flex flex-wrap items-center justify-end gap-(--paginator-gap)"
+      >
+        <!-- First page button -->
+        @if (!simpleMode() && showFirstLastButtons()) {
+          <button
+            aria-label="First page"
+            type="button"
+            variant="outline"
+            vxButton
+            [disabled]="isFirstPage()"
             [size]="controlSize()"
-            [value]="calculatedPageSize()"
-            (valueChange)="onPageSizeChange($event)"
-          />
-        </div>
-      }
+            (click)="goToFirstPage()"
+          >
+            <vx-icon>first_page</vx-icon>
+          </button>
+        }
 
-      @if (showPageInfo()) {
-        <div aria-live="polite" [class]="pageInfoClasses()">
-          <span class="font-medium"> {{ rangeLabel() }}</span>
-        </div>
-      }
+        <!-- Previous page button -->
+        @if (!simpleMode()) {
+          <button
+            aria-label="Previous page"
+            type="button"
+            variant="outline"
+            vxButton
+            [disabled]="isFirstPage()"
+            [size]="controlSize()"
+            (click)="goToPreviousPage()"
+          >
+            <vx-icon>chevron_left</vx-icon>
+          </button>
+        }
 
-      <!-- First page button -->
-      @if (!simpleMode() && showFirstLastButtons()) {
-        <button
-          aria-label="First page"
-          type="button"
-          variant="outline"
-          vxButton
-          [disabled]="isFirstPage()"
-          [size]="controlSize()"
-          (click)="goToFirstPage()"
-        >
-          <vx-icon>first_page</vx-icon>
-        </button>
-      }
-
-      <!-- Previous page button -->
-      @if (!simpleMode()) {
-        <button
-          aria-label="Previous page"
-          type="button"
-          variant="outline"
-          vxButton
-          [disabled]="isFirstPage()"
-          [size]="controlSize()"
-          (click)="goToPreviousPage()"
-        >
-          <vx-icon>chevron_left</vx-icon>
-        </button>
-      }
-
-      <!-- Page number buttons -->
-      @if (showPageNumbers() || simpleMode()) {
-        @for (page of visiblePages(); track page) {
-          @if (page === '...') {
-            <span [class]="ellipsisClasses()">...</span>
-          } @else {
-            <button
-              aria-label="Page {{ page }}"
-              type="button"
-              vxButton
-              [attr.aria-current]="isCurrentPage(page) ? 'page' : null"
-              [disabled]="disabled()"
-              [size]="controlSize()"
-              [variant]="isCurrentPage(page) ? 'default' : 'outline'"
-              (click)="goToPage(+page)"
-            >
-              {{ page }}
-            </button>
+        <!-- Page number buttons -->
+        @if (showPageNumbers() || simpleMode()) {
+          @for (page of visiblePages(); track page) {
+            @if (page === '...') {
+              <span [class]="ellipsisClasses()">...</span>
+            } @else {
+              <button
+                aria-label="Page {{ page }}"
+                type="button"
+                vxButton
+                [attr.aria-current]="isCurrentPage(page) ? 'page' : null"
+                [disabled]="disabled()"
+                [size]="controlSize()"
+                [variant]="isCurrentPage(page) ? 'default' : 'outline'"
+                (click)="goToPage(+page)"
+              >
+                {{ page }}
+              </button>
+            }
           }
         }
-      }
 
-      <!-- Page info (only shown when not showing page numbers) -->
-      @if (!showPageNumbers() && !simpleMode() && showPageInfo()) {
-        <div aria-live="polite" [class]="pageInfoClasses()">
-          <span class="font-medium">{{ currentPage() }}</span>
-          <span>of</span>
-          <span class="font-medium">{{ computedTotalPages() }}</span>
-        </div>
-      }
+        <!-- Page info (only shown when not showing page numbers) -->
+        @if (!showPageNumbers() && !simpleMode() && showPageInfo()) {
+          <div aria-live="polite" [class]="pageInfoClasses()">
+            <span class="font-medium">{{ currentPage() }}</span>
+            <span>of</span>
+            <span class="font-medium">{{ computedTotalPages() }}</span>
+          </div>
+        }
 
-      <!-- Next page button -->
-      @if (!simpleMode()) {
-        <button
-          aria-label="Next page"
-          type="button"
-          variant="outline"
-          vxButton
-          [disabled]="isLastPage()"
-          [size]="controlSize()"
-          (click)="goToNextPage()"
-        >
-          <vx-icon>chevron_right</vx-icon>
-        </button>
-      }
+        <!-- Next page button -->
+        @if (!simpleMode()) {
+          <button
+            aria-label="Next page"
+            type="button"
+            variant="outline"
+            vxButton
+            [disabled]="isLastPage()"
+            [size]="controlSize()"
+            (click)="goToNextPage()"
+          >
+            <vx-icon>chevron_right</vx-icon>
+          </button>
+        }
 
-      <!-- Last page button -->
-      @if (!simpleMode() && showFirstLastButtons()) {
-        <button
-          aria-label="Last page"
-          type="button"
-          variant="outline"
-          vxButton
-          [disabled]="isLastPage()"
-          [size]="controlSize()"
-          (click)="goToLastPage()"
-        >
-          <vx-icon>last_page</vx-icon>
-        </button>
-      }
+        <!-- Last page button -->
+        @if (!simpleMode() && showFirstLastButtons()) {
+          <button
+            aria-label="Last page"
+            type="button"
+            variant="outline"
+            vxButton
+            [disabled]="isLastPage()"
+            [size]="controlSize()"
+            (click)="goToLastPage()"
+          >
+            <vx-icon>last_page</vx-icon>
+          </button>
+        }
+      </div>
     </nav>
   `,
 })
