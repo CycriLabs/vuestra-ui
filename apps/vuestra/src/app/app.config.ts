@@ -7,7 +7,11 @@ import {
   provideBrowserGlobalErrorListeners,
   provideZonelessChangeDetection,
 } from '@angular/core';
-import { provideRouter, TitleStrategy } from '@angular/router';
+import {
+  provideRouter,
+  TitleStrategy,
+  withRouterConfig,
+} from '@angular/router';
 import { processErrorMapper, queryErrorMapper } from '@vuestra/backend/api';
 import { DEFAULT_DIALOG_CONFIG_PROVIDER } from '@vuestra/components/dialog';
 import { TABLE_SETTINGS_USER } from '@vuestra/components/table-settings';
@@ -79,7 +83,12 @@ export function provideApp(config: EnvironmentConfig): EnvironmentProviders {
     }),
     provideToast(),
     provideMutationNotifier(ToastService),
-    provideRouter(appRoutes),
+    provideRouter(
+      appRoutes,
+      // A guard that keeps the page restores the history. By default, the back
+      // button would lose an entry each time, and finally leave without asking.
+      withRouterConfig({ canceledNavigationResolution: 'computed' })
+    ),
     { provide: TitleStrategy, useExisting: AppTitleStrategy },
     {
       provide: OVERLAY_DEFAULT_CONFIG,

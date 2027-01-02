@@ -57,17 +57,17 @@ export class VpPdfThumbnail {
       return;
     }
     this.rendered = true;
-    const page = await this.doc().getPage(this.pageNumber());
-    const base = page.getViewport({ scale: 1 });
-    const ratio = window.devicePixelRatio || 1;
-    const viewport = page.getViewport({
-      scale: (THUMB_WIDTH * ratio) / base.width,
-    });
-    const canvas = this.canvas().nativeElement;
-    canvas.width = Math.floor(viewport.width);
-    canvas.height = Math.floor(viewport.height);
-    this.task = page.render({ canvas, viewport });
     try {
+      const page = await this.doc().getPage(this.pageNumber());
+      const base = page.getViewport({ scale: 1 });
+      const ratio = window.devicePixelRatio || 1;
+      const viewport = page.getViewport({
+        scale: (THUMB_WIDTH * ratio) / base.width,
+      });
+      const canvas = this.canvas().nativeElement;
+      canvas.width = Math.floor(viewport.width);
+      canvas.height = Math.floor(viewport.height);
+      this.task = page.render({ canvas, viewport });
       await this.task.promise;
     } catch {
       this.rendered = false;

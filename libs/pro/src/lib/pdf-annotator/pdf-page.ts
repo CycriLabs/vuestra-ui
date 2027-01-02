@@ -86,6 +86,7 @@ export class VpPdfPage {
     () => this.annotations() ?? emptyPageAnnotations()
   );
   protected readonly visible = signal(false);
+  protected readonly failed = signal(false);
   protected readonly selectedHighlight = signal<string | null>(null);
   protected readonly newNote = signal<string | null>(null);
   protected readonly editedHighlight = computed(() =>
@@ -140,9 +141,18 @@ export class VpPdfPage {
       return;
     }
     this.renderTimer = setTimeout(
-      () => void this.renderer?.render(doc, page, scale),
+      () => void this.render(doc, page, scale),
       RENDER_DEBOUNCE
     );
+  }
+
+  private async render(doc: PDFDocumentProxy, page: number, scale: number) {
+    try {
+      await this.renderer?.render(doc, page, scale);
+      this.failed.set(false);
+    } catch {
+      this.failed.set(true);
+    }
   }
 
   protected rectStyle(rect: number[]) {

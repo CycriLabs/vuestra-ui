@@ -7,6 +7,12 @@ export interface ConfirmationDialogData {
   title: string;
   message: string;
   params?: Record<string, unknown>;
+  /** Label of the button that confirms, by default "Confirm". */
+  confirmLabel?: string;
+  /** Label of the button that cancels, by default "Cancel". */
+  cancelLabel?: string;
+  /** Lets Escape and a click outside of the dialog cancel as well. */
+  dismissible?: boolean;
 }
 
 @Component({
@@ -21,11 +27,12 @@ export interface ConfirmationDialogData {
       </div>
 
       <div align="end" vx-dialog-actions>
-        <button tabindex="-1" variant="outline" vx-button (click)="cancel()">
-          {{ t('confirmationService.cancel') }}
+        <!-- first, so that Enter does not confirm by accident -->
+        <button variant="outline" vx-button (click)="cancel()">
+          {{ t(cancelLabel) }}
         </button>
         <button vx-button (click)="confirm()">
-          {{ t('confirmationService.confirm') }}
+          {{ t(confirmLabel) }}
         </button>
       </div>
     </ng-container>
@@ -34,6 +41,11 @@ export interface ConfirmationDialogData {
 export class ConfirmationDialog {
   private readonly dialogRef = inject(DialogRef);
   private readonly data = inject<ConfirmationDialogData>(DIALOG_DATA);
+
+  protected readonly confirmLabel =
+    this.data.confirmLabel ?? 'confirmationService.confirm';
+  protected readonly cancelLabel =
+    this.data.cancelLabel ?? 'confirmationService.cancel';
 
   cancel() {
     this.dialogRef.close(false);

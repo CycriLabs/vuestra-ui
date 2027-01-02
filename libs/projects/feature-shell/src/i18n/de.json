@@ -504,7 +504,13 @@
     "openPage": "Seite der Aufgabe öffnen",
     "close": "Schließen",
     "retry": "Erneut versuchen",
-    "notFound": "Die Aufgabe {{ key }} existiert nicht oder Sie dürfen sie nicht ansehen."
+    "notFound": "Die Aufgabe {{ key }} existiert nicht oder Sie dürfen sie nicht ansehen.",
+    "discard": {
+      "title": "Änderungen verwerfen?",
+      "message": "Die Beschreibung von {{ key }} hat ungespeicherte Änderungen.",
+      "confirm": "Verwerfen",
+      "cancel": "Weiter bearbeiten"
+    }
   },
   "board": {
     "filterCards": "Karten filtern",

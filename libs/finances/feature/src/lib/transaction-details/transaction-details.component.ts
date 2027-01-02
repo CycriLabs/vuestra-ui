@@ -467,6 +467,7 @@ import { TransactionTransfer } from './transaction-transfer';
 export class TransactionDetailsComponent {
   readonly accounts = input.required<AccountDto[]>();
   readonly transaction = input.required<TransactionDto>();
+  /** Called after applying or discarding, to reload what is not a query. */
   readonly transactionUpdate = input<(transaction: TransactionDto) => void>();
 
   readonly closePanel = output<void>();
@@ -547,9 +548,7 @@ export class TransactionDetailsComponent {
           createPayload({ transactionId: this.transaction().id })
         )
         .subscribe({
-          next: transaction => {
-            this.transactionUpdate()?.(transaction);
-          },
+          next: transaction => this.onStatusChanged(transaction),
           error: (error: ApiError) =>
             this.toastService.error({
               title: this.transloco.translate(
@@ -569,9 +568,21 @@ export class TransactionDetailsComponent {
           account.id,
           createPayload({ transactionId: this.transaction().id })
         )
-        .subscribe(transaction => {
-          this.transactionUpdate()?.(transaction);
+        .subscribe({
+          next: transaction => this.onStatusChanged(transaction),
+          error: (error: ApiError) =>
+            this.toastService.error({
+              title: this.transloco.translate(
+                'finances.errors.transaction-not-discarded'
+              ),
+              message: error.message,
+            }),
         });
     }
+  }
+
+  private onStatusChanged(transaction: TransactionDto) {
+    this.reloadTransactions();
+    this.transactionUpdate()?.(transaction);
   }
 }

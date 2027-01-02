@@ -1,4 +1,4 @@
-import { HttpRequest } from '@angular/common/http';
+import { HttpBackend, HttpRequest } from '@angular/common/http';
 import {
   HttpTestingController,
   TestRequest,
@@ -26,7 +26,11 @@ import {
   TranslocoTestingModule,
 } from '@vuestra/core/i18n';
 import { provideL10n } from '@vuestra/core/l10n';
-import { AccountDto, ValuationDto } from '@vuestra/finances/api';
+import {
+  AccountDto,
+  TransactionDto,
+  ValuationDto,
+} from '@vuestra/finances/api';
 import de from '../../../i18n/de.json';
 import en from '../../../i18n/en.json';
 import { AccountsStore } from '../../accounts.store';
@@ -50,6 +54,18 @@ const VALUATIONS = [
   { id: 'v-2', kind: 'RECONCILIATION', date: '2026-03-05', amount: 100 },
 ] as unknown as ValuationDto[];
 
+const DRAFT = {
+  id: 't-1',
+  accountId: 'account-1',
+  kind: 'STANDARD',
+  status: 'DRAFT',
+  description: 'Bakery',
+  amount: -12,
+  date: '2026-03-05',
+  currency: 'EUR',
+  items: [],
+} as unknown as TransactionDto;
+
 const collection = (data: unknown[], totalCount = data.length) => ({
   data,
   meta: { count: data.length, filterCount: totalCount, totalCount },
@@ -59,6 +75,7 @@ const collection = (data: unknown[], totalCount = data.length) => ({
 const DATA: Record<string, unknown[]> = {
   '/accounts': [ACCOUNT, OTHER_ACCOUNT],
   '/valuations': VALUATIONS,
+  '/transactions': [DRAFT],
 };
 
 /** Statuses of failing requests by the end of their path. */
@@ -130,6 +147,9 @@ describe('AccountDetails', () => {
     Array.from(element.querySelectorAll('button')).find(button =>
       button.textContent?.includes('Retry')
     );
+
+  const applyDraft = () =>
+    element.querySelector<HTMLButtonElement>('[aria-label="Apply draft"]');
 
   function expectNotFound() {
     expect(slots.title.textContent).toContain('Account not found');
@@ -292,6 +312,29 @@ describe('AccountDetails', () => {
       expect(element.querySelector('transaction-list')).not.toBeNull();
     }
   );
+
+  it('loads everything once again after a draft is applied', async () => {
+    await open('account-1?transaction=t-1');
+    const requests = vi.spyOn(TestBed.inject(HttpBackend), 'handle');
+
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      expect(applyDraft()).not.toBeNull();
+    });
+    await settle();
+    requests.mockClear();
+    applyDraft()?.click();
+    await settle();
+
+    const ends = requests.mock.calls.map(([{ url }]) => url.split('/').pop());
+    expect(ends.toSorted()).toEqual([
+      'accounts',
+      'apply-draft-transaction',
+      'balances',
+      'receipts',
+      'transactions',
+    ]);
+  });
 
   describe('paginator', () => {
     const paginator = () => element.querySelector('vx-paginator');
