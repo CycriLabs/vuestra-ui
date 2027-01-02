@@ -111,7 +111,7 @@ import { ViewProjectStore } from './view-project-store';
             variant="outline"
             vx-button
             [disabled]="issueQuery.isFetching()"
-            (click)="issueQuery.refetch()"
+            (click)="onRetry()"
           >
             <vx-icon size="s">refresh</vx-icon> {{ t('retry') }}
           </button>
@@ -186,10 +186,16 @@ export class IssueSidebar {
 
     afterRenderEffect(() => {
       this.businessId();
-      this.panel()?.nativeElement.focus({ preventScroll: true });
+      this.focus();
     });
 
     onSidePanelEscape(() => this.closed.emit());
+  }
+
+  protected onRetry() {
+    // the button is disabled while loading and then removed
+    this.focus();
+    this.issueQuery.refetch();
   }
 
   /**
@@ -217,5 +223,9 @@ export class IssueSidebar {
           }
         })
       );
+  }
+
+  private focus() {
+    this.panel()?.nativeElement.focus({ preventScroll: true });
   }
 }
