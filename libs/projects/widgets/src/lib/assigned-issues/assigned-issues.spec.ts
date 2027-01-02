@@ -8,6 +8,7 @@ import {
 import {
   expectRequest,
   provideHttpTesting,
+  QUERY_TIMEOUT,
   settleFixture,
 } from '@vuestra/core/http/testing';
 import { TranslocoTestingModule } from '@vuestra/core/i18n';
@@ -33,6 +34,16 @@ describe('AssignedIssues', () => {
   let fixture: ComponentFixture<unknown>;
   let httpController: HttpTestingController;
 
+  // the first import takes long on a busy machine, it is not part of a test
+  beforeAll(
+    () =>
+      Promise.all([
+        assignedIssuesWidget.load(),
+        assignedIssuesWidget.i18n.load('en'),
+      ]),
+    60_000
+  );
+
   beforeEach(async () => {
     TestBed.configureTestingModule({
       imports: [
@@ -54,6 +65,12 @@ describe('AssignedIssues', () => {
     httpController = TestBed.inject(HttpTestingController);
     fixture = TestBed.createComponent(await assignedIssuesWidget.load());
     fixture.detectChanges();
+    // Nothing is rendered until the translations are there. Vitest fetches them
+    // again for every test, which takes longer while it compiles other specs.
+    await vi.waitFor(
+      () => expect(element().childElementCount).toBeGreaterThan(0),
+      { timeout: QUERY_TIMEOUT }
+    );
   });
 
   afterEach(() => httpController.verify());
