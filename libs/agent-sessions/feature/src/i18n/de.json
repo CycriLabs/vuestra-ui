@@ -104,10 +104,21 @@
   "transcript": {
     "title": "Transkript",
     "select": "Transkript auswählen",
-    "showAll": "Alle Einträge anzeigen",
+    "filters": {
+      "label": "Einträge filtern",
+      "kind": "Einträge",
+      "user": "Benutzer",
+      "agent": "Agent",
+      "thinking": "Überlegungen",
+      "tools": "Tools",
+      "automatic": "Automatische Nachrichten",
+      "other": "Sonstige",
+      "failed": "Nur fehlgeschlagene Tools"
+    },
     "count": "{{shown}} von {{total}} Einträgen",
     "loading": "Das Transkript wird geladen…",
     "user": "Benutzer",
+    "automatic": "Automatische Nachricht",
     "agent": "Agent",
     "thinking": "Überlegung",
     "toolResult": "Ergebnis",
@@ -116,6 +127,13 @@
     "invalidLine": "Nicht lesbare Zeile",
     "noContent": "Kein Inhalt",
     "more": "Mehr anzeigen (noch {{count}} Zeichen)",
+    "context": {
+      "before": "Agent, davor",
+      "after": "Agent, danach",
+      "expand": "Mehr anzeigen",
+      "collapse": "Weniger anzeigen"
+    },
+    "showInTranscript": "Im Transkript anzeigen",
     "none": {
       "title": "Kein Transkript",
       "text": "Für diese Session hat kein Tool ein Transkript hochgeladen.",
@@ -123,7 +141,8 @@
     },
     "unknownFile": "Die Session hat kein Transkript mit diesem Namen.",
     "noEntries": "Nichts zu lesen",
-    "onlyHidden": "Das Transkript enthält nur interne Einträge. „Alle Einträge anzeigen“ zeigt sie.",
+    "onlyHidden": "Das Transkript enthält nur interne Einträge. Wählen Sie „Sonstige“, um sie zu sehen.",
+    "noMatches": "Kein Eintrag passt zu den Filtern.",
     "emptyFile": "Das Transkript ist leer.",
     "damaged": "Das Transkript ist beschädigt und kann nicht gelesen werden.",
     "reload": "Erneut versuchen",

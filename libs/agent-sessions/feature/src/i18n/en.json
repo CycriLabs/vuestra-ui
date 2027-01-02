@@ -104,10 +104,21 @@
   "transcript": {
     "title": "Transcript",
     "select": "Select a transcript",
-    "showAll": "Show all entries",
+    "filters": {
+      "label": "Filter entries",
+      "kind": "Entries",
+      "user": "User",
+      "agent": "Agent",
+      "thinking": "Thinking",
+      "tools": "Tools",
+      "automatic": "Automatic messages",
+      "other": "Other",
+      "failed": "Only failed tools"
+    },
     "count": "{{shown}} of {{total}} entries",
     "loading": "Loading the transcript…",
     "user": "User",
+    "automatic": "Automatic message",
     "agent": "Agent",
     "thinking": "Thinking",
     "toolResult": "Result",
@@ -116,6 +127,13 @@
     "invalidLine": "Unreadable line",
     "noContent": "No content",
     "more": "Show more ({{count}} characters left)",
+    "context": {
+      "before": "Agent, before",
+      "after": "Agent, after",
+      "expand": "Show more",
+      "collapse": "Show less"
+    },
+    "showInTranscript": "Show in transcript",
     "none": {
       "title": "No transcript",
       "text": "No tool has uploaded a transcript for this session.",
@@ -123,7 +141,8 @@
     },
     "unknownFile": "The session has no transcript with this name.",
     "noEntries": "Nothing to read",
-    "onlyHidden": "The transcript has only internal entries. “Show all entries” shows them.",
+    "onlyHidden": "The transcript has only internal entries. Select “Other” to see them.",
+    "noMatches": "No entry matches the filters.",
     "emptyFile": "The transcript is empty.",
     "damaged": "The transcript is damaged and cannot be read.",
     "reload": "Try again",
