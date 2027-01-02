@@ -299,6 +299,19 @@ describe('SessionTranscript', () => {
     expect(router.url).not.toContain('entry');
   });
 
+  it('should not use the position of a jump in another transcript', async () => {
+    const lines = [entry('user', text('Hello')), entry('user', text('Go on'))];
+    await open({ 'a.jsonl': lines, 'b.jsonl': lines }, '?file=b.jsonl&entry=2');
+    expect(document.activeElement?.textContent).toContain('Go on');
+
+    // as the back button does, without selecting the transcript in the page
+    await harness.navigateByUrl('/agent-sessions/s1/transcript');
+    await settle();
+    expect(page().textContent).toContain('2 of 2 entries');
+    expect(document.activeElement?.tagName).not.toBe('TRANSCRIPT-ENTRY-VIEW');
+    expect(page().querySelector('transcript-entry-view[tabindex]')).toBeNull();
+  });
+
   it.each(['0', '4', '-1', '1.5', 'x', ''])(
     'should ignore the unknown entry "%s"',
     async position => {

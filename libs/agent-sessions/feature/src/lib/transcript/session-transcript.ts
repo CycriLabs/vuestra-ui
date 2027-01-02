@@ -272,11 +272,20 @@ export class SessionTranscript {
   });
   /**
    * Keeps the position after the user has gone back from the entry, so that
-   * the filtered view shows the same entry again.
+   * the filtered view shows the same entry again. Another transcript has other
+   * entries at its positions.
    */
-  protected readonly lastPosition = linkedSignal<number | null, number | null>({
-    source: this.entryPosition,
-    computation: (position, previous) => position ?? previous?.value ?? null,
+  protected readonly lastPosition = linkedSignal<
+    { position: number | null; fileId?: string },
+    number | null
+  >({
+    source: () => ({
+      position: this.entryPosition(),
+      fileId: this.file()?.id,
+    }),
+    computation: ({ position, fileId }, previous) =>
+      position ??
+      (previous?.source.fileId === fileId ? (previous?.value ?? null) : null),
   });
   /** An entry named in the URL would be hidden otherwise. */
   private readonly withOther = computed(() => {
