@@ -3,14 +3,13 @@ import { RouterLink } from '@angular/router';
 import { SessionStatusTag } from '@vuestra/agent-sessions/shared';
 import { injectBreadcrumbLabel } from '@vuestra/components/breadcrumb';
 import { Button } from '@vuestra/components/button';
-import { CardImports } from '@vuestra/components/card';
 import { EmptyState } from '@vuestra/components/empty-state';
 import { FeatureShellSlotImports } from '@vuestra/components/feature-shell-container';
 import { Icon } from '@vuestra/components/icon';
 import { ApiErrorBox } from '@vuestra/components/notification';
 import { SkeletonDirective } from '@vuestra/components/skeleton';
 import { TranslocoDirective } from '@vuestra/core/i18n';
-import { UntrustedMarkdown } from '../shared/untrusted-markdown';
+import { HandoffSummary } from '../shared/handoff-summary';
 import { SessionChildren } from './session-children';
 import { SessionDetailsStore } from './session-details-store';
 import { SessionFiles } from './session-files';
@@ -27,16 +26,15 @@ import { SessionMetadata } from './session-metadata';
     TranslocoDirective,
     ApiErrorBox,
     Button,
-    CardImports,
     EmptyState,
     FeatureShellSlotImports,
+    HandoffSummary,
     Icon,
     SkeletonDirective,
     SessionChildren,
     SessionFiles,
     SessionMetadata,
     SessionStatusTag,
-    UntrustedMarkdown,
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'agentSessions'">
@@ -82,20 +80,7 @@ import { SessionMetadata } from './session-metadata';
         <div
           class="grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_--spacing(96)]"
         >
-          <vx-card class="min-w-0">
-            <vx-card-header>
-              <vx-card-title>{{ t('details.handoffSummary') }}</vx-card-title>
-            </vx-card-header>
-            <vx-card-content>
-              @if (session.handoffSummary; as summary) {
-                <untrusted-markdown [content]="summary" />
-              } @else {
-                <p class="text-muted-foreground text-sm">
-                  {{ t('details.noHandoffSummary') }}
-                </p>
-              }
-            </vx-card-content>
-          </vx-card>
+          <handoff-summary class="min-w-0" [content]="session.handoffSummary" />
 
           <!-- below the summary on small screens, beside everything on large -->
           <session-metadata
