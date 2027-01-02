@@ -677,7 +677,7 @@
     "sync-statuses": {
       "RUNNING": "Kurse werden synchronisiert…",
       "SUCCEEDED": "Kurse synchronisiert",
-      "COMPLETED_WITH_ERRORS": "Kurse teilweise synchronisiert",
+      "PARTIALLY_FAILED": "Kurse teilweise synchronisiert",
       "FAILED": "Synchronisierung fehlgeschlagen"
     },
     "sync-result": "Synchronisiert: {{synchronized}}, fehlgeschlagen: {{failed}}",

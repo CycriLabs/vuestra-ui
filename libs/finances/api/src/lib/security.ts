@@ -68,7 +68,7 @@ export interface PeriodParams {
 export type SecurityPriceSyncStatus =
   | 'RUNNING'
   | 'SUCCEEDED'
-  | 'COMPLETED_WITH_ERRORS'
+  | 'PARTIALLY_FAILED'
   | 'FAILED';
 
 export type SecurityPriceSyncTrigger = 'SCHEDULED' | 'MANUAL';
