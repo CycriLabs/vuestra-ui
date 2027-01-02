@@ -7,16 +7,14 @@ import {
   inject,
   input,
   output,
-  Renderer2,
   viewChild,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Button } from '@vuestra/components/button';
 import { ConfirmationService } from '@vuestra/components/confirmation-dialog';
-import { Dialog } from '@vuestra/components/dialog';
 import { Icon } from '@vuestra/components/icon';
 import { ApiErrorBox, NotificationBox } from '@vuestra/components/notification';
-import { SidePanel } from '@vuestra/components/side-panel';
+import { onSidePanelEscape, SidePanel } from '@vuestra/components/side-panel';
 import { SkeletonComponent } from '@vuestra/components/skeleton';
 import { TranslocoDirective } from '@vuestra/core/i18n';
 import { WorkflowStateLabel } from '@vuestra/projects/ui';
@@ -143,11 +141,7 @@ import { ViewProjectStore } from './view-project-store';
       </section>
     </vx-side-panel>
   `,
-  host: {
-    class: 'contents',
-    // after the document, where the open pickers and the editor listen
-    '(window:keydown.escape)': 'onEscape($event)',
-  },
+  host: { class: 'contents' },
 })
 export class IssueSidebar {
   readonly projectSlug = input.required<string>();
@@ -156,7 +150,6 @@ export class IssueSidebar {
 
   readonly closed = output<void>();
 
-  private readonly dialogService = inject(Dialog);
   private readonly confirmationService = inject(ConfirmationService);
   private readonly description = viewChild(IssueDescription);
   private readonly panel = viewChild<ElementRef<HTMLElement>>('panel');
@@ -196,22 +189,7 @@ export class IssueSidebar {
       this.panel()?.nativeElement.focus({ preventScroll: true });
     });
 
-    // The trigger of a closed menu stops Escape as well, e.g. after a priority
-    // was picked. It gets caught on its way down and sent to all others.
-    destroyRef.onDestroy(
-      inject(Renderer2).listen(
-        'window',
-        'keydown',
-        (event: KeyboardEvent) => {
-          if (event.key === 'Escape' && isClosedMenuTrigger(event.target)) {
-            document.body.dispatchEvent(
-              new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })
-            );
-          }
-        },
-        { capture: true }
-      )
-    );
+    onSidePanelEscape(() => this.closed.emit());
   }
 
   /**
@@ -240,19 +218,4 @@ export class IssueSidebar {
         })
       );
   }
-
-  protected onEscape(event: Event) {
-    if (event.defaultPrevented || this.dialogService.openDialogs.length > 0) {
-      return;
-    }
-    event.preventDefault();
-    this.closed.emit();
-  }
-}
-
-function isClosedMenuTrigger(target: EventTarget | null): boolean {
-  return (
-    target instanceof Element &&
-    target.matches('[aria-haspopup="true"]:not([aria-expanded="true"])')
-  );
 }
