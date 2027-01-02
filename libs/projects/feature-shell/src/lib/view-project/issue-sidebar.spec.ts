@@ -357,10 +357,31 @@ describe.each<[string, Type<unknown>]>([
     await open('/?issue=EAM-1');
     expect(text()).toContain('code 500');
 
+    /** As with the keyboard: the button has the focus when it is pressed. */
+    const retry = async () => {
+      button('Try again').focus();
+      expect(document.activeElement).toBe(button('Try again'));
+      button('Try again').click();
+      await vi.waitFor(() => {
+        fixture.detectChanges();
+        expect(sidebar()?.getAttribute('aria-busy')).toBe('true');
+      });
+      expect(document.activeElement).toBe(sidebar());
+      await settle();
+    };
+
+    await retry();
+    expect(text()).toContain('code 500');
+    expect(document.activeElement).toBe(sidebar());
+
     failing = false;
-    button('Try again').click();
-    await settle();
+    await retry();
     expect(text()).toContain('Title of EAM-1');
+    expect(document.activeElement).toBe(sidebar());
+
+    press(document.activeElement as Element);
+    await settle();
+    expect(sidebar()).toBeNull();
   });
 
   it('shows a change of the state on the card', async () => {
