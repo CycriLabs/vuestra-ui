@@ -506,7 +506,7 @@ describe('WatchlistOverview', () => {
     securitiesService.priceSyncStatus.mockReturnValue(
       of(
         run({
-          status: 'COMPLETED_WITH_ERRORS',
+          status: 'PARTIALLY_FAILED',
           finishedAt: '2026-10-20T08:00:05Z',
           succeeded: 4,
           failed: 1,
@@ -525,7 +525,7 @@ describe('WatchlistOverview', () => {
     await settleFixture(fixture);
 
     expect(toast.error).toHaveBeenCalledWith({
-      title: 'finances.sec-watchlist.sync-statuses.COMPLETED_WITH_ERRORS',
+      title: 'finances.sec-watchlist.sync-statuses.PARTIALLY_FAILED',
       message: 'finances.sec-watchlist.sync-failures',
       params: {
         synchronized: 4,
@@ -536,6 +536,17 @@ describe('WatchlistOverview', () => {
     expect(text()).toContain('Prices partly synchronized');
     expect(text()).toContain('SAP SE');
     expect(text()).toContain('Last successful synchronization: Oct 17, 2026');
+  });
+
+  it('shows a partly failed synchronization as a warning', async () => {
+    securitiesService.priceSyncStatus.mockReturnValue(
+      of(run({ status: 'PARTIALLY_FAILED', succeeded: 4, failed: 1 }))
+    );
+    await render(() => of(page()));
+
+    const tag = element.querySelector('#watchlist-sync-state vx-tag');
+    expect(tag?.textContent?.trim()).toBe('Prices partly synchronized');
+    expect(tag?.classList).toContain('bg-(--tag-warning-background)');
   });
 
   it('shows a synchronization that could not be started as a toast', async () => {
