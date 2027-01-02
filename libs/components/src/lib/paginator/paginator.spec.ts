@@ -1,5 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { TranslocoService, TranslocoTestingModule } from '@vuestra/core/i18n';
 import { PageEvent, Paginator, PaginatorSize } from './paginator';
 
 @Component({
@@ -31,6 +32,35 @@ class TestHostComponent {
   readonly events: PageEvent[] = [];
 }
 
+const EN = {
+  paginator: {
+    label: 'Pagination',
+    rowsPerPage: 'Rows per page',
+    range: '{{start}} - {{end}} of {{total}}',
+    emptyRange: '0 of {{total}}',
+    pageOf: '{{page}} of {{count}}',
+    firstPage: 'First page',
+    previousPage: 'Previous page',
+    nextPage: 'Next page',
+    lastPage: 'Last page',
+    page: 'Page {{page}}',
+  },
+};
+const DE = {
+  paginator: {
+    label: 'Seitennavigation',
+    rowsPerPage: 'Zeilen pro Seite',
+    range: '{{start}} - {{end}} von {{total}}',
+    emptyRange: '0 von {{total}}',
+    pageOf: '{{page}} von {{count}}',
+    firstPage: 'Erste Seite',
+    previousPage: 'Vorherige Seite',
+    nextPage: 'Nächste Seite',
+    lastPage: 'Letzte Seite',
+    page: 'Seite {{page}}',
+  },
+};
+
 describe('Paginator', () => {
   let fixture: ComponentFixture<TestHostComponent>;
   let host: TestHostComponent;
@@ -59,6 +89,19 @@ describe('Paginator', () => {
   beforeEach(async () => {
     // jsdom does not implement scrolling; the listbox keeps its active option in view.
     Element.prototype.scrollIntoView = vi.fn();
+    TestBed.configureTestingModule({
+      imports: [
+        TranslocoTestingModule.forRoot({
+          langs: { en: EN, de: DE },
+          translocoConfig: {
+            availableLangs: ['en', 'de'],
+            defaultLang: 'en',
+            reRenderOnLangChange: true,
+          },
+          preloadLangs: true,
+        }),
+      ],
+    });
     fixture = TestBed.createComponent(TestHostComponent);
     host = fixture.componentInstance;
     await fixture.whenStable();
@@ -143,4 +186,102 @@ describe('Paginator', () => {
       expect(next.classList).toContain(buttonHeight);
     }
   );
+
+  describe('texts', () => {
+    async function create(inputs: Record<string, unknown>) {
+      const paginator = TestBed.createComponent(Paginator);
+      for (const [name, value] of Object.entries(inputs)) {
+        paginator.componentRef.setInput(name, value);
+      }
+      await paginator.whenStable();
+      return paginator;
+    }
+
+    async function use(lang: string, paginator: ComponentFixture<Paginator>) {
+      TestBed.inject(TranslocoService).setActiveLang(lang);
+      await paginator.whenStable();
+    }
+
+    /** The visible texts, without the select and the icons of the buttons. */
+    const texts = ({ nativeElement }: ComponentFixture<Paginator>) =>
+      Array.from<HTMLElement>(
+        nativeElement.querySelectorAll(
+          'span[aria-hidden="true"], [aria-live="polite"]'
+        )
+      )
+        .filter(element => !element.closest('vx-select'))
+        .map(element => element.textContent?.replace(/\s+/g, ' ').trim());
+
+    const labels = ({ nativeElement }: ComponentFixture<Paginator>) =>
+      Array.from<HTMLElement>(
+        nativeElement.querySelectorAll('nav, [role="combobox"], button')
+      ).map(element => element.getAttribute('aria-label'));
+
+    it('follow the language', async () => {
+      const paginator = await create({
+        currentPage: 2,
+        pageSize: 10,
+        showFirstLastButtons: true,
+        showPageSizeSelector: true,
+        totalItems: 42,
+      });
+      const english = ['Rows per page:', '11 - 20 of 42', '2 of 5'];
+      expect(texts(paginator)).toEqual(english);
+      expect(labels(paginator)).toEqual([
+        'Pagination',
+        'Rows per page',
+        'First page',
+        'Previous page',
+        'Next page',
+        'Last page',
+      ]);
+
+      await use('de', paginator);
+      expect(texts(paginator)).toEqual([
+        'Zeilen pro Seite:',
+        '11 - 20 von 42',
+        '2 von 5',
+      ]);
+      expect(labels(paginator)).toEqual([
+        'Seitennavigation',
+        'Zeilen pro Seite',
+        'Erste Seite',
+        'Vorherige Seite',
+        'Nächste Seite',
+        'Letzte Seite',
+      ]);
+
+      await use('en', paginator);
+      expect(texts(paginator)).toEqual(english);
+    });
+
+    it('name the buttons of the pages', async () => {
+      const paginator = await create({
+        currentPage: 1,
+        pageSize: 10,
+        simpleMode: true,
+        totalItems: 20,
+      });
+      expect(labels(paginator)).toEqual(['Pagination', 'Page 1', 'Page 2']);
+
+      await use('de', paginator);
+      expect(labels(paginator)).toEqual([
+        'Seitennavigation',
+        'Seite 1',
+        'Seite 2',
+      ]);
+    });
+
+    it('show an empty range without items', async () => {
+      const paginator = await create({
+        currentPage: 1,
+        showPageNumbers: true,
+        totalItems: 0,
+      });
+      expect(texts(paginator)).toEqual(['0 of 0']);
+
+      await use('de', paginator);
+      expect(texts(paginator)).toEqual(['0 von 0']);
+    });
+  });
 });

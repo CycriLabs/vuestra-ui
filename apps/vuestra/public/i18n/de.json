@@ -91,6 +91,18 @@
     "loading": "Wird geladen…",
     "expand": "Details anzeigen"
   },
+  "paginator": {
+    "label": "Seitennavigation",
+    "rowsPerPage": "Zeilen pro Seite",
+    "range": "{{start}} - {{end}} von {{total}}",
+    "emptyRange": "0 von {{total}}",
+    "pageOf": "{{page}} von {{count}}",
+    "firstPage": "Erste Seite",
+    "previousPage": "Vorherige Seite",
+    "nextPage": "Nächste Seite",
+    "lastPage": "Letzte Seite",
+    "page": "Seite {{page}}"
+  },
   "filterBar": {
     "clear": "Filter zurücksetzen"
   },
