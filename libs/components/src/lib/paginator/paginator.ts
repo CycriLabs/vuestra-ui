@@ -7,6 +7,7 @@ import {
   numberAttribute,
   output,
 } from '@angular/core';
+import { TranslocoPipe } from '@vuestra/core/i18n';
 import { Button } from '../button';
 import { Icon } from '../icon';
 import { Select } from '../select';
@@ -30,9 +31,13 @@ export interface PageEvent {
 
 @Component({
   selector: 'vx-paginator',
-  imports: [Button, Icon, Select],
+  imports: [Button, Icon, Select, TranslocoPipe],
   template: `
-    <nav aria-label="Pagination" role="navigation" [class]="containerClasses()">
+    <nav
+      role="navigation"
+      [attr.aria-label]="'paginator.label' | transloco"
+      [class]="containerClasses()"
+    >
       @if (showPageSizeSelector() || showPageInfo()) {
         <!-- wraps only if the buttons do not fit beside the narrowest texts -->
         <div
@@ -41,10 +46,12 @@ export interface PageEvent {
           <!-- Page size selector -->
           @if (showPageSizeSelector()) {
             <div [class]="pageSizeClasses()">
-              <span aria-hidden="true">Rows per page:</span>
+              <span aria-hidden="true">
+                {{ 'paginator.rowsPerPage' | transloco }}:
+              </span>
               <vx-select
-                ariaLabel="Rows per page"
                 class="w-24"
+                [ariaLabel]="'paginator.rowsPerPage' | transloco"
                 [clearable]="false"
                 [disabled]="disabled()"
                 [items]="pageSizeOptions()"
@@ -58,7 +65,12 @@ export interface PageEvent {
 
           @if (showPageInfo()) {
             <div aria-live="polite" [class]="pageInfoClasses()">
-              <span class="font-medium"> {{ rangeLabel() }}</span>
+              <span class="font-medium">
+                {{
+                  (range().start ? 'paginator.range' : 'paginator.emptyRange')
+                    | transloco: range()
+                }}
+              </span>
             </div>
           }
         </div>
@@ -70,10 +82,10 @@ export interface PageEvent {
         <!-- First page button -->
         @if (!simpleMode() && showFirstLastButtons()) {
           <button
-            aria-label="First page"
             type="button"
             variant="outline"
             vxButton
+            [attr.aria-label]="'paginator.firstPage' | transloco"
             [disabled]="isFirstPage()"
             [size]="controlSize()"
             (click)="goToFirstPage()"
@@ -85,10 +97,10 @@ export interface PageEvent {
         <!-- Previous page button -->
         @if (!simpleMode()) {
           <button
-            aria-label="Previous page"
             type="button"
             variant="outline"
             vxButton
+            [attr.aria-label]="'paginator.previousPage' | transloco"
             [disabled]="isFirstPage()"
             [size]="controlSize()"
             (click)="goToPreviousPage()"
@@ -104,10 +116,10 @@ export interface PageEvent {
               <span [class]="ellipsisClasses()">...</span>
             } @else {
               <button
-                aria-label="Page {{ page }}"
                 type="button"
                 vxButton
                 [attr.aria-current]="isCurrentPage(page) ? 'page' : null"
+                [attr.aria-label]="'paginator.page' | transloco: { page }"
                 [disabled]="disabled()"
                 [size]="controlSize()"
                 [variant]="isCurrentPage(page) ? 'default' : 'outline'"
@@ -122,19 +134,23 @@ export interface PageEvent {
         <!-- Page info (only shown when not showing page numbers) -->
         @if (!showPageNumbers() && !simpleMode() && showPageInfo()) {
           <div aria-live="polite" [class]="pageInfoClasses()">
-            <span class="font-medium">{{ currentPage() }}</span>
-            <span>of</span>
-            <span class="font-medium">{{ computedTotalPages() }}</span>
+            <span class="font-medium">
+              {{
+                'paginator.pageOf'
+                  | transloco
+                    : { page: currentPage(), count: computedTotalPages() }
+              }}
+            </span>
           </div>
         }
 
         <!-- Next page button -->
         @if (!simpleMode()) {
           <button
-            aria-label="Next page"
             type="button"
             variant="outline"
             vxButton
+            [attr.aria-label]="'paginator.nextPage' | transloco"
             [disabled]="isLastPage()"
             [size]="controlSize()"
             (click)="goToNextPage()"
@@ -146,10 +162,10 @@ export interface PageEvent {
         <!-- Last page button -->
         @if (!simpleMode() && showFirstLastButtons()) {
           <button
-            aria-label="Last page"
             type="button"
             variant="outline"
             vxButton
+            [attr.aria-label]="'paginator.lastPage' | transloco"
             [disabled]="isLastPage()"
             [size]="controlSize()"
             (click)="goToLastPage()"
@@ -267,9 +283,10 @@ export class Paginator {
     () => this.currentPage() >= this.computedTotalPages() || this.disabled()
   );
 
-  protected readonly rangeLabel = computed(() => {
+  /** The 1-based numbers of the shown items; `start` is 0 if there are none. */
+  protected readonly range = computed(() => {
     if (this.totalItems() == 0 || this.calculatedPageSize() == 0) {
-      return `0 of ${this.totalItems()}`;
+      return { start: 0, end: 0, total: this.totalItems() };
     }
 
     const length = Math.max(this.totalItems(), 0);
@@ -281,7 +298,7 @@ export class Paginator {
         ? Math.min(startIndex + this.calculatedPageSize(), length)
         : startIndex + this.calculatedPageSize();
 
-    return `${startIndex + 1} - ${endIndex} of ${length}`;
+    return { start: startIndex + 1, end: endIndex, total: length };
   });
 
   protected readonly controlSize = computed(() => {

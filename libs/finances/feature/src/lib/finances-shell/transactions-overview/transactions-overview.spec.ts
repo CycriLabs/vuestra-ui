@@ -59,7 +59,14 @@ describe('TransactionsOverview', () => {
     TestBed.configureTestingModule({
       imports: [
         TranslocoTestingModule.forRoot({
-          langs: { en: {} },
+          langs: {
+            en: {
+              paginator: {
+                nextPage: 'Next page',
+                range: '{{start}} - {{end}} of {{total}}',
+              },
+            },
+          },
           translocoConfig: { availableLangs: ['en'], defaultLang: 'en' },
         }),
       ],

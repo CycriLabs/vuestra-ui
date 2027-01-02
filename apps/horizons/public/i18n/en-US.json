@@ -156,6 +156,18 @@
     "due": "Due",
     "created": "Created"
   },
+  "paginator": {
+    "label": "Pagination",
+    "rowsPerPage": "Rows per page",
+    "range": "{{start}} - {{end}} of {{total}}",
+    "emptyRange": "0 of {{total}}",
+    "pageOf": "{{page}} of {{count}}",
+    "firstPage": "First page",
+    "previousPage": "Previous page",
+    "nextPage": "Next page",
+    "lastPage": "Last page",
+    "page": "Page {{page}}"
+  },
   "filterBar": {
     "clear": "Clear filters"
   },

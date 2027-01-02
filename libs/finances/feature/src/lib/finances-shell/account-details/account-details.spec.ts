@@ -176,7 +176,16 @@ describe('AccountDetails', () => {
     TestBed.configureTestingModule({
       imports: [
         TranslocoTestingModule.forRoot({
-          langs: { en: {}, de: {} },
+          langs: {
+            en: {
+              paginator: {
+                emptyRange: '0 of {{total}}',
+                nextPage: 'Next page',
+                range: '{{start}} - {{end}} of {{total}}',
+              },
+            },
+            de: {},
+          },
           translocoConfig: {
             availableLangs: ['en', 'de'],
             defaultLang: 'en',
